@@ -25,7 +25,7 @@
         ></wd-tab> -->
 		<wd-tabs v-model="activeTab">
 		  <block v-for="(item,i) in tabList" :key="i">
-		    <wd-tab :title="item.name"></wd-tab>
+		    <wd-tab class="tab-item-text" :title="item.name"></wd-tab>
 		  </block>
 		</wd-tabs>
       </view>
@@ -206,6 +206,10 @@ const langList = ref([
 	{
 		name: "English",
 		value: "en-US"
+	},
+	{
+		name: "ภาษาไทย",
+		value: "th-TH"
 	}
 ])
 const activeTab = ref(0);
@@ -342,7 +346,7 @@ const showPrivacy = () => {
   color: #3355FF;
   line-height: 50rpx;
   margin-bottom: 70rpx;
-  max-width: 25vw;
+  max-width: 32vw;
   ::v-deep .wd-tab {
     --wd-tab-active-color: #3355FF !important;
     --wd-tab-inactive-color: #86909c;

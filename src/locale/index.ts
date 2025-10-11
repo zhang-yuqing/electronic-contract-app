@@ -1,6 +1,7 @@
 import { createI18n } from "vue-i18n";
 import enUS from './en-US/index.json';
 import zhCN from './zh-CN/index.json';
+import thTH from './th-TH/index.json';
 
 // 从本地存储获取用户上次选择的语言，默认中文
 const getLocale = () => {
@@ -16,7 +17,8 @@ const i18n = createI18n({
     fallbackLocale: 'zh-CN', // 语言不存在时的备用语言
 	messages: {
 		"en-US":enUS,
-		"zh-CN":zhCN
+		"zh-CN":zhCN,
+		"th-TH":thTH
 	},
 });
 

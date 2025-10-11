@@ -235,7 +235,7 @@ onLoad(() => {
   color: #3355FF;
   line-height: 50rpx;
   margin-bottom: 70rpx;
-  max-width: 25vw;
+  max-width: 32vw;
   ::v-deep .wd-tab {
     --wd-tab-active-color: #3355FF !important;
     --wd-tab-inactive-color: #86909c;

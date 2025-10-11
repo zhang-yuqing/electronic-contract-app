@@ -256,7 +256,7 @@ const showPrivacy = () => {
   color: #3355FF;
   line-height: 50rpx;
   margin-bottom: 70rpx;
-  max-width: 25vw;
+  max-width: 32vw;
   ::v-deep .wd-tab {
     --wd-tab-active-color: #3355FF !important;
     --wd-tab-inactive-color: #86909c;
@@ -334,7 +334,7 @@ const showPrivacy = () => {
   }
 }
 .code-text-style{
-	width: 150rpx;
+	width: 200rpx;
 	height: 25rpx;
 	font-family: PingFang-SC-Regular;
 	font-size: 26rpx;
@@ -343,6 +343,7 @@ const showPrivacy = () => {
 	position:absolute;
 	right: 0;
 	top:24rpx;
+	text-align: right;
 }
 .agreement {
   display: flex;
