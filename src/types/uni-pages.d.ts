@@ -9,6 +9,7 @@ interface NavigateToOptions {
        "/pages/common/VerificationCode" |
        "/pages/contract/index" |
        "/pages/contract/transaction" |
+       "/pages/contractType/demo" |
        "/pages/contractType/detail" |
        "/pages/contractType/index" |
        "/pages/contractType/signature" |
@@ -20,6 +21,7 @@ interface NavigateToOptions {
        "/pages/creditCode/index" |
        "/pages/demand/baidu" |
        "/pages/demand/collectDetail" |
+       "/pages/demand/dingwei" |
        "/pages/demand/homeDetail" |
        "/pages/demand/index" |
        "/pages/home/index" |

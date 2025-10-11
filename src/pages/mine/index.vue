@@ -113,10 +113,10 @@
 
 <style lang="scss" scoped>
 .mine-container{
-	min-height: calc(100vh - 180rpx);
+	min-height: calc(100vh - 380rpx);
 }
 .info-main{
-	height: calc(100vh - 180rpx);
+	height: calc(100vh - 380rpx);
 }
 .user-name{
 	font-family: PingFang-SC-Bold;

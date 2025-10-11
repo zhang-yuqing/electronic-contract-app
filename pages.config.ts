@@ -178,6 +178,11 @@ export default defineUniPages({
 		}
 	  },
 	  {
+	    "path": "pages/demand/dingwei",
+	    "type": "page",
+	    "style": {}
+	  },
+	  {
 	    "path": "pages/demand/index",
 	    "type": "page",
 	    "style": {
@@ -223,6 +228,7 @@ export default defineUniPages({
 	    "type": "page",
 	    "layout": "default",
 	    "style": {
+		  "navigationStyle": "custom",
 	      "navigationBarTitleText": ""
 	    }
 	  },

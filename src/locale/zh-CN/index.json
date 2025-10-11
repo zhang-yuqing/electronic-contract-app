@@ -1,0 +1,30 @@
+{
+  "auth": {
+    "login": "登录账户",
+	"enterpriseLogin": "企业登录",
+    "register": "注册账户",
+    "codeLogin": "验证码登录",
+    "qrcodeLogin": "二维码登录",
+	"password": "密码",
+    "forgetPassword": "忘记密码",
+    "resetPassword": "重置密码",
+    "getCode": "获取验证码",
+	"tip1": "我已阅读并同意",
+	"tip2": "《注册与使用协议》",
+	"tip3": "和",
+	"tip4": "《隐私协议》"
+  },
+  "common":{
+	  "placeholder": "请输入",
+	  "selectPlaceholder": "请选择",
+	  "phone": "手机号",
+	  "email": "邮箱",
+	  "langSetting": "多语言设置",
+	  "confirm": "确定",
+	  "cancel": "取消",
+	  "thinking": "在想想",
+	  "confirmOutLogin": "确认退出登录吗",
+	  "changeLanguages": "更改语言"
+	  
+  }
+}

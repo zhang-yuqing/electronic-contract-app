@@ -230,7 +230,7 @@ const operateFunc = (type) => {
 			showRefusePopup.value = true
 			break;
 		case "sign":
-			clickJump("/pages/contractType/signatureFile")
+			clickJump("/pages/contractType/demo")
 			break;
 	}
 }

@@ -114,7 +114,7 @@ onMounted(() => {
   context.value = uni.createCanvasContext('signatureCanvas', this);
   
   // 设置画笔样式
-  context.value.setLineWidth(3);
+  context.value.setLineWidth(5);
   context.value.setLineCap('round');
   context.value.setLineJoin('round');
   context.value.setStrokeStyle('#000000');
@@ -195,25 +195,27 @@ const saveSignature = () => {
   }, this);
 };
 
+
+const coordinates = ref('');
 // 计算触摸点在画布上的相对坐标
 const getPositionInCanvas = (e) => {
   // 获取画布位置信息
   const query = uni.createSelectorQuery().in(this);
-  let coordinates = "";
+  coordinates.value = "";
   
   // 使用同步方式获取位置信息
   query.select('.signature-canvas').boundingClientRect(data => {
-      coordinates = data;
-	  console.log(data.left,data.top)
+      coordinates.value = data;
    }).exec();
-  
-  // 计算相对坐标
-  console.log(coordinates)
-  const x = e.touches[0].clientX - coordinates.left;
-  const y = e.touches[0].clientY - coordinates.top;
-  
-  return { x, y };
+   
+   console.log(coordinates.value)
+   
+   // 计算相对坐标
+   const x = e.touches[0].clientX - coordinates.value.left;
+   const y = e.touches[0].clientY - coordinates.value.top;
+   return { x, y };
 };
+
 
 // 上传签名到服务器 (示例方法)
 const uploadSignature = (tempFilePath) => {

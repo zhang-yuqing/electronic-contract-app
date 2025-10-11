@@ -11,7 +11,7 @@
     <!-- 顶部信用信息区域 -->
     <view class="credit-header">
       <view class="location">
-        <text class="location-text">定位</text>
+        <text class="location-text" @click="clickJump('/pages/demand/dingwei')">{{ address }}</text>
         <uni-icons type="arrowdown" size="14" color="#ffffff" />
       </view>
 
@@ -166,6 +166,10 @@ const score = ref(785)
 const evaluateTime = ref('2025-08-10')
 const markers = ref([150, 300, 450, 600, 750, 900])
 
+//定位信息
+const address = ref('定位');
+const errorAddressMessage = ref('')
+
 // 功能菜单数据
 const topFunctions = ref([
   {
@@ -278,11 +282,62 @@ const demandList = ref([
   },
 ])
 
+// 获取位置
+const getCurrentLocation = () => {
+	// 调用uniapp的定位API
+	uni.getLocation({
+	  type: 'gcj02', // 国测局坐标体系，适用于国内
+	  altitude: false, // 是否获取高度信息
+	  geocode: true, // 是否解析地址信息
+	  highAccuracyExpireTime: 3000, // 高精度定位超时时间
+	  success: (res) => {
+		console.log(res)
+	    address.value = res.address.poiName
+	    
+	    uni.showToast({
+	      title: '定位成功',
+	      icon: 'success'
+	    });
+	  },
+	  fail: (err) => {
+	    
+	    // 根据错误码显示不同的错误信息
+	    switch(err.errCode) {
+	      case 1000:
+	        errorAddressMessage.value = '未知错误';
+	        break;
+	      case 1001:
+	        errorAddressMessage.value = '未授权定位权限';
+	        break;
+	      case 1002:
+	        errorAddressMessage.value = '定位服务未开启';
+	        break;
+	      case 1003:
+	        errorAddressMessage.value = '获取位置信息超时';
+	        break;
+	      case 1004:
+	        errorAddressMessage.value = '位置信息不可用';
+	        break;
+	      default:
+	        errorAddressMessage.value = `定位失败: ${err.errMsg}`;
+	    }
+	    
+	    uni.showToast({
+	      title: errorAddressMessage.value,
+	      icon: 'none'
+	    });
+	    
+	    console.error('定位失败:', err);
+	  }
+	});
+}
+
 onMounted(() => {
   // navigationStyle
   uni.setNavigationBarColor({
     backgroundColor: '#3355FF',
   })
+  getCurrentLocation();
 })
 </script>
 

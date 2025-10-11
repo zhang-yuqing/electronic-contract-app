@@ -1,5 +1,5 @@
 {
-	"name": "MES Mobile Core",
+	"name": "Mobile Core",
 	"version": "1.0.0",
 	"description": "移动端",
 	"author": {
@@ -111,6 +111,7 @@
 		"qs": "6.5.3",
 		"uqrcodejs": "^4.0.7",
 		"vue": "3.4.21",
+		"vue-i18n": "9.1.9",
 		"wot-design-uni": "^1.8.0",
 		"z-paging": "^2.8.6"
 	},

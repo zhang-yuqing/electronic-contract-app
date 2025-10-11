@@ -93,6 +93,11 @@
       }
     },
     {
+      "path": "pages/contractType/demo",
+      "type": "page",
+      "style": {}
+    },
+    {
       "path": "pages/contractType/detail",
       "type": "page",
       "style": {
@@ -172,6 +177,11 @@
       }
     },
     {
+      "path": "pages/demand/dingwei",
+      "type": "page",
+      "style": {}
+    },
+    {
       "path": "pages/demand/homeDetail",
       "type": "page",
       "style": {
@@ -225,6 +235,7 @@
       "type": "page",
       "layout": "default",
       "style": {
+        "navigationStyle": "custom",
         "navigationBarTitleText": ""
       }
     },

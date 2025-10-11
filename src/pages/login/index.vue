@@ -8,7 +8,11 @@
 </route>
 <template>
   <view class="register-container"  :style="{ marginTop: safeAreaInsets?.top + 'px' }">
-    <view class="register-title">登录账户</view>
+	  <Header :headerInfo="headerObj" @headerEvent="switchPage"></Header>
+	<view class="">
+		<wd-img src="../../static/images/lang.png" mode="图片" class="w-100 h-100 lang-img" @click="settingLanguage"></wd-img>
+	</view>
+    <view class="register-title">{{ $t('auth.login') }}</view>
 	<!-- 登录表单区域 -->
     <view class="register-form">
       <!-- 切换选项：手机号/邮箱 -->
@@ -20,7 +24,7 @@
           :active-line-style="{ width: '50%', left: activeTab === 0 ? '0%' : '50%' }"
         ></wd-tab> -->
 		<wd-tabs v-model="activeTab">
-		  <block v-for="item in tabList" :key="item">
+		  <block v-for="(item,i) in tabList" :key="i">
 		    <wd-tab :title="item.name"></wd-tab>
 		  </block>
 		</wd-tabs>
@@ -34,7 +38,7 @@
         </view>
         <input 
           v-model="phoneNumber" 
-          placeholder="请输入手机号" 
+          :placeholder="$t('common.placeholder') + $t('common.phone')" 
           type="number"
           maxlength="11"
           class="phone-input"
@@ -46,7 +50,7 @@
       <view v-if="activeTab === 1" class="input-container email-input">
         <input 
           v-model="email" 
-          placeholder="请输入邮箱" 
+          :placeholder="$t('common.placeholder') + $t('common.email')" 
           type="text"
           class="email-input-field"
           @input="validateEmail"
@@ -57,7 +61,7 @@
 	    <input 
 	      type="password" 
 	      v-model="password" 
-	      placeholder="请输入密码" 
+	      :placeholder="$t('common.placeholder') + $t('auth.password')" 
 		  autocomplete="off"
 	      class="input"
 	      @input="checkPasswordValidity"
@@ -65,7 +69,7 @@
 	  </view>
 		<!-- 忘记密码 -->
 		<view class="text-right">
-			忘记密码
+			{{ $t('auth.forgetPassword') }}
 		</view>
       <!-- 协议同意选项 -->
       <view class="agreement">
@@ -74,10 +78,10 @@
           shape="circle"
           class="agreement-checkbox"
         ></wd-checkbox>
-        <text class="agreement-text">我已阅读并同意</text>
-        <text class="agreement-link" @click="showAgreement">《注册与使用协议》</text>
-        <text class="agreement-text">和</text>
-        <text class="agreement-link" @click="showPrivacy">《隐私协议》</text>
+        <text class="agreement-text">{{ $t('auth.tip1') }}</text>
+        <text class="agreement-link" @click="showAgreement">{{ $t('auth.tip2') }}</text>
+        <text class="agreement-text">{{ $t('auth.tip3') }}</text>
+        <text class="agreement-link" @click="showPrivacy">{{ $t('auth.tip4') }}</text>
       </view>
 
       <!-- 登录按钮 -->
@@ -86,16 +90,16 @@
         :disabled="!canProceed"
         @click="goToNextStep"
       >
-        登录
+        {{$t('auth.login')}}
       </wd-button>
 
       <!-- 其他操作 -->
       <view class="flex mt-20rpx">
-      	<view class="code w-50" @click="jumpPage('/pages/login/codeLogin')">验证码登录</view>
-      	<view class="text-right w-50 register" @click="jumpPage('/pages/register/index')">注册账户</view>
+      	<view class="code w-50" @click="jumpPage('/pages/login/codeLogin')">{{ $t('auth.codeLogin') }}</view>
+      	<view class="text-right w-50 register" @click="jumpPage('/pages/register/index')">{{ $t('auth.register') }}</view>
       </view>
     </view>
-
+	
     <!-- 企业注册按钮 -->
     <view class="enterprise-register">
       <wd-button 
@@ -104,26 +108,106 @@
         class="enterprise-btn"
         @click="goToEnterpriseRegister"
       >
-        企业登录
+        {{ $t('auth.enterpriseLogin') }}
       </wd-button>
     </view>
+	<!-- 多语言设置 -->
+	<wd-popup v-model="showRefusePopup" position="bottom" custom-style="height: 70vh;background:#F5F5F5;border-top-right-radius: 18rpx;	border-top-left-radius: 18rpx;">
+		<view class="flex flex-col h-full p-relative">
+			<view class="flex popup-style justify-center items-center h-70px relative">
+				<wd-text :text="$t('common.langSetting')" size="16px" bold />
+				
+				<wd-button class="!absolute left-10px" type="icon" icon="close" size="small"
+					@click="showRefusePopup = false" />
+			</view>
+			<view class="bg-#ffffff list-con-radius">
+				<view class="list-con" v-for="(item,i) in langList" :key="i" @click="showSelectLang(item)">
+					<view class="alone-list-con-text">
+						{{ item.name }}
+					</view>
+				</view>
+			</view>
+			<!-- <view class="w-100% px-15px pt-24px pb-24px box-border popup-bottom-btn">
+				<SubmitBtn :btnInfo="{isdisabled:true,btnText:$t('common.confirm')}" @click="onConfirm"></SubmitBtn>
+			</view> -->
+		</view>
+	</wd-popup>	
+	<!-- 确认切换语言 -->
+	<wd-popup v-model="showSettingLang" custom-style="width:80vw;height:300rpx;border-radius:24rpx;" @close="handleClose">
+	  <view class="popup-confirm-custom-txt">{{ $t('common.changeLanguages') + ':' + langInfo.name  }}</view>
+	  <view class="flex">
+	  	<view class="popup-confirm-flex-btn" @click="handleChange">
+	  		{{ $t('common.confirm') }}
+	  	</view>
+		<view class="popup-confirm-flex-btn" @click="showSettingLang = false">
+			{{ $t('common.thinking') }}
+		</view>
+	  </view>
+	</wd-popup>
   </view>
 </template>
 
 <script setup>
 import { ref, computed } from 'vue';
 import { useRouter } from 'vue-router';
+
+import { useI18n } from 'vue-i18n';
+const { t } = useI18n(); // 获取 t 函数
+// import { $t } from '@/utils/common'; // 导入你的辅助函数
 // 获取屏幕边界到安全区域距离
 const { safeAreaInsets } = uni.getSystemInfoSync();
-console.log(safeAreaInsets,'---')
+// console.log(safeAreaInsets,'---')
+import { changeLanguage } from '../../locale'
+const headerObj = ref({
+	name: '',
+	url: "",
+	isEmit: true
+});
+// 获取当前语言
+// const { global } = useI18n()
+// console.log(uni.getStorageSync('app-locale'))
+// const currentLang = locale : { locale }
+
+const showRefusePopup = ref(false);
+
+const showSettingLang = ref(false);
+const langInfo = ref(null)
+const showSelectLang = (obj) => {
+	showSettingLang.value = true;
+	langInfo.value = obj;
+}
+
+const settingLanguage = () => {
+	showRefusePopup.value = true;
+}
+// 切换语言
+const handleChange = () => { 
+	showSettingLang.value = false;
+	showRefusePopup.value = false;
+	changeLanguage(langInfo.value.value)
+}
+
 // 路由实例
 const router = useRouter();
 
 // 切换选项数据
-const tabList = [
-  { name: '手机号' },
-  { name: '邮箱' }
-];
+const tabList = computed(() => {
+	return [
+		{ name: t('common.phone') },
+		{ name: t('common.email') },
+	]
+}) ;
+
+const langList = ref([
+	{
+		name: "简体中文",
+		value: "zh-CN"
+	},
+	{
+		name: "English",
+		value: "en-US"
+	}
+])
 const activeTab = ref(0);
 
 // 表单数据
@@ -213,8 +297,18 @@ const showPrivacy = () => {
 </script>
 
 <style scoped lang="scss">
+.lang-img{
+	width: 40rpx;
+	height: 40rpx;
+	position: fixed;
+	right: 30rpx;
+}
+.header-top{
+	padding: 0 !important;
+}
 .register-container {
-  height: calc(100vh - 44px); // 100vh;
+  padding-top: 80rpx;
+  height: calc(100vh - 80rpx); // 100vh;
   overflow: hidden;
   background-color: #ffffff;
   display: flex;
@@ -224,7 +318,7 @@ const showPrivacy = () => {
 	width: 100vw;
 	height: 60rpx;
 	padding: 0 30rpx;
-	margin-top: 41rpx;
+	margin-top: 65rpx;
 	font-family: PingFang-SC-Bold;
 	font-size: 60rpx;
 	color: #333333;
@@ -406,5 +500,32 @@ const showPrivacy = () => {
     color: #303133;
     background-color: transparent;
   }
+}
+.popup-style{
+	background: #ffffff;
+}
+.popup-bottom-btn{
+	position: fixed;
+	bottom: 0;
+	/* background-color: #ffffff; */
+}
+.list-con-radius{
+	border-radius: 12rpx;
+	background-color: #FFFFFF;
+	margin-top: 30rpx;
+}
+.alone-list-con,.list-con{
+	font-family: PingFang-SC-Bold;
+	width: calc(100vw - 120rpx);
+	height: 98rpx;
+	padding: 0 30rpx;
+	line-height: 98rpx;
+	display: flex;
+	position: relative;
+}
+.alone-list-con-text{
+	font-family: PingFang-SC-Bold;
+	font-size: 28rpx;
+	color: #333333;
 }
 </style>

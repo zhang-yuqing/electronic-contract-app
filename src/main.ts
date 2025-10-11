@@ -7,8 +7,12 @@ import { createSSRApp } from 'vue'
 import App from './App.vue'
 import { prototypeInterceptor, requestInterceptor, routeInterceptor } from './interceptors'
 import store from './store'
-
+import i18n from './locale'  //第一步  引入locale文件夹下的index
 // window.wx = undefined
+
+// import { createI18n } from 'vue-i18n';
+
+// console.log(createI18n)
 
 export function createApp() {
 	const app = createSSRApp(App)
@@ -17,7 +21,7 @@ export function createApp() {
 	app.use(requestInterceptor)
 	app.use(prototypeInterceptor)
 	app.use(VueQueryPlugin)
-
+	app.use(i18n)
 	return {
 		app,
 	}

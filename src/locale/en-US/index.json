@@ -1,0 +1,29 @@
+{
+	"auth": {
+		"login": "Login account",
+		"enterpriseLogin": "Enterprise Login",
+		"register": "Register an account",
+		"codeLogin": "Verification code login",
+		"qrcodeLogin": "Qr code login",
+		"password": "Password",
+		"forgetPassword": "Forget password",
+		"resetPassword": "Reset password",
+		"getCode": "Get verification code",
+		"tip1": "I have read and agreed",
+		"tip2": "《Registration and Usage Agreement》",
+		"tip3": "and",
+		"tip4": "《Privacy Policy》"
+    },
+	"common":{
+	  "placeholder": "Please enter",
+	  "selectPlaceholder": "Please select",
+	  "phone": "Phone",
+	  "email": "Email",
+	  "langSetting": "Multilingual Settings",
+	  "confirm": "Confirm",
+	  "cancel": "Cancel",
+	  "thinking": "Just thinking",
+	  "confirmOutLogin": "Are you sure you are logging out",
+	  "changeLanguages": "Change languages"
+	}
+}

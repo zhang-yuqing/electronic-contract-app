@@ -200,3 +200,27 @@ body {
 	/* min-height: 100vh; */
 	overflow: hidden;
 }
+.popup-confirm-custom-txt{
+	font-family: PingFang-SC-Medium;
+	font-size: 32rpx;
+	text-align: center;
+	width: 100%;
+	height: 200rpx;
+	line-height: 200rpx;
+	border-bottom: 1px solid #DDDDDD;
+	color: #333333;
+}
+.popup-confirm-flex-btn{
+	width: 50%;
+	height: 99rpx;
+	text-align: center;
+	line-height: 99rpx;
+	font-family: PingFang-SC-Regular;
+	font-weight: 500;
+	font-size: 32rpx;
+	color: #666666;
+}
+.popup-confirm-flex-btn:nth-child(1){
+	color: #3355FF;
+	border-right: 1px solid #DDDDDD;
+}
