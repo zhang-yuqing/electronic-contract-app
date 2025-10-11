@@ -8,19 +8,14 @@
 </route>
 <template>
   <view class="register-container"  :style="{ marginTop: safeAreaInsets?.top + 'px' }">
-    <view class="register-title">登录账户</view>
+	<Header :headerInfo="headerObj" @headerEvent="switchPage"></Header>
+    <view class="register-title">{{ $t('auth.login') }}</view>
 	<!-- 登录表单区域 -->
     <view class="register-form">
       <!-- 切换选项：手机号/邮箱 -->
-      <view class="register-tabs">
-        <!-- <wd-tab 
-          v-model="activeTab" 
-          :list="tabList" 
-          @change="handleTabChange"
-          :active-line-style="{ width: '50%', left: activeTab === 0 ? '0%' : '50%' }"
-        ></wd-tab> -->
+      <view class="register-tabs"> 
 		<wd-tabs v-model="activeTab">
-		  <block v-for="item in tabList" :key="item">
+		  <block v-for="(item,i) in tabList" :key="i">
 		    <wd-tab :title="item.name"></wd-tab>
 		  </block>
 		</wd-tabs>
@@ -34,7 +29,7 @@
         </view>
         <input 
           v-model="phoneNumber" 
-          placeholder="请输入手机号" 
+          :placeholder="$t('common.placeholder') + $t('common.phone')" 
           type="number"
           maxlength="11"
           class="phone-input"
@@ -46,7 +41,7 @@
       <view v-if="activeTab === 1" class="input-container email-input">
         <input 
           v-model="email" 
-          placeholder="请输入邮箱" 
+          :placeholder="$t('common.placeholder') + $t('common.email')" 
           type="text"
           class="email-input-field"
           @input="validateEmail"
@@ -57,13 +52,13 @@
 	    <input 
 	      type="password" 
 	      v-model="password" 
-	      :placeholder="activeTab === 1 ? '请输密码' : '请输验证码'" 
+	      :placeholder="activeTab === 1 ? $t('common.placeholder') + ' ' + $t('auth.password') : $t('common.placeholder') + ' ' + $t('auth.code')" 
 		  autocomplete="off"
 	      class="input"
 	      @input="checkPasswordValidity"
 	    />
 		<view class="code-text-style" v-if="activeTab !== 1" @click="getCode">
-				获取验证码
+			{{ $t('auth.getCode') }}
 		</view>
 	  </view>
       <!-- 协议同意选项 -->
@@ -73,10 +68,10 @@
           shape="circle"
           class="agreement-checkbox"
         ></wd-checkbox>
-        <text class="agreement-text">我已阅读并同意</text>
-        <text class="agreement-link" @click="showAgreement">《注册与使用协议》</text>
-        <text class="agreement-text">和</text>
-        <text class="agreement-link" @click="showPrivacy">《隐私协议》</text>
+        <text class="agreement-text">{{ $t('auth.tip1') }}</text>
+        <text class="agreement-link" @click="showAgreement">{{ $t('auth.tip2') }}</text>
+        <text class="agreement-text">{{ $t('auth.tip3') }}</text>
+        <text class="agreement-link" @click="showPrivacy">{{ $t('auth.tip4') }}</text>
       </view>
 
       <!-- 登录按钮 -->
@@ -85,13 +80,13 @@
         :disabled="!canProceed"
         @click="goToNextStep"
       >
-        登录
+         {{$t('auth.login')}}
       </wd-button>
 
       <!-- 其他操作 -->
       <view class="flex mt-20rpx">
-      	<view class="code w-50" @click="jumpPage('/pages/login/index')">密码登录</view>
-      	<view class="text-right w-50 register">注册账户</view>
+      	<view class="code w-50" @click="jumpPage('/pages/login/index')">{{ $t('auth.passwordLogin') }}</view>
+      	<view class="text-right w-50 register" @click="jumpPage('/pages/register/index')">{{ $t('auth.register') }}</view>
       </view>
     </view>
 
@@ -103,7 +98,7 @@
         class="enterprise-btn"
         @click="goToEnterpriseRegister"
       >
-        企业登录
+        {{ $t('auth.enterpriseLogin') }}
       </wd-button>
     </view>
   </view>
@@ -112,17 +107,27 @@
 <script setup>
 import { ref, computed } from 'vue';
 import { useRouter } from 'vue-router';
+import { useI18n } from 'vue-i18n';
+const { t } = useI18n(); // 获取 t 函数
+
+const headerObj = ref({
+	name: '',
+	url: "",
+	isEmit: true
+});
 // 获取屏幕边界到安全区域距离
 const { safeAreaInsets } = uni.getSystemInfoSync();
-console.log(safeAreaInsets,'---')
+// console.log(safeAreaInsets,'---')
 // 路由实例
 const router = useRouter();
 
 // 切换选项数据
-const tabList = [
-  { name: '手机号' },
-  { name: '邮箱' }
-];
+const tabList = computed(() => {
+	return [
+		{ name: t('common.phone') },
+		{ name: t('common.email') },
+	]
+}) ;
 const activeTab = ref(0);
 
 // 表单数据
@@ -212,8 +217,12 @@ const showPrivacy = () => {
 </script>
 
 <style scoped lang="scss">
+.header-top{
+	padding: 0 !important;
+}
 .register-container {
-  height: calc(100vh - 44px); // 100vh;
+  padding-top: 80rpx;
+  height: calc(100vh - 80rpx); // 100vh;
   overflow: hidden;
   background-color: #ffffff;
   display: flex;
@@ -223,7 +232,7 @@ const showPrivacy = () => {
 	width: 100vw;
 	height: 60rpx;
 	padding: 0 30rpx;
-	margin-top: 41rpx;
+	margin-top: 65rpx;
 	font-family: PingFang-SC-Bold;
 	font-size: 60rpx;
 	color: #333333;

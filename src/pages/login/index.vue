@@ -8,9 +8,9 @@
 </route>
 <template>
   <view class="register-container"  :style="{ marginTop: safeAreaInsets?.top + 'px' }">
-	  <Header :headerInfo="headerObj" @headerEvent="switchPage"></Header>
+    <Header :headerInfo="headerObj" @headerEvent="switchPage"></Header>
 	<view class="">
-		<wd-img src="../../static/images/lang.png" mode="图片" class="w-100 h-100 lang-img" @click="settingLanguage"></wd-img>
+		<wd-img src="../../static/images/lang.png" :mode="$t('common.img')" class="w-100 h-100 lang-img" @click="settingLanguage"></wd-img>
 	</view>
     <view class="register-title">{{ $t('auth.login') }}</view>
 	<!-- 登录表单区域 -->

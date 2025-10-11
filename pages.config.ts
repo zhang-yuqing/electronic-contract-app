@@ -219,7 +219,7 @@ export default defineUniPages({
 	    "path": "pages/login/codeLogin",
 	    "type": "page",
 	    "style": {
-			// "navigationStyle": "custom",
+			"navigationStyle": "custom",
 			"navigationBarTitleText": ""
 		}
 	  },
@@ -276,6 +276,7 @@ export default defineUniPages({
 	    "type": "page",
 	    "layout": "default",
 	    "style": {
+		  "navigationStyle": "custom",
 	      "navigationBarTitleText": ""
 	    }
 	  },

@@ -9,8 +9,8 @@
 </route>
 <template>
   <view class="register-container"  :style="{ marginTop: safeAreaInsets?.top + 'px' }">
-    
-	<view class="register-title">注册账户</view>
+    <Header :headerInfo="headerObj" @headerEvent="switchPage"></Header>
+	<view class="register-title"> {{ $t('auth.register') }} </view>
 	<!-- 注册表单区域 -->
     <view class="register-form">
       <!-- 切换选项：手机号/邮箱 -->
@@ -22,7 +22,7 @@
           :active-line-style="{ width: '50%', left: activeTab === 0 ? '0%' : '50%' }"
         ></wd-tab> -->
 		<wd-tabs v-model="activeTab">
-		  <block v-for="item in tabList" :key="item">
+		  <block v-for="(item,i) in tabList" :key="i">
 		    <wd-tab :title="item.name"></wd-tab>
 		  </block>
 		</wd-tabs>
@@ -36,7 +36,7 @@
         </view>
         <input 
           v-model="phoneNumber" 
-          placeholder="请输入手机号" 
+          :placeholder="$t('common.placeholder') + $t('common.phone')" 
           type="number"
           maxlength="11"
           class="phone-input"
@@ -48,7 +48,7 @@
       <view v-if="activeTab === 1" class="input-container email-input">
         <input 
           v-model="email" 
-          placeholder="请输入邮箱" 
+          :placeholder="$t('common.placeholder') + $t('common.email')" 
           type="text"
           class="email-input-field"
           @input="validateEmail"
@@ -62,10 +62,10 @@
           shape="circle"
           class="agreement-checkbox"
         ></wd-checkbox>
-        <text class="agreement-text">我已阅读并同意</text>
-        <text class="agreement-link" @click="showAgreement">《注册与使用协议》</text>
-        <text class="agreement-text">和</text>
-        <text class="agreement-link" @click="showPrivacy">《隐私协议》</text>
+        <text class="agreement-text">{{ $t('auth.tip1') }}</text>
+        <text class="agreement-link" @click="showAgreement">{{ $t('auth.tip2') }}</text>
+        <text class="agreement-text">{{ $t('auth.tip3') }}</text>
+        <text class="agreement-link" @click="showPrivacy">{{ $t('auth.tip4') }}</text>
       </view>
 
       <!-- 下一步按钮 -->
@@ -74,12 +74,12 @@
         :disabled="!canProceed"
         @click="goToNextStep"
       >
-        下一步
+        {{ $t('common.next') }}
       </wd-button>
 
       <!-- 其他登录方式 -->
       <view class="other-login" @click="goToPasswordLogin">
-        <text>使用账号密码登录</text>
+        <text>{{ $t('auth.accountPassword') }}</text>
         <wd-icon name="arrow-right" size="16" class="login-arrow" />
       </view>
     </view>
@@ -92,7 +92,7 @@
         class="enterprise-btn"
         @click="goToEnterpriseRegister"
       >
-        企业注册
+        {{ $t('auth.enterpriseLogin') }}
       </wd-button>
     </view>
   </view>
@@ -101,17 +101,25 @@
 <script setup>
 import { ref, computed } from 'vue';
 import { useRouter } from 'vue-router';
+import { useI18n } from 'vue-i18n';
+const { t } = useI18n(); // 获取 t 函数
 // 获取屏幕边界到安全区域距离
 const { safeAreaInsets } = uni.getSystemInfoSync();
-console.log(safeAreaInsets,'---')
+// console.log(safeAreaInsets,'---')
 // 路由实例
 const router = useRouter();
-
+const headerObj = ref({
+	name: '',
+	url: "",
+	isEmit: true
+});
 // 切换选项数据
-const tabList = [
-  { name: '手机号' },
-  { name: '邮箱' }
-];
+const tabList = computed(() => {
+	return [
+		{ name: t('common.phone') },
+		{ name: t('common.email') },
+	]
+}) ;
 const activeTab = ref(0);
 
 // 表单数据
@@ -195,17 +203,21 @@ onLoad(() => {
 
 <style scoped lang="scss">
 .register-container {
-  height: calc(100vh - 44px); // 100vh;
+  padding-top: 80rpx;
+  height: calc(100vh - 80rpx); // 100vh;
   overflow: hidden;
   background-color: #ffffff;
   display: flex;
   flex-direction: column;
 }
+.header-top{
+	padding: 0 !important;
+}
 .register-title{
 	width: 100vw;
 	height: 60rpx;
 	padding: 0 30rpx;
-	margin-top: 41rpx;
+	margin-top: 65rpx;
 	font-family: PingFang-SC-Bold;
 	font-size: 60rpx;
 	color: #333333;
