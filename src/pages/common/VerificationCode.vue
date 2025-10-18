@@ -78,8 +78,12 @@ export default {
 	  }
 	  this.$emit('complete', code,false);
     },
-	
-	//清空验证码
+	//验证码赋值
+	setCode(data){
+		console.log('验证码赋值')
+		this.codeArray = data
+	},
+ 	//清空验证码
 	resetCode () {
 		this.codeArray = [];
 		this.currentIndex = 0 

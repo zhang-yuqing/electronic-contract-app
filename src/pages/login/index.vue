@@ -16,34 +16,41 @@
 	<!-- 登录表单区域 -->
     <view class="register-form">
       <!-- 切换选项：手机号/邮箱 -->
-      <view class="register-tabs">
+      <!-- <view class="register-tabs"> -->
         <!-- <wd-tab 
           v-model="activeTab" 
           :list="tabList" 
           @change="handleTabChange"
           :active-line-style="{ width: '50%', left: activeTab === 0 ? '0%' : '50%' }"
         ></wd-tab> -->
-		<wd-tabs v-model="activeTab">
+		<!-- <wd-tabs v-model="activeTab">
 		  <block v-for="(item,i) in tabList" :key="i">
 		    <wd-tab class="tab-item-text" :title="item.name"></wd-tab>
 		  </block>
-		</wd-tabs>
-      </view>
+		</wd-tabs> -->
+      <!-- </view> -->
 
       <!-- 手机号输入框 -->
       <view v-if="activeTab === 0" class="input-container">
         <view class="phone-prefix">
-          <span>+86</span>
+          <span>+66</span>
           <wd-icon name="arrow-down" size="14" class="prefix-icon" />
         </view>
         <input 
           v-model="phoneNumber" 
           :placeholder="$t('common.placeholder') + $t('common.phone')" 
           type="number"
-          maxlength="11"
           class="phone-input"
           @input="validatePhone"
         ></input>
+		<!-- <input
+		  v-model="phoneNumber" 
+		  :placeholder="$t('common.placeholder') + $t('common.phone')" 
+		  type="number"
+		  maxlength="11"
+		  class="input"
+		  @input="validatePhone"
+		 /> -->
       </view>
 
       <!-- 邮箱输入框 -->
@@ -68,9 +75,9 @@
 	    />
 	  </view>
 		<!-- 忘记密码 -->
-		<view class="text-right">
+		<!-- <view class="text-right">
 			{{ $t('auth.forgetPassword') }}
-		</view>
+		</view> -->
       <!-- 协议同意选项 -->
       <view class="agreement">
         <wd-checkbox 
@@ -101,7 +108,7 @@
     </view>
 	
     <!-- 企业注册按钮 -->
-    <view class="enterprise-register">
+    <!-- <view class="enterprise-register">
       <wd-button 
         type="default" 
         shape="round"
@@ -110,7 +117,7 @@
       >
         {{ $t('auth.enterpriseLogin') }}
       </wd-button>
-    </view>
+    </view> -->
 	<!-- 多语言设置 -->
 	<wd-popup v-model="showRefusePopup" position="bottom" custom-style="height: 70vh;background:#F5F5F5;border-top-right-radius: 18rpx;	border-top-left-radius: 18rpx;">
 		<view class="flex flex-col h-full p-relative">
@@ -133,7 +140,7 @@
 		</view>
 	</wd-popup>	
 	<!-- 确认切换语言 -->
-	<wd-popup v-model="showSettingLang" custom-style="width:80vw;height:300rpx;border-radius:24rpx;" @close="handleClose">
+	<wd-popup v-model="showSettingLang" custom-style="width:80vw;height:300rpx;border-radius:24rpx;" @close="showSettingLang = false">
 	  <view class="popup-confirm-custom-txt">{{ $t('common.changeLanguages') + ':' + langInfo.name  }}</view>
 	  <view class="flex">
 	  	<view class="popup-confirm-flex-btn" @click="handleChange">
@@ -150,14 +157,25 @@
 <script setup>
 import { ref, computed } from 'vue';
 import { useRouter } from 'vue-router';
-
+import { userLogin } from '@/service/index'
 import { useI18n } from 'vue-i18n';
 const { t } = useI18n(); // 获取 t 函数
-// import { $t } from '@/utils/common'; // 导入你的辅助函数
+import { useAuthStore } from '@/store/auth'
+import { useUserStore } from '@/store/user'
+import { useToast } from 'wot-design-uni'
+const toast = useToast()
+const authStore = useAuthStore()
+const userStore = useUserStore()
+
 // 获取屏幕边界到安全区域距离
 const { safeAreaInsets } = uni.getSystemInfoSync();
 // console.log(safeAreaInsets,'---')
 import { changeLanguage } from '../../locale'
+
+import { langInfoData,handleIsCode } from '@/utils/common'
+
+
+
 const headerObj = ref({
 	name: '',
 	url: "",
@@ -198,20 +216,7 @@ const tabList = computed(() => {
 	]
 }) ;
 
-const langList = ref([
-	{
-		name: "简体中文",
-		value: "zh-CN"
-	},
-	{
-		name: "English",
-		value: "en-US"
-	},
-	{
-		name: "ภาษาไทย",
-		value: "th-TH"
-	}
-])
+const langList = langInfoData();
 const activeTab = ref(0);
 
 // 表单数据
@@ -228,7 +233,7 @@ const handleTabChange = (index) => {
 // 验证手机号
 const validatePhone = (value) => {
   // 简单的手机号验证规则
-  return /^1[3-9]\d{9}$/.test(value);
+  return value///^1[3-9]\d{9}$/.test(value);
 };
 
 // 验证邮箱
@@ -238,7 +243,7 @@ const validateEmail = (value) => {
 };
 
 const checkPasswordValidity = () => {
-	console.log(!password.value)
+	// console.log(!password.value)
 	if(!password.value)return; 
 }
 
@@ -258,21 +263,26 @@ const jumpPage = (url) => {
   })
 };
 
-// 处理语言切换
-const handleLanguage = () => {
-  uni.showToast('语言切换功能待实现');
-};
 
 // 前往下一步
-const goToNextStep = () => {
+const goToNextStep = async() => {
 	let type = activeTab.value === 0 ? 'phone' : 'email';
 	let value = activeTab.value === 0 ? phoneNumber.value : email.value;
-	uni.switchTab({
-		url:'/pages/home/index'
-	})
-  //   uni.navigateTo({
-		// url: `/pages/register/verifyCode?type=${type}&account=${value}`,
-  //   });
+	// uni.switchTab({
+	// 	url:'/pages/contractModule/index'
+	// })
+	let parame = {
+		mobile:"66" + phoneNumber.value,
+		password: password.value,
+		loginType: 1 ,//1-手机密码，2-手机验证码
+	}
+	const { code,data,msg } = await userLogin(parame)
+	if(!handleIsCode(code)){ return }
+	userStore.setUserInfo(data)
+	authStore.setToken(data.token)
+    uni.navigateTo({
+		url: `/pages/contractModule/index`,
+    });
 };
 
 // 前往密码登录
@@ -291,13 +301,17 @@ const goToEnterpriseRegister = () => {
 
 // 显示注册协议
 const showAgreement = () => {
-  uni.showToast('注册与使用协议待实现');
+  toast.show(t('auth.agreement'))
 };
 
 // 显示隐私协议
 const showPrivacy = () => {
-  uni.showToast('隐私协议待实现');
+	toast.show(t('auth.agreement'))
 };
+
+onLoad(() => {
+	authStore.logout()
+})
 </script>
 
 <style scoped lang="scss">
@@ -306,6 +320,7 @@ const showPrivacy = () => {
 	height: 40rpx;
 	position: fixed;
 	right: 30rpx;
+	top: 140rpx;
 }
 .header-top{
 	padding: 0 !important;
@@ -379,12 +394,14 @@ const showPrivacy = () => {
    font-size: 32rpx;
    padding: 0 10rpx;
  }
- 
+.input-no-bor{
+	border-bottom: none !important;
+}
 .input-container {
   display: flex;
   align-items: center;
   border-bottom: 1px solid #eee;
-  padding-bottom: 15rpx;
+  padding-bottom: 10rpx;
   // margin-top: 20rpx;
   .phone-prefix {
     display: flex;
@@ -401,9 +418,9 @@ const showPrivacy = () => {
   
   .phone-input {
     flex: 1;
-    font-size: 30rpx;
+    font-size: 32rpx;
     ::v-deep .wd-input__control {
-      font-size: 30rpx;
+      font-size: 32rpx;
 	  font-family: PingFang-SC-Medium;
       height: 48rpx;
       line-height: 48rpx;
@@ -414,10 +431,10 @@ const showPrivacy = () => {
 .email-input {
   .email-input-field {
 	  flex: 1;
-	  font-size: 30rpx;
+	  font-size: 32rpx;
     ::v-deep .wd-input__control {
 	  font-family: PingFang-SC-Medium;
-      font-size: 30rpx;
+      font-size: 32rpx;
       height: 48rpx;
       line-height: 48rpx;
     }

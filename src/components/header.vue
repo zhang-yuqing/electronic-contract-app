@@ -20,7 +20,7 @@
 	})
 	const backPage = (isEmit,url) => {
 		if(isEmit){
-			emit("headerEvent")
+			emit("headerEvent",url)
 			return;
 		}
 		uni.navigateTo({

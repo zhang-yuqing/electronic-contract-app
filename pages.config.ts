@@ -96,6 +96,34 @@ export default defineUniPages({
 	    }
 	  },
 	  {
+	    "path": "pages/contractModule/index",
+	    "type": "page",
+	    "style": {
+	  	  "navigationStyle": "custom"
+	    }
+	  },
+	  {
+	    "path": "pages/contractModule/initiate",
+	    "type": "page",
+	    "style": {
+	  	  "navigationStyle": "custom"
+	    }
+	  },
+	  {
+	    "path": "pages/contractModule/viewPDF",
+	    "type": "page",
+	    "style": {
+	  	  "navigationStyle": "custom"
+	    }
+	  },
+	  {
+	    "path": "pages/contractModule/userInfo",
+	    "type": "page",
+	    "style": {
+	  	  "navigationStyle": "custom"
+	    }
+	  },
+	  {
 	    "path": "pages/contractType/detail",
 	    "type": "page",
 	    "style": {
@@ -285,6 +313,7 @@ export default defineUniPages({
 	    "type": "page",
 	    "layout": "default",
 	    "style": {
+			"navigationStyle": "custom",
 	      "navigationBarTitleText": ""
 	    }
 	  },
@@ -301,6 +330,7 @@ export default defineUniPages({
 	    "type": "page",
 	    "layout": "default",
 	    "style": {
+			"navigationStyle": "custom",
 	      "navigationBarTitleText": ""
 	    }
 	  },

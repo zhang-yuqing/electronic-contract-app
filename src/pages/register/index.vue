@@ -14,31 +14,24 @@
 	<!-- 注册表单区域 -->
     <view class="register-form">
       <!-- 切换选项：手机号/邮箱 -->
-      <view class="register-tabs">
-        <!-- <wd-tab 
-          v-model="activeTab" 
-          :list="tabList" 
-          @change="handleTabChange"
-          :active-line-style="{ width: '50%', left: activeTab === 0 ? '0%' : '50%' }"
-        ></wd-tab> -->
+      <!-- <view class="register-tabs">
 		<wd-tabs v-model="activeTab">
 		  <block v-for="(item,i) in tabList" :key="i">
 		    <wd-tab :title="item.name"></wd-tab>
 		  </block>
 		</wd-tabs>
-      </view>
+      </view> -->
 
       <!-- 手机号输入框 -->
       <view v-if="activeTab === 0" class="input-container">
         <view class="phone-prefix">
-          <span>+86</span>
+          <span>+66</span>
           <wd-icon name="arrow-down" size="14" class="prefix-icon" />
         </view>
         <input 
           v-model="phoneNumber" 
           :placeholder="$t('common.placeholder') + $t('common.phone')" 
           type="number"
-          maxlength="11"
           class="phone-input"
           @input="validatePhone"
         ></input>
@@ -85,7 +78,7 @@
     </view>
 
     <!-- 企业注册按钮 -->
-    <view class="enterprise-register">
+    <!-- <view class="enterprise-register">
       <wd-button 
         type="default" 
         shape="round"
@@ -94,7 +87,7 @@
       >
         {{ $t('auth.enterpriseLogin') }}
       </wd-button>
-    </view>
+    </view> -->
   </view>
 </template>
 
@@ -135,7 +128,7 @@ const handleTabChange = (index) => {
 // 验证手机号
 const validatePhone = (value) => {
   // 简单的手机号验证规则
-  return /^1[3-9]\d{9}$/.test(value);
+  return value //^1[3-9]\d{9}$/.test(value);
 };
 
 // 验证邮箱

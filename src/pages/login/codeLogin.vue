@@ -13,18 +13,18 @@
 	<!-- 登录表单区域 -->
     <view class="register-form">
       <!-- 切换选项：手机号/邮箱 -->
-      <view class="register-tabs"> 
+     <!-- <view class="register-tabs"> 
 		<wd-tabs v-model="activeTab">
 		  <block v-for="(item,i) in tabList" :key="i">
 		    <wd-tab :title="item.name"></wd-tab>
 		  </block>
 		</wd-tabs>
-      </view>
+      </view> -->
 
       <!-- 手机号输入框 -->
       <view v-if="activeTab === 0" class="input-container">
         <view class="phone-prefix">
-          <span>+86</span>
+          <span>+66</span>
           <wd-icon name="arrow-down" size="14" class="prefix-icon" />
         </view>
         <input 
@@ -34,7 +34,7 @@
           maxlength="11"
           class="phone-input"
           @input="validatePhone"
-        ></input>
+        ></input><!--phone-input-->
       </view>
 
       <!-- 邮箱输入框 -->
@@ -50,15 +50,15 @@
 	  
 	  <view class="input-item p-relative">
 	    <input 
-	      type="password" 
+	      type="input" 
 	      v-model="password" 
-	      :placeholder="activeTab === 1 ? $t('common.placeholder') + ' ' + $t('auth.password') : $t('common.placeholder') + ' ' + $t('auth.code')" 
+	      :placeholder="activeTab === 1 ? $t('common.placeholder')  + $t('auth.password') : $t('common.placeholder') + $t('auth.code')" 
 		  autocomplete="off"
 	      class="input"
 	      @input="checkPasswordValidity"
 	    />
 		<view class="code-text-style" v-if="activeTab !== 1" @click="getCode">
-			{{ $t('auth.getCode') }}
+			{{ isGetRes == true ? countdown + codeText : $t('auth.getCode')}}
 		</view>
 	  </view>
       <!-- 协议同意选项 -->
@@ -91,7 +91,7 @@
     </view>
 
     <!-- 企业注册按钮 -->
-    <view class="enterprise-register">
+    <!-- <view class="enterprise-register">
       <wd-button 
         type="default" 
         shape="round"
@@ -100,15 +100,24 @@
       >
         {{ $t('auth.enterpriseLogin') }}
       </wd-button>
-    </view>
+    </view> -->
   </view>
 </template>
 
 <script setup>
 import { ref, computed } from 'vue';
 import { useRouter } from 'vue-router';
+import { userLogin,getVerificationCode } from '@/service/index'
 import { useI18n } from 'vue-i18n';
+import { handleIsCode } from '@/utils/common'
+import { useToast } from 'wot-design-uni'
+import { useAuthStore } from '@/store/auth'
+import { useUserStore } from '@/store/user'
+const toast = useToast()
 const { t } = useI18n(); // 获取 t 函数
+
+const authStore = useAuthStore()
+const userStore = useUserStore()
 
 const headerObj = ref({
 	name: '',
@@ -144,7 +153,7 @@ const handleTabChange = (index) => {
 // 验证手机号
 const validatePhone = (value) => {
   // 简单的手机号验证规则
-  return /^1[3-9]\d{9}$/.test(value);
+  return value///^1[3-9]\d{9}$/.test(value);
 };
 
 // 验证邮箱
@@ -154,9 +163,31 @@ const validateEmail = (value) => {
 };
 
 const checkPasswordValidity = () => {
-	console.log(!password.value)
+	// console.log(!password.value)
 	if(!password.value)return; 
 }
+
+//验证码显示
+const codeText = ref(t('auth.timeCode'))
+
+// 倒计时
+const countdown = ref(60);
+const isGetRes = ref(false)
+// 开始倒计时
+const startCountdown = () => {
+  const timer = setInterval(() => {
+    if (countdown.value > 0) {
+      countdown.value--;
+    } else {
+      clearInterval(timer);
+    }
+	if (countdown.value == 0){
+		// password.value = "";
+		isGetRes.value = false;
+		// console.log(isGetRes.value)
+	}
+  }, 1000);
+};
 
 // 计算是否可以登录
 const canProceed = computed(() => {
@@ -174,21 +205,41 @@ const jumpPage = (url) => {
   })
 };
 
-// 处理语言切换
-const handleLanguage = () => {
-  uni.showToast('语言切换功能待实现');
-};
-
+//获取验证码
+const getCode = async () => {
+	if(!phoneNumber.value){
+		toast.show(t('common.placeholder') + t('auth.phone'))
+		return
+	}
+	countdown.value = 60;	
+	isGetRes.value = true;	
+	startCountdown();
+	const parame = {
+		mobile:"66" + phoneNumber.value,
+		sceneId: 2, //1-注册，2-登录
+	}
+	const { code,data,msg } = await getVerificationCode(parame)
+	if(!handleIsCode(code)){ return }
+	toast.success(msg)
+	password.value = data.verifyCode
+}
 // 前往下一步
-const goToNextStep = () => {
+const goToNextStep = async () => {
 	let type = activeTab.value === 0 ? 'phone' : 'email';
 	let value = activeTab.value === 0 ? phoneNumber.value : email.value;
-	uni.switchTab({
-		url:'/pages/home/index'
-	})
-  //   uni.navigateTo({
-		// url: `/pages/register/verifyCode?type=${type}&account=${value}`,
-  //   });
+	let parame = {
+		mobile: "66" + phoneNumber.value,
+		verifyCode: password.value,
+		loginType: 2 ,//1-手机密码，2-手机验证码
+	}
+	const { code,data,msg } = await userLogin(parame)
+	if(!handleIsCode(code)){ return }
+	userStore.setUserInfo(data)
+	authStore.setToken(data.token)
+	uni.navigateTo({
+		url: `/pages/contractModule/index`,
+	});
+	
 };
 
 // 前往密码登录
@@ -207,12 +258,12 @@ const goToEnterpriseRegister = () => {
 
 // 显示注册协议
 const showAgreement = () => {
-  uni.showToast('注册与使用协议待实现');
+  toast.show(t('auth.agreement'))
 };
 
 // 显示隐私协议
 const showPrivacy = () => {
-  uni.showToast('隐私协议待实现');
+  toast.show(t('auth.agreement'))
 };
 </script>
 
@@ -281,7 +332,9 @@ const showPrivacy = () => {
  .input-item {
    margin: 40rpx 0;
  }
- 
+ .input-no-bor{
+ 	border-bottom: none !important;
+ }
  .input {
    width: 100%;
    height: 80rpx;
@@ -311,9 +364,9 @@ const showPrivacy = () => {
   
   .phone-input {
     flex: 1;
-    font-size: 30rpx;
+    font-size: 32rpx;
     ::v-deep .wd-input__control {
-      font-size: 30rpx;
+      font-size: 32rpx;
 	  font-family: PingFang-SC-Medium;
       height: 48rpx;
       line-height: 48rpx;
@@ -324,17 +377,17 @@ const showPrivacy = () => {
 .email-input {
   .email-input-field {
 	  flex: 1;
-	  font-size: 30rpx;
+	  font-size: 32rpx;
     ::v-deep .wd-input__control {
 	  font-family: PingFang-SC-Medium;
-      font-size: 30rpx;
+      font-size: 32rpx;
       height: 48rpx;
       line-height: 48rpx;
     }
   }
 }
 .code-text-style{
-	width: 200rpx;
+	width: 50vw;
 	height: 25rpx;
 	font-family: PingFang-SC-Regular;
 	font-size: 26rpx;

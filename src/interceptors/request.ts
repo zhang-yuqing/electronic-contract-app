@@ -54,7 +54,7 @@ const httpInterceptor = {
 		const token = authStore.token as unknown as IUserInfo
 		if (token) {
 			options.header.Authorization = `Bearer ${token}`
-			options.header['X-Access-Token'] = token
+			options.header['ithings-token'] = token
 		}
 		// console.log('options.header', options.header);
 	},

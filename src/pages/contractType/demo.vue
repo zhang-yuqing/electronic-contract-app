@@ -54,7 +54,7 @@
 
 <script setup>
 import { ref, onMounted, computed } from 'vue';
-import { useWindowSize } from '@/composables/useWindowSize';
+import { useWindowSize } from './components/useWindowSize';
 
 // 获取窗口尺寸
 const { windowWidth } = useWindowSize();

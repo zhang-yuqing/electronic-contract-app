@@ -9,6 +9,14 @@ interface NavigateToOptions {
        "/pages/common/VerificationCode" |
        "/pages/contract/index" |
        "/pages/contract/transaction" |
+       "/pages/contractModule/contract" |
+       "/pages/contractModule/homePage" |
+       "/pages/contractModule/index" |
+       "/pages/contractModule/initiate" |
+       "/pages/contractModule/minePage" |
+       "/pages/contractModule/userInfo" |
+       "/pages/contractModule/viewPDF" |
+       "/pages/contractModule/viewPDFCopy" |
        "/pages/contractType/demo" |
        "/pages/contractType/detail" |
        "/pages/contractType/index" |
@@ -42,7 +50,8 @@ interface NavigateToOptions {
        "/pages/setting/deleteAccount" |
        "/pages/setting/editPassword" |
        "/pages/setting/editPhone" |
-       "/pages/setting/index";
+       "/pages/setting/index" |
+       "/pages/contractModule/component/RichTextRenderer";
 }
 interface RedirectToOptions extends NavigateToOptions {}
 

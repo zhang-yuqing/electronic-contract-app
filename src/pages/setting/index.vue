@@ -28,7 +28,7 @@
 				</view>
 			</view>
 		</view>
-		<wd-popup v-model="showOutLogin" custom-style="width:80vw;height:300rpx;border-radius:24rpx;" @close="handleClose">
+		<wd-popup v-model="showOutLogin" custom-style="width:80vw;height:300rpx;border-radius:24rpx;" @close="showOutLogin = false">
 		  <view class="custom-txt">确认退出登录吗</view>
 		  <view class="flex">
 		  	<view class="flex-btn" @click="jumpPage('url','/pages/login/index')">

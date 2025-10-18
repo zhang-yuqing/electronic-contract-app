@@ -1,6 +1,6 @@
 <template>
 	<view class="common-container">
-		<Header :headerInfo="headerObj" @headerEvent="jumpPage('/pages/setting/index')"></Header>
+		<Header :headerInfo="headerObj" @headerEvent="jumpPage('/pages/contractModule/index')"></Header>
 		<view class="edit-con" v-if="isEdit">
 			<view class="tip-con">
 				当前手机号：15687465974
@@ -66,7 +66,8 @@ const code = ref('')
 const phone = ref('')
 const headerObj = ref({
 	name: '修改手机号',
-	url: "/pages/mine/index",
+	// url: "/pages/mine/index",
+	url: "/pages/contractModule/index?type=mine",
 	isEmit: true
 })
 // 验证手机号
@@ -106,6 +107,9 @@ const jumpPage = (val) => {
 		margin-top: 80rpx;
 		height: calc(100vh - 120rpx);
 		padding: 0 30rpx;
+	}
+	.header-top{
+		padding: 0 !important;
 	}
 	.tip-con{
 		font-family: PingFang-SC-Regular;

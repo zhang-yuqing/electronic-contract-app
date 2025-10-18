@@ -8,9 +8,11 @@
 </route>
 <template>
   <view class="register-container"  :style="{ marginTop: safeAreaInsets?.top + 'px' }">
+	  <Header :headerInfo="headerObj" @headerEvent="switchPage"></Header>
     <view class="register-title">{{ titleType }}</view>
 	<view class="register-tip">
-		请输入（密码规则）
+		<!-- 请输入（密码规则） -->
+		{{ $t('common.placeholder') + "(" + $t('auth.pwdRules') + ":" + $t('auth.passwordLength') + ")" }}
 	</view>
 	<!-- 注册表单区域 -->
     <view class="register-form">
@@ -21,7 +23,7 @@
 		         <input 
 		           type="password" 
 		           v-model="password" 
-		           placeholder="请输入密码" 
+		          :placeholder="$t('auth.enterPassword')" 
 		           class="input"
 		           @input="checkPasswordValidity"
 		         />
@@ -32,7 +34,7 @@
 		         <input 
 		           type="password" 
 		           v-model="confirmPassword" 
-		           placeholder="请确认密码" 
+		           :placeholder="$t('auth.confirmPassword')" 
 		           class="input"
 		           @input="checkPasswordMatch"
 		         />
@@ -65,7 +67,7 @@
 		       </view>
 		     </view>
 		<!-- 确认按钮 -->
-		<SubmitBtn class="mt-60rpx" :btnInfo="{isdisabled:passwordsMatch,btnText:'确认'}" @click="onConfirm"></SubmitBtn>
+		<SubmitBtn class="mt-60rpx" :btnInfo="{isdisabled:passwordsMatch,btnText: $t('common.confirm')}" @click="onConfirm"></SubmitBtn>
     </view>
   </view>
 </template>
@@ -75,26 +77,46 @@ import { onLoad, onShow } from '@dcloudio/uni-app';
 import { ref, computed, onMounted, watch, watchEffect } from 'vue';
 import { useRouter } from 'vue-router';
 
+import { useI18n } from 'vue-i18n';
+const { t } = useI18n(); // 获取 t 函数
 
+import { useToast } from 'wot-design-uni'
+const toast = useToast()
+
+import { uaerRegister } from '@/service/index'
+
+import { handleIsCode } from '@/utils/common'
 // 获取屏幕边界到安全区域距离
 const { safeAreaInsets } = uni.getSystemInfoSync();
 
 
 //标题
-const titleType = ref('设置密码');
+const titleType = computed(() => {
+	return t('auth.settingPwd')
+}) //ref('设置密码');
  
 const accountInfo = ref('******');
  
 // 导航返回
-const navigateBack = () => {
+const switchPage = () => {
 	uni.navigateTo({
 		url: '/pages/register/index',
 	});
 };
- 
+ const headerObj = ref({
+ 	name: '',
+ 	url: "/pages/register/index",
+ 	isEmit: true
+ });
 // 路由实例
 const router = useRouter();
-
+const registerInfo = ref({
+	mobile: null,
+	password: null,
+	verifyCode: null,
+	password: "",
+	confirmPassword: "",
+})
 
 // 密码数据
 const password = ref('');
@@ -143,7 +165,7 @@ const checkPasswordValidity = () => {
   
   // 基本密码验证（至少6位）
   if (password.value.length < 6) {
-    setError('密码长度不能少于6位');
+    setError(t('auth.passwordLength'));//'密码长度不能少于6位'
     passwordValid.value = false;
   } else {
     passwordValid.value = true;
@@ -159,7 +181,7 @@ const checkPasswordValidity = () => {
 // 检查密码是否匹配
 const checkPasswordMatch = () => {
   if (password.value !== confirmPassword.value) {
-    setError('两次输入的密码不一致');
+    setError(t('auth.isPassword'));//'两次输入的密码不一致'
     passwordsMatch.value = false;
   } else {
     passwordsMatch.value = true;
@@ -193,16 +215,49 @@ const onBack = () => {
 };
 
 // 确认按钮点击
-const onConfirm = () => {
+const onConfirm = async () => {
+	registerInfo.value.password = password.value
+	registerInfo.value.confirmPassword = confirmPassword.value
+	console.log(registerInfo.value)
+	const { code,data,msg } = await uaerRegister(registerInfo.value)
+	if(!handleIsCode(code)){ return }
     // 验证成功后跳转到相应页面
     uni.navigateTo({
     	url:'/pages/login/index'
     })
 };
 
+onLoad((query) => {
+	registerInfo.value.mobile = "66" + query.phone
+	registerInfo.value.verifyCode = query.code
+})
+
 </script>
 
 <style scoped lang="scss">
+	.register-container {
+	  padding-top: 80rpx;
+	  height: calc(100vh - 80rpx); // 100vh;
+	  overflow: hidden;
+	  background-color: #ffffff;
+	  display: flex;
+	  flex-direction: column;
+	}
+	.header-top{
+		padding: 0 !important;
+	}
+	.register-tip{
+		padding-right: 24rpx;
+	}
+	.register-title{
+		width: 100vw;
+		height: 60rpx;
+		padding: 0 30rpx;
+		margin-top: 65rpx;
+		font-family: PingFang-SC-Bold;
+		font-size: 60rpx;
+		color: #333333;
+	}
 .container {
   display: flex;
   flex-direction: column;

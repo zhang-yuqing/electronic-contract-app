@@ -1,6 +1,6 @@
 <template>
 	<view class="common-container">
-		<Header :headerInfo="headerObj" @headerEvent="jumpPage('/pages/setting/index')"></Header>
+		<Header :headerInfo="headerObj" @headerEvent="jumpPage('/pages/contractModule/index')"></Header>
 		<view class="edit-con">
 			<view class="tip-con">
 				为了保障你的账户安全，请验证身份。验证成功 后进行下一步操作
@@ -22,7 +22,7 @@ const code = ref('')
 const phone = ref('')
 const headerObj = ref({
 	name: '修改密码',
-	url: "/pages/mine/index",
+	url: "/pages/contractModule/index?type=mine",
 	isEmit: true
 })
 
@@ -44,6 +44,9 @@ const sendCode = () => {
 		margin-top: 80rpx;
 		height: calc(100vh - 120rpx);
 		padding: 0 30rpx;
+	}
+	.header-top{
+		padding: 0 !important;
 	}
 	.tip-con{
 		font-family: PingFang-SC-Regular;

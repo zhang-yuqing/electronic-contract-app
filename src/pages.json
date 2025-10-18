@@ -93,6 +93,54 @@
       }
     },
     {
+      "path": "pages/contractModule/contract",
+      "type": "page",
+      "style": {}
+    },
+    {
+      "path": "pages/contractModule/homePage",
+      "type": "page",
+      "style": {}
+    },
+    {
+      "path": "pages/contractModule/index",
+      "type": "page",
+      "style": {
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/contractModule/initiate",
+      "type": "page",
+      "style": {
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/contractModule/minePage",
+      "type": "page",
+      "style": {}
+    },
+    {
+      "path": "pages/contractModule/userInfo",
+      "type": "page",
+      "style": {
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/contractModule/viewPDF",
+      "type": "page",
+      "style": {
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/contractModule/viewPDFCopy",
+      "type": "page",
+      "style": {}
+    },
+    {
       "path": "pages/contractType/demo",
       "type": "page",
       "style": {}
@@ -300,6 +348,7 @@
       "type": "page",
       "layout": "default",
       "style": {
+        "navigationStyle": "custom",
         "navigationBarTitleText": ""
       }
     },
@@ -308,6 +357,7 @@
       "type": "page",
       "layout": "default",
       "style": {
+        "navigationStyle": "custom",
         "navigationBarTitleText": ""
       }
     },
@@ -350,6 +400,11 @@
         "navigationStyle": "custom",
         "navigationBarTitleText": " 设置"
       }
+    },
+    {
+      "path": "pages/contractModule/component/RichTextRenderer",
+      "type": "page",
+      "style": {}
     }
   ],
   "subPackages": []
