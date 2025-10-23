@@ -141,6 +141,16 @@
       "style": {}
     },
     {
+      "path": "pages/contractModule/viewPDFss",
+      "type": "page",
+      "style": {}
+    },
+    {
+      "path": "pages/contractModule/viewPDs",
+      "type": "page",
+      "style": {}
+    },
+    {
       "path": "pages/contractType/demo",
       "type": "page",
       "style": {}

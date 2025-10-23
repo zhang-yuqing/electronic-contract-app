@@ -18,9 +18,12 @@
 				<view class="section-title section-popup-title setting-label">
 				  <text class="required">*</text>{{ t('contract.phone') }}
 				</view>
+				<view class="">
+					{{ "+ " + userInfo.areaCode }}
+				</view>
 				<input
 				  class="contract-input contract-popup-input" 
-				  v-model="userInfo.mobile" 
+				  v-model="userInfo.phone" 
 				  :placeholder="t('common.placeholder')"
 				  placeholder-class="placeholder-style"
 				/>
@@ -124,10 +127,12 @@ const switchPage = (url) => {
 //用户信息
 const userInfo = ref({
 	realName: "",
+	phone: "",
 	mobile: "",
 	idCardFrontPhoto: "",
 	idCardBackPhoto: "",
-	holdingPhoto: ""
+	holdingPhoto: "",
+	areaCode: "66",
 })
 
 
@@ -320,7 +325,7 @@ const isInfoEmpty = () => {
 	let info = userInfo.value;
 	if(!info.realName){ state = false; 
 	msg = t('common.pleaseFill') + t('contract.userName'); return  toast.show(msg) }
-	if(!info.mobile){ state = false; 
+	if(!info.phone){ state = false; 
 	msg = t('common.pleaseFill') + t('contract.phone');	return toast.show(msg) }
 	if(!idCardFrontUrl.value){  state = false;  msg = t('contract.photo2'); return toast.show(msg)  }
 	if(!idCardBackUrl.value){
@@ -341,6 +346,7 @@ const onConfirm = async() => {
 	const parmes = userInfo.value;
 	if(!isInfoEmpty()) return;
 	console.log(parmes)
+	parmes.mobile = parmes.areaCode + parmes.phone;
 	const { code,msg } = realStatus.value == 1 ? await setUserRealInfo(parmes) : await editUserRealInfo(parmes);
 	if(!handleIsCode(code)) return;
 	toast.show(msg)
@@ -360,6 +366,8 @@ const getInfo = async () => {
 	idCardIDUrl.value = fileUrl + info.holdingPhoto;
 	idCardFrontUrl.value = fileUrl + info.idCardFrontPhoto;
 	idCardBackUrl.value = fileUrl + info.idCardBackPhoto;
+	userInfo.value.areaCode = "66";
+	userInfo.value.phone = info.mobile.replace(/^66/, "");
 }
 
 onLoad((query) => {

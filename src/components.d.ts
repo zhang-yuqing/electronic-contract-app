@@ -22,6 +22,7 @@ declare module 'vue' {
     RouterView: typeof import('vue-router')['RouterView']
     SearchInput: typeof import('./components/search-input.vue')['default']
     SearchInputCopy: typeof import('./components/search-input-copy.vue')['default']
+    SinSignature: typeof import('./components/sin-signature/sin-signature.vue')['default']
     SubmitBtn: typeof import('./components/submitBtn.vue')['default']
   }
 }

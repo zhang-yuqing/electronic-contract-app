@@ -46,3 +46,242 @@ export function handleTimestamp(val:string){
   return commonTime;
 }
 
+
+//
+
+// 在hooks目录下，新建index.js
+import { ref, unref } from 'vue'
+import { onLoad } from '@dcloudio/uni-app'
+
+export function useDrawSignature(canvasId) {
+  let ctx = null
+  let isButtonDown = false
+  let points = []
+  let isSigned = ref(false)
+
+  onLoad(() => {
+    ctx = uni.createCanvasContext(canvasId)
+    // 设置画笔样式
+    ctx.lineWidth = 4
+    ctx.lineCap = 'round'
+    ctx.lineJoin = 'round'
+  })
+
+    // 触摸开始，获取到起点
+  function touchStart(e) {
+    let startPoint = { X: e.changedTouches[0].x, Y: e.changedTouches[0].y }
+    points.push(startPoint) // 把起点存起来
+    ctx.beginPath() // 每次触摸开始，开启新的路径
+    isButtonDown = true
+  }
+
+  // 触摸移动，获取到路径点
+  function touchMove(e) {
+    if (isButtonDown) {
+      let movePoint = { X: e.changedTouches[0].x, Y: e.changedTouches[0].y }
+      points.push(movePoint) // 存点
+      let len = points.length
+      if (len >= 2) {
+        draw() // 绘制路径
+      }
+    }
+  }
+
+  // 触摸结束，将未绘制的点清空防止对后续路径产生干扰
+  function touchEnd() {
+    points = []
+    isButtonDown = false
+  }
+ 
+  // 绘画
+  function draw() {
+    let point1 = points[0]
+    let point2 = points[1]
+    points.shift()
+    ctx.moveTo(point1.X, point1.Y)
+    ctx.lineTo(point2.X, point2.Y)
+    ctx.stroke()
+    ctx.draw(true)
+    isSigned.value = true
+	
+  }
+
+  function clear() {
+    ctx.clearRect(0, 0, 1000, 1000)
+    ctx.draw(true)
+    isSigned.value = false
+  }
+
+  return {
+    isSigned,
+    touchStart,
+    touchMove,
+    touchEnd,
+    clear
+  }
+}
+
+
+
+/**
+ * 将Base64字符串转换为File对象
+ * @param {string} base64String - Base64字符串
+ * @param {string} fileName - 文件名
+ * @param {string} mimeType - MIME类型
+ * @returns {File} File对象
+ */
+export function base64ToFile(base64String, fileName, mimeType) {
+    try {
+        // 移除Base64前缀（如果data:image/png;base64,）
+        const base64Data = base64String.replace(/^data:[^;]+;base64,/, '');
+        
+        // 解码Base64字符串
+        const byteCharacters = atob(base64Data);
+        
+        // 创建字节数组
+        const byteArrays = [];
+        for (let offset = 0; offset < byteCharacters.length; offset += 512) {
+            const slice = byteCharacters.slice(offset, offset + 512);
+            const byteNumbers = new Array(slice.length);
+            
+            for (let i = 0; i < slice.length; i++) {
+                byteNumbers[i] = slice.charCodeAt(i);
+            }
+            
+            const byteArray = new Uint8Array(byteNumbers);
+            byteArrays.push(byteArray);
+        }
+        
+        // 创建Blob对象
+        const blob = new Blob(byteArrays, { type: mimeType });
+        
+        // 创建File对象
+        const file = new File([blob], fileName, { type: mimeType });
+        
+        return file;
+    } catch (error) {
+        console.error('Error converting base64 to file:', error);
+        throw error;
+    }
+}
+
+
+
+/**
+ * 图片地址转换为base64格式图片
+ * @param {string} url 图片地址 可网络地址、本地相对路径
+ * @param {string} type base64图片类型 默认png
+ */
+export async function urlToBase64(url) {
+	let info = url
+ return await new Promise(resolve => {
+     const image = new Image()
+     // 先设置图片跨域属性
+     image.crossOrigin = 'Anonymous'
+     // 再给image赋值src属性，先后顺序不能颠倒
+     image.src = url
+     image.onload = function () {
+         const canvas = document.createElement('CANVAS')
+         // 设置canvas宽高等于图片实际宽高
+         canvas.width = image.width
+         canvas.height = image.height
+         canvas.getContext('2d').drawImage(image, 0, 0)
+         // toDataUrl可以接收2个参数，参数一：图片类型，参数二： 图片质量0-1（不传默认为0.92）
+         const dataURL = canvas.toDataURL('image/jpg')
+         resolve(dataURL)
+		 info = url
+     }
+     image.onerror = () => {
+         resolve({ message: '相片处理失败' })
+     }
+ })
+}
+
+
+
+ // 适配多端的文件操作工具
+ // @/utils/file-util.js
+ 
+ /**
+  * 获取文件系统管理器（兼容多端）
+  * @returns {Object} 包含文件操作方法的对象
+  */
+ export const getFileSystemManager = () => {
+   // H5 端：浏览器环境，无原生文件系统，模拟基础方法
+   // #ifdef H5
+   return {
+     /**
+      * 读取文件（H5 仅支持 File 对象）
+      * @param {Object} options - 配置项
+      * @param {File} options.filePath - File 对象（H5 中无真实文件路径）
+      * @param {string} options.encoding - 编码（如 'base64'、'binary'）
+      * @param {Function} options.success - 成功回调
+      * @param {Function} options.fail - 失败回调
+      */
+     readFile: (options) => {
+       const reader = new FileReader();
+       reader.onload = (e) => {
+         options.success?.({ data: e.target.result });
+       };
+       reader.onerror = (err) => {
+         options.fail?.({ errMsg: 'H5 读取文件失败' });
+       };
+ 
+       // 根据编码读取
+       if (options.encoding === 'base64') {
+         reader.readAsDataURL(options.filePath);
+       } else if (options.encoding === 'binary') {
+         reader.readAsArrayBuffer(options.filePath);
+       } else {
+         reader.readAsText(options.filePath);
+       }
+     },
+ 
+     /**
+      * 写入文件（H5 不支持本地写入，仅模拟成功）
+      * @param {Object} options - 配置项
+      */
+     writeFile: (options) => {
+       // H5 无法直接写入本地文件，通常通过 Blob 生成下载链接
+       options.success?.();
+     }
+   };
+ 
+   // 非 H5 端（App/小程序）：使用原生文件系统管理器
+   // #else
+   const fs = uni.getFileSystemManager();
+ 
+   // 封装常用方法（可选，根据需求扩展）
+   return {
+     /**
+      * 读取文件（适配原生 API）
+      * @param {Object} options - 同 uni.getFileSystemManager().readFile
+      */
+     readFile: (options) => fs.readFile(options),
+ 
+     /**
+      * 写入文件
+      * @param {Object} options - 同 uni.getFileSystemManager().writeFile
+      */
+     writeFile: (options) => fs.writeFile(options),
+ 
+     /**
+      * 删除文件
+      * @param {Object} options - 同 uni.getFileSystemManager().unlink
+      */
+     unlink: (options) => fs.unlink(options),
+ 
+     /**
+      * 获取文件信息
+      * @param {Object} options - 同 uni.getFileSystemManager().stat
+      */
+     stat: (options) => fs.stat(options),
+ 
+     /**
+      * 复制文件
+      * @param {Object} options - 同 uni.getFileSystemManager().copyFile
+      */
+     copyFile: (options) => fs.copyFile(options)
+   };
+   // #endif
+ };

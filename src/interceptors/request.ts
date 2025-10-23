@@ -56,6 +56,13 @@ const httpInterceptor = {
 			options.header.Authorization = `Bearer ${token}`
 			options.header['ithings-token'] = token
 		}
+		
+		//表单提交
+		// const processedUrl = options.url.replace(baseUrl, "");
+		// console.log("options.url",options.url,processedUrl)
+		// if(processedUrl == "/loan/contract/addSign"){
+		// 	options.header['Content-Type'] = 'multipart/form-data'
+		// }
 		// console.log('options.header', options.header);
 	},
 }

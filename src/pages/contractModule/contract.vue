@@ -12,7 +12,7 @@
 				<wd-card title="" @click="viewDetail(item)">
 					<view class="flex">
 						<view class="list-item-title">
-							{{ item.title }}
+							{{ item.contractTitle }}
 						</view>
 						<view class="list-item-icon">
 							<wd-icon name="arrow-right" size="22px"></wd-icon>
@@ -20,18 +20,18 @@
 					</view>
 					<view class="list-item-con">
 						<view class="flex">
-							{{ $t('contract.name') }} ：{{ item.title }}
+							{{ $t('contract.name') }} ：{{ item.contractTitle }}
 						</view>
-						<view class="flex" v-if="item.tags.length != 0">
+						<!-- <view class="flex" v-if="item.tags.length != 0">
 							{{ $t('contract.label') }} : 
 							<view  v-for="(obj,o) in item.tags" :key="o">
 								<wd-tag class="ml-10rpx mr-10rpx" custom-class="space" type="warning" plain>{{ obj }}</wd-tag>
 							</view>
-						</view>
+						</view> -->
 						<view class="flex">
-							{{ $t('contract.signDate') }} ： {{ handleTimestamp(item.createTime) }}
+							{{  $t('common.initiate') + $t('common.date') }} ： {{ item.createTime }} <!--{{ handleTimestamp(item.reviewTime) }}-->
 						</view>
-						<view v-if="tab == 2" class="flex">
+						<view v-if="tab == 3" class="flex">
 							{{ $t('contract.rejectionText') }} ：{{ item.text }}
 						</view>
 					</view>
@@ -39,9 +39,9 @@
 						<wd-tag :type=" item.status == 1 ? 'success' : item.status == 2 ? 'warning':item.status == 4 ? 'danger' : 'success' " mark>
 							{{ item.status == 1 ? $t('contract.status1') : 
 							 item.status == 2 ? $t('contract.status2') : 
-							  item.status == 4 ? $t('contract.status4') : $t('contract.status3') }}
+							  item.status == 4 ? $t('contract.status4') : 
+							  item.status == 5 ? $t('contract.stateType5') :$t('contract.status3') }}
 						</wd-tag>
-						
 					</view>
 				</wd-card>
 			</view>
@@ -50,10 +50,12 @@
 </template>
 
 <script setup>
-import { ref,reactive } from 'vue'
+import { ref,reactive,computed } from 'vue'
 import { useI18n } from 'vue-i18n';
 const { t } = useI18n(); // 获取 t 函数
 
+import { useToast } from 'wot-design-uni';
+const toast = useToast()
 import { getContractModelList } from '@/service/index' 
 
 import { handleIsCode,handleTimestamp } from '@/utils/common'
@@ -62,7 +64,8 @@ const tabList = computed(() => {
 	return [
 		// {title: t('contract.stateType')},
 		{title: t('contract.stateType1')},
-		{title: t('contract.stateType2')},
+			{title: t('contract.stateType2')},
+			{title: t('contract.stateType5')},
 		{title: t('contract.stateType4')},
 		{title: t('contract.stateType3')},
 	]	
@@ -70,21 +73,17 @@ const tabList = computed(() => {
 
 const tab = ref(0)
 // 签署信息数据
-const list = ref([
-	{
-		signatureId: "文件名称文件名称文件名称文件名称文件名称文件名称",
-		name: "测试",
-		status: 1,
-		date: "2025-11-10",
-		text: "不符合要求"
-	},
-])
+const list = ref([])
 
 
 //查看详情
-const viewDetail = () => {
+const viewDetail = (obj) => {
+		// uni.navigateTo({
+		// 	url: obj.fileUrl
+		// })
+	let imgUrl = obj.status == 5 ? obj.signedContractImageUrls.join(',') : obj.originalContractImageUrls.join(',')
 	uni.navigateTo({
-		url: "/pages/contractModule/viewPDF?url=https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
+		url: "/pages/contractModule/viewPDF?contractId=" + obj.contractId+"&id="+obj.id+"&status="+obj.status+"&url="+imgUrl
 	})
 }
 
@@ -94,7 +93,7 @@ const getList = async() => {
 	// - `2` - 待签名：管理员已审核通过，等待用户签名
 	// - `3` - 通过：用户已签名，合同生效
 	// // - `4` - 签名无效：管理员拒绝或签名无效
-	let status = tab.value == 0 ? 1 : tab.value == 1 ? 2 : tab.value == 3 ? 4 : 3
+	let status = tab.value == 0 ? '' : tab.value == 1 ? 2 : tab.value == 3 ? 4 : tab.value == 2 ? 5 : 3
 	let parmas = {
 		status: status,
 		page: 1,
@@ -103,15 +102,15 @@ const getList = async() => {
 	const { code,data,msg } = await getContractModelList(parmas)
 	if(!handleIsCode(code))return;
 	list.value = data.list;
-	data.list = data.list.map(item => {
-		item.tags = JSON.parse(item.tags.replace(/'/g, '"'))
-	})
+	// data.list = data.list?.map(item => {
+	// 	item.tags = JSON.parse(item.tags.replace(/'/g, '"'))
+	// })
 	console.log(data.list)
 }
 
 onLoad((query) => {
 	tab.value = query.state != undefined ? Number(query.state) : ''
-	console.log(tab.value)
+	// console.log(tab.value)
 	getList();
 })
 

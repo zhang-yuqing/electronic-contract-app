@@ -71,7 +71,9 @@
 		"selectAlbum": "从相册选择",
 		"photograph": "拍照",
 		"selectImgFail":"选择图片失败",
-		"photographFail": "拍照失败"
+		"photographFail": "拍照失败",
+		"save":　"保存",
+		"emptys": "清空"
 	},
 	"contract":{
 		"name": "合同名称",
@@ -84,6 +86,7 @@
 		"stateType2": "待我签署",
 		"stateType3": "已完成",
 		"stateType4": "驳回",
+		"stateType5": "待审核",
 		"money": "借款金额",
 		"date": "到期日期",
 		"real": "实名认证",

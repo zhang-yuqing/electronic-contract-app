@@ -35,6 +35,12 @@ export default defineManifestConfig({
     compatible: {
       ignoreVersion: true,
     },
+    "permissions": {
+		"File": {
+			"request": "always",
+			"description": "用于保存签名图片"
+		}
+	},
     orientation: [
       'portrait-primary',
       'portrait-secondary',

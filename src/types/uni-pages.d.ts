@@ -17,6 +17,8 @@ interface NavigateToOptions {
        "/pages/contractModule/userInfo" |
        "/pages/contractModule/viewPDF" |
        "/pages/contractModule/viewPDFCopy" |
+       "/pages/contractModule/viewPDFss" |
+       "/pages/contractModule/viewPDs" |
        "/pages/contractType/demo" |
        "/pages/contractType/detail" |
        "/pages/contractType/index" |

@@ -30,8 +30,8 @@
 				/>
 			</view>
 			<view class="file-view">
-				<view v-if="tempInfo.fileUrl" class="w-full" style="height: 100%;position:relative">
-					<web-view :src="tempInfo.fileUrl" :webview-styles="webviewStyles" style="position:absolute;top:0; width: 100%; height: 100%;"></web-view>
+				<view  v-for="(item,i) in imageList" :key="i" >
+					<wd-img :src="fileUrl + item" style="width:100%;height: 1000rpx; position:re"></wd-img>
 				</view>
 			</view>
 			<view class="sub-btn mt-20rpx">
@@ -73,7 +73,10 @@ import { handleIsCode } from '@/utils/common'
 
 import RichTextRenderer from './component/RichTextRenderer.vue';
 
+import { useToast } from 'wot-design-uni';
+const toast = useToast()
 
+const fileUrl = reactive(import.meta.env.VITE_UPLOAD_DOWNFILE_BASEURL); 
 const pdfEditor = ref(null)
 
 // 配置 web-view 样式（非全屏）
@@ -96,31 +99,18 @@ const headerObj = computed(() => {
 const templateList = ref([{name:'测试合同'}]);
 
 const showTemplate = ref(false);
-const tempInfo = ref({title: "",code:""})
+const tempInfo = ref({title: "",code:"",contractId: ""})
 const selectTemplate = () => {
 	showTemplate.value = true;
 }
-const openFile = () => {
-	uni.downloadFile({
-	  url: tempInfo.value.fileUrl,
-	  success: function (res) {
-		  console.log(res)
-	    var filePath = res.tempFilePath;
-	    uni.openDocument({
-	      filePath: filePath,
-	      showMenu: true,
-	      success: function (res) {
-	        console.log('打开文档成功');
-	      }
-	    });
-	  }
-	});
-}
-
+const pdfURL = ref('')
+const imageList = ref([])
 const selectTempInfo = (item)  => {
 	console.log(item)
-	tempInfo.value = item
-	showTemplate.value = false;
+	imageList.value = [];
+	imageList.value = item.imageUrls
+	tempInfo.value = item;
+	showTemplate.value = false; 
 }
 
 const switchPage = (url) => {

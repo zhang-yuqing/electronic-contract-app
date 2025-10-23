@@ -71,7 +71,9 @@
 		"selectAlbum": "Select from the album",
 		"photograph": "Take a photo",
 		"selectImgFail":"Failed to select the picture",
-		"photographFail": "The photo failed"
+		"photographFail": "The photo failed",
+		"save":　"Save",
+		"emptys": "Clear"
 	},
 	"contract":{
 		"name": "Contract Name",
@@ -84,6 +86,7 @@
 		"stateType2": "Treat me sign",
 		"stateType3": "Completed",
 		"stateType4": "Rejection",
+		"stateType5": "Pending review",
 		"money": "Borrowing balance",
 		"date": "Expiration date",
 		"real": "Real name authentication",

@@ -63,7 +63,7 @@
 <script setup>
 import { onLoad, onShow } from '@dcloudio/uni-app';
 import { ref } from 'vue';
-import { getUserRealInfo } from '@/service/index' 
+import { getUserRealInfo,getUserContractHomeCount } from '@/service/index' 
 import { handleIsCode } from '@/utils/common'
 import { useI18n } from 'vue-i18n';
 const { t } = useI18n(); // 获取 t 函数
@@ -116,9 +116,18 @@ const contract = ref({
 
 //获取我发起的数量
 const getInitiateCount = async () => {
-	const { code,data,msg } = await getUserContractInitiateCount()
+	const { code,data,msg } = await getUserContractHomeCount()
 	if(!handleIsCode(code)) return;
-	contract.value.initiate = data.count
+	contract.value.initiate = data.pendingSignatureCount;
+	contract.value.dispose = data.totalContractCount
+	// data.statusStats?.forEach(item => {
+	// 	if(item.status == 1){
+	// 		contract.value.initiate = item.count
+	// 	}
+	// 	if(item.status == 2){
+	// 		contract.value.dispose = item.count
+	// 	}
+	// })
 }
 
 //获取待我处理数量
@@ -141,9 +150,9 @@ const isInitiateFunc = () => {
 }
 
 onLoad(() => {
-	console.log(1)
 	getInfo()
 	getStatus()
+	getInitiateCount();
 })
 
 </script>
