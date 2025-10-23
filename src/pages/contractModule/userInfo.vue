@@ -362,11 +362,11 @@ const getInfo = async () => {
 	let info = data.data
 	realStatus.value = info.status
 	userInfo.value = info
+	userInfo.value.areaCode = "66";
 	if(realStatus.value == 1) return;
 	idCardIDUrl.value = fileUrl + info.holdingPhoto;
 	idCardFrontUrl.value = fileUrl + info.idCardFrontPhoto;
 	idCardBackUrl.value = fileUrl + info.idCardBackPhoto;
-	userInfo.value.areaCode = "66";
 	userInfo.value.phone = info.mobile.replace(/^66/, "");
 }
 

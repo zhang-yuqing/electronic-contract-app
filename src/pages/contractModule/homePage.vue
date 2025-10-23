@@ -118,8 +118,8 @@ const contract = ref({
 const getInitiateCount = async () => {
 	const { code,data,msg } = await getUserContractHomeCount()
 	if(!handleIsCode(code)) return;
-	contract.value.initiate = data.pendingSignatureCount;
-	contract.value.dispose = data.totalContractCount
+	contract.value.dispose = data.pendingSignatureCount;
+	contract.value.initiate = data.totalContractCount
 	// data.statusStats?.forEach(item => {
 	// 	if(item.status == 1){
 	// 		contract.value.initiate = item.count

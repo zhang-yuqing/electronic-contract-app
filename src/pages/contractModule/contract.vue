@@ -1,7 +1,7 @@
 <template>
 	<view class="container">
 		<view class="header-con tabs">
-			<wd-tabs v-model="tab" @click="getList">
+			<wd-tabs v-model="tab" @click="getList" :slidable="always">
 			  <block v-for="(item,index) in tabList" :key="index">
 			    <wd-tab :title="item.title"></wd-tab>
 			  </block>
@@ -32,7 +32,7 @@
 							{{  $t('common.initiate') + $t('common.date') }} ： {{ item.createTime }} <!--{{ handleTimestamp(item.reviewTime) }}-->
 						</view>
 						<view v-if="tab == 3" class="flex">
-							{{ $t('contract.rejectionText') }} ：{{ item.text }}
+							{{ $t('contract.rejectionText') }} ：{{ item.reviewComment }}
 						</view>
 					</view>
 					<view class="list-item-state">
@@ -60,6 +60,8 @@ import { getContractModelList } from '@/service/index'
 
 import { handleIsCode,handleTimestamp } from '@/utils/common'
 
+const always = uni.getStorageSync("app-locale") == 'zh-CN' ? '' : 'always';
+console.log(always)
 const tabList = computed(() => {
 	return [
 		// {title: t('contract.stateType')},
@@ -81,7 +83,10 @@ const viewDetail = (obj) => {
 		// uni.navigateTo({
 		// 	url: obj.fileUrl
 		// })
-	let imgUrl = obj.status == 5 ? obj.signedContractImageUrls.join(',') : obj.originalContractImageUrls.join(',')
+	if(obj.status == 1) return;
+	let imgUrl = obj.status == 5 ? obj.signedContractImageUrls.join(',') : 
+	obj.status == 4 ? obj.signedContractImageUrls.join(',') : 
+	obj.status == 3 ? obj.signedContractImageUrls.join(',') : obj.originalContractImageUrls.join(',')
 	uni.navigateTo({
 		url: "/pages/contractModule/viewPDF?contractId=" + obj.contractId+"&id="+obj.id+"&status="+obj.status+"&url="+imgUrl
 	})
