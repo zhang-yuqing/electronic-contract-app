@@ -74,7 +74,8 @@
 		"photographFail": "拍照失败",
 		"save":　"保存",
 		"emptys": "清空",
-		"noData": "暂无数据"
+		"noData": "暂无数据",
+		"loading": "数据加载中..."
 	},
 	"contract":{
 		"name": "合同名称",

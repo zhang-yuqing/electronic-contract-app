@@ -357,19 +357,25 @@ const onConfirm = async() => {
 //获取用户实名认证信息
 const getInfo = async () => {
 	const { code,data,msg } = await getUserRealInfo()
-	if(!handleIsCode(code)) return;
+	if(!handleIsCode(code)) {
+			uni.stopPullDownRefresh() // 停止下拉刷新动画
+		return
+	};
 	//1.未认证，2.审核中，3.已认证，4.认证失败
 	let info = data.data
 	realStatus.value = info.status
 	userInfo.value = info
 	userInfo.value.areaCode = "66";
+	uni.stopPullDownRefresh() // 停止下拉刷新动画
 	if(realStatus.value == 1) return;
 	idCardIDUrl.value = fileUrl + info.holdingPhoto;
 	idCardFrontUrl.value = fileUrl + info.idCardFrontPhoto;
 	idCardBackUrl.value = fileUrl + info.idCardBackPhoto;
 	userInfo.value.phone = info.mobile.replace(/^66/, "");
 }
-
+onPullDownRefresh(async () => {
+	getInfo()
+})
 onLoad((query) => {
 	headerObj.value.url = "/pages/contractModule/index??type=" + query.type;
 	getInfo();

@@ -102,6 +102,7 @@ const switchPage = (url) => {
 const rejectReason = ref(null)
 //获取用户实名认证信息
 const getStatus = async () => {
+	uni.stopPullDownRefresh() // 停止下拉刷新动画
 	const { code,data,msg } = await getUserRealInfo()
 	if(!handleIsCode(code)) return;
 	//1.未认证，2.审核中，3.已认证，4.认证失败
@@ -116,18 +117,11 @@ const contract = ref({
 
 //获取我发起的数量
 const getInitiateCount = async () => {
+	uni.stopPullDownRefresh() // 停止下拉刷新动画
 	const { code,data,msg } = await getUserContractHomeCount()
 	if(!handleIsCode(code)) return;
 	contract.value.dispose = data.pendingSignatureCount;
 	contract.value.initiate = data.totalContractCount
-	// data.statusStats?.forEach(item => {
-	// 	if(item.status == 1){
-	// 		contract.value.initiate = item.count
-	// 	}
-	// 	if(item.status == 2){
-	// 		contract.value.dispose = item.count
-	// 	}
-	// })
 }
 
 //获取待我处理数量
@@ -148,6 +142,12 @@ const isInitiateFunc = () => {
 	// isReal.value == 2 ? t('contract.checkRealInfoTip') : t('contract.realInfoFailTip');
 	// toast.show(msg)
 }
+//下拉刷新
+onPullDownRefresh(async () => {
+	getInfo()
+	getStatus()
+	getInitiateCount();
+})
 
 onLoad(() => {
 	getInfo()

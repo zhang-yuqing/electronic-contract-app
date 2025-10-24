@@ -74,7 +74,8 @@
 		"photographFail": "The photo failed",
 		"save":　"Save",
 		"emptys": "Clear",
-		"noData": "No data available for the time being"
+		"noData": "No data available for the time being",
+		"loading": "Data loading in progress..."
 	},
 	"contract":{
 		"name": "Contract Name",

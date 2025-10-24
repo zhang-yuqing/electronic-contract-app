@@ -273,7 +273,7 @@ const showPrivacy = () => {
 }
 .register-container {
   padding-top: 80rpx;
-  height: calc(100vh - 80rpx); // 100vh;
+  height: calc(100vh - 150rpx); // 100vh;
   overflow: hidden;
   background-color: #ffffff;
   display: flex;

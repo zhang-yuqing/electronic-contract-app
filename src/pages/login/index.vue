@@ -315,19 +315,20 @@ onLoad(() => {
 </script>
 
 <style scoped lang="scss">
+
 .lang-img{
 	width: 40rpx;
 	height: 40rpx;
 	position: fixed;
 	right: 30rpx;
-	top: 140rpx;
+	top: 170rpx;
 }
 .header-top{
 	padding: 0 !important;
 }
 .register-container {
   padding-top: 80rpx;
-  height: calc(100vh - 80rpx); // 100vh;
+  height: calc(100vh - 180rpx); // 100vh;
   overflow: hidden;
   background-color: #ffffff;
   display: flex;

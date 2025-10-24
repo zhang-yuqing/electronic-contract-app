@@ -7,8 +7,23 @@
 			  </block>
 			</wd-tabs>
 		</view>
+		<!-- <scroll-view
+		      class="list-container"
+		      scroll-y
+			  :refresher-enabled="true"
+			  @refresherrefresh="onRefresherRefresh"
+		      @scroll="onContainerScroll"
+			   :refresher-triggered="isRefreshing" 
+		      ref="scrollViewRef"
+		    > -->
 		<view class="list-container">
-			<view class="list-con" v-for="(item,i) in list" :key="i">
+			<view class="" style="text-align: center;margin-top: 40rpx;" v-if="isReaset">
+				<wd-loading :size="30" />
+				<view class="mt-20rpx">
+					{{ $t('common.loading') }}
+				</view>
+			</view>
+			<view v-else class="list-con" v-for="(item,i) in list" :key="i">
 				<wd-card title="" @click="viewDetail(item)">
 					<view class="flex">
 						<view class="list-item-title">
@@ -21,13 +36,7 @@
 					<view class="list-item-con">
 						<view class="flex">
 							{{ $t('contract.name') }} ：{{ item.contractTitle }}
-						</view>
-						<!-- <view class="flex" v-if="item.tags.length != 0">
-							{{ $t('contract.label') }} : 
-							<view  v-for="(obj,o) in item.tags" :key="o">
-								<wd-tag class="ml-10rpx mr-10rpx" custom-class="space" type="warning" plain>{{ obj }}</wd-tag>
-							</view>
-						</view> -->
+						</view> 
 						<view class="flex">
 							{{  $t('common.initiate') + $t('common.date') }} ： {{ item.createTime }} <!--{{ handleTimestamp(item.reviewTime) }}-->
 						</view>
@@ -47,6 +56,7 @@
 			</view>
 			<wd-status-tip v-if="list.length == 0" image="content" :tip="$t('common.noData')" />
 		</view>
+		<!-- </scroll-view> -->
 	</view>
 </template>
 
@@ -54,7 +64,7 @@
 import { ref,reactive,computed } from 'vue'
 import { useI18n } from 'vue-i18n';
 const { t } = useI18n(); // 获取 t 函数
-import { onPullDownRefresh, onReachBottom } from "@dcloudio/uni-app"
+// import { onPullDownRefresh, onReachBottom } from "@dcloudio/uni-app"
 import { useToast } from 'wot-design-uni';
 const toast = useToast()
 import { getContractModelList } from '@/service/index' 
@@ -77,12 +87,38 @@ const tabList = computed(() => {
 const tab = ref(0)
 // 签署信息数据
 const list = ref([])
-
+const isReaset = ref(true)
+const containerScrollTop = ref(0)
 //下拉刷新
-onPullDownRefresh(async () => {
+// onPullDownRefresh(async () => {
+	
+// })
+// 监听容器滚动
+const onContainerScroll = (e) => {
+	containerScrollTop.value = e.detail.scrollTop;
+	console.log("顶部距离",containerScrollTop.value)
+}
+const isRefreshing = ref(false)
+const onRefresherRefresh = async() => {
+	list.value  = [];
 	await getList()
+	isRefreshing.value = true; 
+}
+onPullDownRefresh(async() =>{
+	 console.log("onPullDownRefresh 触发了",containerScrollTop.value); // 检查控制台是否输出
+	console.log(1111)
+    // 仅当容器处于顶部（scrollTop === 0）时才执行刷新，否则直接关闭
+    // if (containerScrollTop.value  == 0) {
+      // this.fetchData(true);
+	  isReaset.value = true;
+	  console.log(222)
+	  list.value  = [];
+	  await getList()
+  //   } else {
+		// console.log(3333)
+  //     uni.stopPullDownRefresh(); // 非顶部，立即关闭刷新
+  //   }
 })
-
 //查看详情
 const viewDetail = (obj) => {
 		// uni.navigateTo({
@@ -99,6 +135,7 @@ const viewDetail = (obj) => {
 
 //获取列表
 const getList = async() => {
+	isReaset.value = true;
 	// - `1` - 待处理：用户已提交申请，等待管理员处理
 	// - `2` - 待签名：管理员已审核通过，等待用户签名
 	// - `3` - 通过：用户已签名，合同生效
@@ -109,13 +146,21 @@ const getList = async() => {
 		page: 1,
 		pageSize: 999
 	}
-	uni.stopPullDownRefresh() // 停止下拉刷新动画
 	const { code,data,msg } = await getContractModelList(parmas)
-	if(!handleIsCode(code))return;
+	if(!handleIsCode(code)){
+		isReaset.value = false;
+		isRefreshing.value = false;
+		uni.stopPullDownRefresh() // 停止下拉刷新动画
+		return
+	};
+	isReaset.value = false;
+	isRefreshing.value = false;
+	uni.stopPullDownRefresh() // 停止下拉刷新动画
 	list.value = data.list || [];
 	// data.list = data.list?.map(item => {
 	// 	item.tags = JSON.parse(item.tags.replace(/'/g, '"'))
 	// })
+	console.log(isRefreshing.value)
 	console.log(data.list)
 }
 

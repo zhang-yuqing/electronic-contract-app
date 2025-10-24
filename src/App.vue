@@ -125,4 +125,7 @@
 		height: 32rpx !important;
 		font-size: 32rpx !important;
 	}
+	#app{
+		overflow: hidden;
+	}
 </style>
