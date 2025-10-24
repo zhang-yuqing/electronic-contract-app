@@ -73,7 +73,8 @@
 		"selectImgFail":"选择图片失败",
 		"photographFail": "拍照失败",
 		"save":　"保存",
-		"emptys": "清空"
+		"emptys": "清空",
+		"noData": "暂无数据"
 	},
 	"contract":{
 		"name": "合同名称",

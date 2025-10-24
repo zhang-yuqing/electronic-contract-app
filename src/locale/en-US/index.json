@@ -73,7 +73,8 @@
 		"selectImgFail":"Failed to select the picture",
 		"photographFail": "The photo failed",
 		"save":　"Save",
-		"emptys": "Clear"
+		"emptys": "Clear",
+		"noData": "No data available for the time being"
 	},
 	"contract":{
 		"name": "Contract Name",

@@ -31,8 +31,9 @@
 			</view>
 			<view class="file-view">
 				<view  v-for="(item,i) in imageList" :key="i" >
-					<wd-img :src="fileUrl + item" style="width:100%;height: 1000rpx; position:re"></wd-img>
+					<wd-img :src="fileUrl + item" style="width:100%;height: 1000rpx;" :enable-preview="true" :preview-src="fileUrl + item"></wd-img>
 				</view>
+				<wd-status-tip v-if="imageList.length == 0" image="content" :tip="$t('common.noData')" />
 			</view>
 			<view class="sub-btn mt-20rpx">
 				<SubmitBtn :btnInfo="{isdisabled:true,btnText: t('common.confirm')}" @click="submitInfo" />
@@ -112,7 +113,7 @@ const selectTempInfo = (item)  => {
 	tempInfo.value = item;
 	showTemplate.value = false; 
 }
-
+console.log(imageList.value)
 const switchPage = (url) => {
 	uni.navigateTo({
 		url: url
@@ -224,7 +225,7 @@ onLoad(() => {
 }
 .file-view{
 	height: 68vh;
-	background-color: #eeeeee;
+	/* background-color: #eeeeee; */
 	overflow: hidden;
 	overflow-y: auto;
 }

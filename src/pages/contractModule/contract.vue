@@ -45,6 +45,7 @@
 					</view>
 				</wd-card>
 			</view>
+			<wd-status-tip v-if="list.length == 0" image="content" :tip="$t('common.noData')" />
 		</view>
 	</view>
 </template>
@@ -53,7 +54,7 @@
 import { ref,reactive,computed } from 'vue'
 import { useI18n } from 'vue-i18n';
 const { t } = useI18n(); // 获取 t 函数
-
+import { onPullDownRefresh, onReachBottom } from "@dcloudio/uni-app"
 import { useToast } from 'wot-design-uni';
 const toast = useToast()
 import { getContractModelList } from '@/service/index' 
@@ -77,6 +78,10 @@ const tab = ref(0)
 // 签署信息数据
 const list = ref([])
 
+//下拉刷新
+onPullDownRefresh(async () => {
+	await getList()
+})
 
 //查看详情
 const viewDetail = (obj) => {
@@ -104,9 +109,10 @@ const getList = async() => {
 		page: 1,
 		pageSize: 999
 	}
+	uni.stopPullDownRefresh() // 停止下拉刷新动画
 	const { code,data,msg } = await getContractModelList(parmas)
 	if(!handleIsCode(code))return;
-	list.value = data.list;
+	list.value = data.list || [];
 	// data.list = data.list?.map(item => {
 	// 	item.tags = JSON.parse(item.tags.replace(/'/g, '"'))
 	// })

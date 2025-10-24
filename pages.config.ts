@@ -99,7 +99,8 @@ export default defineUniPages({
 	    "path": "pages/contractModule/index",
 	    "type": "page",
 	    "style": {
-	  	  "navigationStyle": "custom"
+	  	  "navigationStyle": "custom",
+		  "enablePullDownRefresh": true, // 启用下拉刷新
 	    }
 	  },
 	  {

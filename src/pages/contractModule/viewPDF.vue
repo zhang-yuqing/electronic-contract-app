@@ -6,11 +6,11 @@
 			<view  class="w-full imgs-con" style="position:relative; height:80vh; width: calc(100vw - 48rpx);">
 				<view  v-for="(item,i) in imageList" :key="i" >
 					<view v-if="i !== imageList.length - 1">
-						<wd-img :src="fileUrl + item" style="width:100%;height: 1000rpx; position:re"></wd-img>
+						<wd-img :src="fileUrl + item" style="width:100%;height: 1000rpx;" :enable-preview="true" :preview-src="fileUrl + item"></wd-img>
 					</view>
 					<view class="p-relative" v-else id="targetView" ref="viewImage">
 						<movable-area  style="width:100%;height: 1000rpx;">
-							<wd-img :src="fileUrl + item" style="width:100%;height: 1000rpx;"  crossOrigin="Anonymous"></wd-img>
+							<wd-img :src="fileUrl + item" style="width:100%;height: 1000rpx;"  :enable-preview="true" :preview-src="fileUrl + item" crossOrigin="Anonymous"></wd-img>
 							<movable-view :x="x" :y="y" direction="all" v-if="canvasImg" @change="onChange">
 								<img :width="200" :height="100" :src="canvasImg" />
 							</movable-view>
@@ -59,7 +59,7 @@ import { computed, ref, onMounted, getCurrentInstance, reactive} from "vue"
 import { useI18n } from 'vue-i18n';
 const { t } = useI18n(); // 获取 t 函数
 import { useToast } from 'wot-design-uni';
-import { handleIsCode,useDrawSignature,base64ToFile,urlToBase64 } from '@/utils/common'; 
+import { handleIsCode,useDrawSignature,base64ToFile,urlToBase64,allBase64ToFile } from '@/utils/common'; 
 import Signature from '@/components/sin-signature/sin-signature.vue'
 const { isSigned, touchStart, touchMove, touchEnd, clear } = useDrawSignature('canvas')
 
@@ -130,8 +130,41 @@ const signFunc = () =>{
 			  src: path,
 			  success: (res) => {
 				  // canvasImg.value = res.path;
+				  // #ifdef H5
 				  signatureFile.value = base64ToFile(res.path,'signature',"image/png");
 				  setInfo()
+				 // #endif
+				 // #ifdef APP-PLUS
+				  // signatureFile.value = allBase64ToFile(res.path,'signature',"image/png");
+				  allBase64ToFile(res.path,'signature.png',function(path){
+						console.log('result',res.path);
+						 signatureFile.value = res.path
+						 uni.uploadFile({
+						    url: requestUrl + "/loan/contract/sign-with-template",
+						    filePath: signatureFile.value,
+						    name: 'signatureFile',
+						 	header: {
+						 	    'ithings-token': authStore.token
+						 	},
+						    formData: {
+						 		contractId: saveSignInfo.value.contractId,
+						 		contractImageUrl: fileUrl + saveSignInfo.value.url
+						     },
+						 	success: (uploadRes) => {
+						 		 const {data} = JSON.parse(uploadRes.data);
+						 		 console.log(data)
+						 		imageList.value[imageList.value.length - 1] = data.signedContractUrl;
+						 		signatureImageUrl.value = data.signatureImageUrl
+						 		toast.show(t(data.message))
+						 	},
+						 	fail: (err) => {
+						 		toast.show(t(data.message))
+						 	}
+						 })
+						// plus.runtime.openFile(path); //用第三方程序打开文件
+					})
+					
+					// #endif
 			  },
 			  fail: (err) => {
 			    console.error("加载失败：", err);

@@ -174,30 +174,72 @@ export function base64ToFile(base64String, fileName, mimeType) {
  */
 export async function urlToBase64(url) {
 	let info = url
- return await new Promise(resolve => {
-     const image = new Image()
-     // 先设置图片跨域属性
-     image.crossOrigin = 'Anonymous'
-     // 再给image赋值src属性，先后顺序不能颠倒
-     image.src = url
-     image.onload = function () {
-         const canvas = document.createElement('CANVAS')
-         // 设置canvas宽高等于图片实际宽高
-         canvas.width = image.width
-         canvas.height = image.height
-         canvas.getContext('2d').drawImage(image, 0, 0)
-         // toDataUrl可以接收2个参数，参数一：图片类型，参数二： 图片质量0-1（不传默认为0.92）
-         const dataURL = canvas.toDataURL('image/jpg')
-         resolve(dataURL)
-		 info = url
-     }
-     image.onerror = () => {
-         resolve({ message: '相片处理失败' })
-     }
- })
+	// #ifdef H5
+	 return await new Promise(resolve => {
+		 const image = new Image()
+		 // 先设置图片跨域属性
+		 image.crossOrigin = 'Anonymous'
+		 // 再给image赋值src属性，先后顺序不能颠倒
+		 image.src = url
+		 image.onload = function () {
+			 const canvas = document.createElement('CANVAS')
+			 // 设置canvas宽高等于图片实际宽高
+			 canvas.width = image.width
+			 canvas.height = image.height
+			 canvas.getContext('2d').drawImage(image, 0, 0)
+			 // toDataUrl可以接收2个参数，参数一：图片类型，参数二： 图片质量0-1（不传默认为0.92）
+			 const dataURL = canvas.toDataURL('image/jpg')
+			 resolve(dataURL)
+			 info = url
+		 }
+		 image.onerror = () => {
+			 resolve({ message: '相片处理失败' })
+		 }
+	 })
+	 // #endif 
+
 }
 
-
+export function allBase64ToFile (base64Str, fileName, callback) {  
+		// 去除base64前缀
+		var index=base64Str.indexOf(',')  
+		var base64Str=base64Str.slice(index+1,base64Str.length)
+	
+	    plus.io.requestFileSystem(plus.io.PRIVATE_DOC,function(fs){  
+	        fs.root.getFile(fileName,{create:true},function(entry){
+				
+	            // 获得本地路径URL，file:///xxx/doc/1663062980631.xlsx
+	            var fullPath = entry.fullPath;
+				
+				let platform = uni.getSystemInfoSync().platform
+	            if(platform == 'android'){    
+	                var Base64 = plus.android.importClass("android.util.Base64");  
+	                var FileOutputStream = plus.android.importClass("java.io.FileOutputStream");  
+	                try{  
+	                    var out = new FileOutputStream(fullPath);  
+                        // 此处Base64.decode有长度限制，如果不能满足需求，可以考虑换成官方原生插件市场的【Base64转文件】
+	                    var bytes = Base64.decode(base64Str, Base64.DEFAULT);  
+	                    out.write(bytes);   
+	                    out.close();  
+	                    // 回调  
+	                    callback && callback(entry.toLocalURL());  
+	                }catch(e){  
+	                    console.log(e.message);  
+	                }  
+	            }else if(platform == 'ios'){  
+	                var NSData = plus.ios.importClass('NSData');  
+	                var nsData = new NSData();  
+	                nsData = nsData.initWithBase64EncodedStringoptions(base64Str,0);  
+	                if (nsData) {  
+	                    nsData.plusCallMethod({writeToFile: fullPath,atomically:true});  
+	                    plus.ios.deleteObject(nsData);  
+	                }  
+	                // 回调  
+	                callback && callback(entry.toLocalURL());  
+	            }  
+	        })  
+	    })  
+	}
 
  // 适配多端的文件操作工具
  // @/utils/file-util.js
