@@ -7,7 +7,7 @@ import thTH from './th-TH/index.json';
 const getLocale = () => {
   // 非 UniApp 环境可使用 localStorage
   // return localStorage.getItem('app-locale') || 'zh-CN'
-  return uni.getStorageSync('app-locale') || 'zh-CN'
+  return uni.getStorageSync('app-locale') || 'th-TH'
 }
 
 const i18n = createI18n({

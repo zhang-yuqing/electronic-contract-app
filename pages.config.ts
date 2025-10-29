@@ -104,6 +104,13 @@ export default defineUniPages({
 	    }
 	  },
 	  {
+	    "path": "pages/contractModule/repayment",
+	    "type": "page",
+	    "style": {
+	  	  "navigationStyle": "custom"
+	    }
+	  },
+	  {
 	    "path": "pages/contractModule/initiate",
 	    "type": "page",
 	    "style": {

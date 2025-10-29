@@ -111,8 +111,8 @@ const getStatus = async () => {
 }
 
 const contract = ref({
-	initiate: 30,
-	dispose: 10
+	initiate: 0,
+	dispose: 0
 })
 
 //获取我发起的数量

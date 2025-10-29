@@ -33,7 +33,7 @@
       <!-- 手机号输入框 -->
       <view v-if="activeTab === 0" class="input-container">
         <view class="phone-prefix">
-          <span>+66</span>
+          <span>+ {{ areaCode }}</span>
           <wd-icon name="arrow-down" size="14" class="prefix-icon" />
         </view>
         <input 
@@ -75,7 +75,7 @@
 	    />
 	  </view>
 		<!-- 忘记密码 -->
-		<!-- <view class="text-right">
+		<!-- <view class="text-right" @click="switchPage('')">
 			{{ $t('auth.forgetPassword') }}
 		</view> -->
       <!-- 协议同意选项 -->
@@ -102,8 +102,8 @@
 
       <!-- 其他操作 -->
       <view class="flex mt-20rpx">
-      	<view class="code w-50" @click="jumpPage('/pages/login/codeLogin')">{{ $t('auth.codeLogin') }}</view>
-      	<view class="text-right w-50 register" @click="jumpPage('/pages/register/index')">{{ $t('auth.register') }}</view>
+      	<view class="code" @click="jumpPage('/pages/login/codeLogin')">{{ $t('auth.codeLogin') }}</view>
+      	<view class="text-right register" @click="jumpPage('/pages/register/index')">{{ $t('auth.register') }}</view>
       </view>
     </view>
 	
@@ -151,6 +151,12 @@
 		</view>
 	  </view>
 	</wd-popup>
+	<!-- 查看协议 -->
+	<wd-popup v-model="agreement" custom-style="width:80vw;height:50vh;border-radius:24rpx;" @close="agreement = false">
+		<!-- <rich-text :nodes="agreementUrl"></rich-text> -->
+		<!-- // <web-view :src="agreementUrl"></web-view> -->
+		<iframe :src="agreementUrl" frameborder="0" height="400"></iframe>
+	</wd-popup>
   </view>
 </template>
 
@@ -167,6 +173,7 @@ const toast = useToast()
 const authStore = useAuthStore()
 const userStore = useUserStore()
 
+const areaCode = reactive(import.meta.env.VITE_APP_AREA_CODE); 
 // 获取屏幕边界到安全区域距离
 const { safeAreaInsets } = uni.getSystemInfoSync();
 // console.log(safeAreaInsets,'---')
@@ -272,7 +279,7 @@ const goToNextStep = async() => {
 	// 	url:'/pages/contractModule/index'
 	// })
 	let parame = {
-		mobile:"66" + phoneNumber.value,
+		mobile: areaCode + phoneNumber.value,
 		password: password.value,
 		loginType: 1 ,//1-手机密码，2-手机验证码
 	}
@@ -299,14 +306,20 @@ const goToEnterpriseRegister = () => {
   });
 };
 
+const agreement = ref(false)
+const agreementUrl = ref(false)
 // 显示注册协议
 const showAgreement = () => {
-  toast.show(t('auth.agreement'))
+	agreement.value = true;
+	agreementUrl.value = "http://www.passes.cc/termsService.html"
+  // toast.show(t('auth.agreement'))
 };
 
 // 显示隐私协议
 const showPrivacy = () => {
-	toast.show(t('auth.agreement'))
+	agreement.value = true;
+	agreementUrl.value = "http://www.passes.cc/privacy.html"
+	// toast.show(t('auth.agreement'))
 };
 
 onLoad(() => {
@@ -354,6 +367,7 @@ onLoad(() => {
 }
 .register{
 	font-size: 28rpx;
+	margin-left: auto;
 }
 .register-tabs {
   height: 50rpx;

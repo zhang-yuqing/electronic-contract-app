@@ -26,6 +26,7 @@
 				  v-model="userInfo.phone" 
 				  :placeholder="t('common.placeholder')"
 				  placeholder-class="placeholder-style"
+				  style="width: 40%"
 				/>
 			</view>
 			<view class="card-tip-container">
@@ -109,6 +110,7 @@ const { t } = useI18n(); // 获取 t 函数
 const userStore = useUserStore()
 const realStatus = ref(1)
 
+const areaCode = reactive(import.meta.env.VITE_APP_AREA_CODE); 
 const headerObj = computed(() => {
 	return {
 		name: t('contract.real'),
@@ -132,7 +134,7 @@ const userInfo = ref({
 	idCardFrontPhoto: "",
 	idCardBackPhoto: "",
 	holdingPhoto: "",
-	areaCode: "66",
+	areaCode: areaCode,
 })
 
 
@@ -344,9 +346,10 @@ const isInfoEmpty = () => {
 
 const onConfirm = async() => {
 	const parmes = userInfo.value;
-	if(!isInfoEmpty()) return;
-	console.log(parmes)
+	// if(!isInfoEmpty()) return;
 	parmes.mobile = parmes.areaCode + parmes.phone;
+	console.log(parmes)
+	return;
 	const { code,msg } = realStatus.value == 1 ? await setUserRealInfo(parmes) : await editUserRealInfo(parmes);
 	if(!handleIsCode(code)) return;
 	toast.show(msg)
@@ -365,7 +368,7 @@ const getInfo = async () => {
 	let info = data.data
 	realStatus.value = info.status
 	userInfo.value = info
-	userInfo.value.areaCode = "66";
+	userInfo.value.areaCode = areaCode;
 	uni.stopPullDownRefresh() // 停止下拉刷新动画
 	if(realStatus.value == 1) return;
 	idCardIDUrl.value = fileUrl + info.holdingPhoto;

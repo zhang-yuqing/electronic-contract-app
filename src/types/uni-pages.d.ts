@@ -14,6 +14,7 @@ interface NavigateToOptions {
        "/pages/contractModule/index" |
        "/pages/contractModule/initiate" |
        "/pages/contractModule/minePage" |
+       "/pages/contractModule/repayment" |
        "/pages/contractModule/userInfo" |
        "/pages/contractModule/viewPDF" |
        "/pages/contractModule/viewPDFCopy" |
@@ -35,6 +36,7 @@ interface NavigateToOptions {
        "/pages/demand/homeDetail" |
        "/pages/demand/index" |
        "/pages/home/index" |
+       "/pages/index/indexDemo" |
        "/pages/inform/index" |
        "/pages/initiate/index" |
        "/pages/login/codeLogin" |

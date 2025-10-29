@@ -16,6 +16,13 @@ export function langInfoData(){
 }
 
 export function handleIsCode(val){
+	// if (val >= 401400 && val < 402000) {
+	if (val >= 40100 && val < 40200) {
+		uni.navigateTo({
+			url:'/pages/login/index'
+		})
+		return
+	}
   const isNotMeet = (val >= 2000000 && val < 3000000);
   // const isNotMeet = (val == 200);
   // console.log(isNotMeet)

@@ -8,7 +8,7 @@
 </route>
 <template>
   <view class="register-container"  :style="{ marginTop: safeAreaInsets?.top + 'px' }">
-	<Header :headerInfo="headerObj" @headerEvent="switchPage"></Header>
+	<Header :headerInfo="headerObj" @headerEvent="goToPasswordLogin"></Header>
     <view class="register-title">{{ $t('auth.login') }}</view>
 	<!-- 登录表单区域 -->
     <view class="register-form">
@@ -24,7 +24,7 @@
       <!-- 手机号输入框 -->
       <view v-if="activeTab === 0" class="input-container">
         <view class="phone-prefix">
-          <span>+66</span>
+          <span>+ {{ areaCode }}</span>
           <wd-icon name="arrow-down" size="14" class="prefix-icon" />
         </view>
         <input 
@@ -57,7 +57,8 @@
 	      class="input"
 	      @input="checkPasswordValidity"
 	    />
-		<view class="code-text-style" v-if="activeTab !== 1" @click="getCode">
+		<view class="code-text-style" v-if="activeTab !== 1" @click="getCode" 
+		:style="isGetRes == true ? 'top:0' : 'top:24rpx'">
 			{{ isGetRes == true ? countdown + codeText : $t('auth.getCode')}}
 		</view>
 	  </view>
@@ -119,6 +120,7 @@ const { t } = useI18n(); // 获取 t 函数
 const authStore = useAuthStore()
 const userStore = useUserStore()
 
+const areaCode = reactive(import.meta.env.VITE_APP_AREA_CODE); 
 const headerObj = ref({
 	name: '',
 	url: "",
@@ -215,7 +217,7 @@ const getCode = async () => {
 	isGetRes.value = true;	
 	startCountdown();
 	const parame = {
-		mobile:"66" + phoneNumber.value,
+		mobile: areaCode + phoneNumber.value,
 		sceneId: 2, //1-注册，2-登录
 	}
 	const { code,data,msg } = await getVerificationCode(parame)
@@ -228,7 +230,7 @@ const goToNextStep = async () => {
 	let type = activeTab.value === 0 ? 'phone' : 'email';
 	let value = activeTab.value === 0 ? phoneNumber.value : email.value;
 	let parame = {
-		mobile: "66" + phoneNumber.value,
+		mobile: areaCode + phoneNumber.value,
 		verifyCode: password.value,
 		loginType: 2 ,//1-手机密码，2-手机验证码
 	}
@@ -387,7 +389,7 @@ const showPrivacy = () => {
   }
 }
 .code-text-style{
-	width: 50vw;
+	width: 55vw;
 	height: 25rpx;
 	font-family: PingFang-SC-Regular;
 	font-size: 26rpx;

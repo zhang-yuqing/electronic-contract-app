@@ -32,6 +32,10 @@ export const getUserInfo = (query) => {
   return http.post('/user/self/register',query)
 }
 
+//注销用户
+export const cancelAccount = (query) => {
+  return http.post('',query)
+}
 
 //获取用户实名认证信息
 export const getUserRealInfo = () => {
@@ -87,4 +91,9 @@ export const setContractSignImgInfo = (query) => {
 //保存合同文件
 export const setContractFileInfo = (query) => {
   return http.post('/loan/contract/sign',query)
+}
+
+//上传合同还款证明
+export const setContractRepaymentCertificateInfo = (query) => {
+  return http.post('/loan/contract/repayment/submit',query)
 }

@@ -29,7 +29,9 @@
 		"isPassword": "两次输入的密码不一致",
 		"settingPwd": "设置密码",
 		"pwdRules": "密码规则",
-		"agreement": "协议待补充"
+		"agreement": "协议待补充",
+		"logout": "注销账号",
+		"confirmLogout": "确定注销该账号？"
 	},
 	"common":{
 		"placeholder": "请输入",
@@ -89,6 +91,7 @@
 		"stateType3": "已完成",
 		"stateType4": "驳回",
 		"stateType5": "待审核",
+		"stateType6": "生效中",
 		"money": "借款金额",
 		"date": "到期日期",
 		"real": "实名认证",
@@ -119,8 +122,23 @@
 		"realFailureReason": "实名认证失败原因",
 		"status1": "客服处理中",
 		"status2": "待签名",
-		"status3": "已完成",
-		"status4": "驳回",
-		"label": "标签"
+		"status3": "合同生效",
+		"status4": "签名无效",
+		"status5": "签名待审核",
+		"status6": "还款待审核",
+		"status7": "还款通过",
+		"status8": "还款失败",
+		"status9": "已逾期",
+		"status10": "逾期还款待审核",
+		"status11": "逾期还款失败",
+		"label": "标签",
+		"borrowing": "借款",
+		"repayment": "还款",
+		"overdue": "逾期",
+		"overdueStatus": "已逾期",
+		"overdueStatus1": "还款失败",
+		"note": "备注",
+		"repaymentTip": "上传还款证明",
+		"uploadErr": "上传失败"
 	}
 }

@@ -58,6 +58,7 @@
     {
       "path": "pages/index/index",
       "type": "home",
+      "layout": "default",
       "style": {
         "navigationStyle": "custom",
         "navigationBarTitleText": "广告"
@@ -121,6 +122,13 @@
       "path": "pages/contractModule/minePage",
       "type": "page",
       "style": {}
+    },
+    {
+      "path": "pages/contractModule/repayment",
+      "type": "page",
+      "style": {
+        "navigationStyle": "custom"
+      }
     },
     {
       "path": "pages/contractModule/userInfo",
@@ -263,6 +271,14 @@
       "style": {
         "navigationBarTitleText": "",
         "navigationBarBackgroundColor": "#3355FF"
+      }
+    },
+    {
+      "path": "pages/index/indexDemo",
+      "type": "page",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "广告"
       }
     },
     {

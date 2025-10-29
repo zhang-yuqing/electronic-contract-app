@@ -67,6 +67,19 @@
 			</view>
 		  </view>
 		</wd-popup>
+		<!-- 确认注销账号 -->
+		<wd-popup v-model="showLogout" custom-style="width:80vw;height:300rpx;border-radius:24rpx;" @close="showLogout = false">
+		  <view class="popup-confirm-custom-txt"
+		  style="line-height: 40rpx;align-items: center;display: flex;justify-content: center;">{{ $t('auth.confirmLogout') }}</view>
+		  <view class="flex">
+		  	<view class="popup-confirm-flex-btn" @click="confirmLogout">
+		  		{{ $t('common.confirm') }}
+		  	</view>
+			<view class="popup-confirm-flex-btn" @click="showLogout = false">
+				{{ $t('common.thinking') }}
+			</view>
+		  </view>
+		</wd-popup>
 	</view>
 </template>
 
@@ -86,7 +99,11 @@ import { changeLanguage } from '@/locale'
 import { useUserStore } from '@/store/user'
 
 const userStore = useUserStore()
+import { useToast } from 'wot-design-uni';
+const toast = useToast()
+import { cancelAccount } from '@/service/index' 
 
+import { handleIsCode,handleTimestamp } from '@/utils/common'
 //获取用户信息
 
 const userInfo = ref({
@@ -108,6 +125,7 @@ const groupList = computed(() => {
 		// {name: t('common.editPassword'),  page: '/pages/setting/editPassword',type:'url'},
 		{name: t('contract.real'),  page: '/pages/contractModule/userInfo?type=mine',type:'url'},
 		{name: t('common.langSetting'),  page: '/pages/contractModule/index',type:'popup'},
+		{name: t('auth.logout'),  page: '/pages/contractModule/index',type:'logout'},
 	]
 })
 
@@ -128,7 +146,7 @@ const jumpPage = (val,url) => {
 		// authStore.logout()
 		return;
 	}
-	val == 'popup' ? settingLanguage() : '';
+	val == 'popup' ? settingLanguage() : showLogoutModel();
 }
 
 
@@ -151,6 +169,23 @@ const handleChange = () => {
 	changeLanguage(langInfo.value.value)
 }
 
+
+//注销账号
+const showLogout = ref(false);
+const showLogoutModel = () => {
+	showLogout.value = true;
+}
+
+const confirmLogout = async () => {
+	console.log(userInfo.value)
+	// const { code,msg } = await cancelAccount();
+	// if(!handleIsCode(code)){
+	// 	toast.show(msg)
+	// 	return
+	// };
+	// toast.show(msg)
+	jumpPage('url','/pages/login/index')
+}
 
 onLoad(() => {
 	getInfo();

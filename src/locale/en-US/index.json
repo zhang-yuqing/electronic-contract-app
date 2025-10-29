@@ -29,7 +29,9 @@
 		"isPassword": "The two entered passwords do not match",
 		"settingPwd": "Set password",
 		"pwdRules": "Password rules",
-		"agreement": "The agreement is to be supplemented."
+		"agreement": "The agreement is to be supplemented.",
+		"logout": "Cancel the account",
+		"confirmLogout": "Confirm the cancellation of this account？"
     },
 	"common":{
 		"placeholder": "Please enter",
@@ -89,6 +91,7 @@
 		"stateType3": "Completed",
 		"stateType4": "Rejection",
 		"stateType5": "Pending review",
+		"stateType6": "In effect",
 		"money": "Borrowing balance",
 		"date": "Expiration date",
 		"real": "Real name authentication",
@@ -119,8 +122,23 @@
 		"realFailureReason": "Reasons for failed real-name authentication",
 		"status1": "Customer service processing in progress",
 		"status2": "To be signed",
-		"status3": "Completed",
-		"status4": "Rejection",
-		"label": "Tag"
+		"status3": "The contract comes into effect",
+		"status4": "Invalid signature",
+		"status5": "Signature pending review",
+		"status6": "Still welcome the review",
+		"status7": "Repayment approved",
+		"status8": "Repayment failed",
+		"status9": "Overdue",
+		"status10": "Overdue payments will still be subject to review",
+		"status11": "Failed overdue repayment",
+		"label": "Tag",
+		"borrowing": "Borrowing",
+		"repayment": "Repayment",
+		"overdue": "Overdue",
+		"overdueStatus": "Overdue",
+		"overdueStatus1": "Repayment failed",
+		"note": "Remarks",
+		"repaymentTip": "Upload the repayment proof",
+		"uploadErr": "Upload failed"
 	}
 }

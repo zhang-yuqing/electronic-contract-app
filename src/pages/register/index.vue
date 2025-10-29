@@ -9,7 +9,7 @@
 </route>
 <template>
   <view class="register-container"  :style="{ marginTop: safeAreaInsets?.top + 'px' }">
-    <Header :headerInfo="headerObj" @headerEvent="switchPage"></Header>
+    <Header :headerInfo="headerObj" @headerEvent="goToPasswordLogin"></Header>
 	<view class="register-title"> {{ $t('auth.register') }} </view>
 	<!-- 注册表单区域 -->
     <view class="register-form">
@@ -25,7 +25,7 @@
       <!-- 手机号输入框 -->
       <view v-if="activeTab === 0" class="input-container">
         <view class="phone-prefix">
-          <span>+66</span>
+          <span>+ {{ areaCode }}</span>
           <wd-icon name="arrow-down" size="14" class="prefix-icon" />
         </view>
         <input 
@@ -99,6 +99,7 @@ const { t } = useI18n(); // 获取 t 函数
 // 获取屏幕边界到安全区域距离
 const { safeAreaInsets } = uni.getSystemInfoSync();
 // console.log(safeAreaInsets,'---')
+const areaCode = reactive(import.meta.env.VITE_APP_AREA_CODE); 
 // 路由实例
 const router = useRouter();
 const headerObj = ref({

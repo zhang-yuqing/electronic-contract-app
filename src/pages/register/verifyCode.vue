@@ -11,7 +11,7 @@
 	  <Header :headerInfo="headerObj" @headerEvent="switchPage"></Header>
     <view class="register-titles">{{ titleType }}</view>
 	<view class="register-tip">
-		{{ $t('auth.phoneCode') }} + {{ accountInfo }}
+		{{ $t('auth.phoneCode') }} + {{ areaCode + accountInfo }}
 	</view>
 	<!-- 注册表单区域 -->
     <view class="register-form">
@@ -53,7 +53,7 @@ const { t } = useI18n(); // 获取 t 函数
 const { safeAreaInsets } = uni.getSystemInfoSync();
 
 const resetVerificationCode = ref(null)
-
+const areaCode = reactive(import.meta.env.VITE_APP_AREA_CODE); 
 //标题
 const titleType = computed(() => {
 	return t('auth.phone')
@@ -143,7 +143,7 @@ onMounted(() => {
 
 //获取验证码
 const getCode = async (val) => {
-	const { code,data,msg } = await getVerificationCode({sceneId: 1, mobile:"66" + val})
+	const { code,data,msg } = await getVerificationCode({sceneId: 1, mobile:areaCode + val})
 	if(!handleIsCode(code)){return}
 	toast.success(msg)
 	nextTick(() => {

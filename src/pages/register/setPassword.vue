@@ -88,7 +88,7 @@ import { uaerRegister } from '@/service/index'
 import { handleIsCode } from '@/utils/common'
 // 获取屏幕边界到安全区域距离
 const { safeAreaInsets } = uni.getSystemInfoSync();
-
+const areaCode = reactive(import.meta.env.VITE_APP_AREA_CODE); 
 
 //标题
 const titleType = computed(() => {
@@ -228,7 +228,7 @@ const onConfirm = async () => {
 };
 
 onLoad((query) => {
-	registerInfo.value.mobile = "66" + query.phone
+	registerInfo.value.mobile =  areaCode + query.phone
 	registerInfo.value.verifyCode = query.code
 })
 
