@@ -177,13 +177,12 @@ const showLogoutModel = () => {
 }
 
 const confirmLogout = async () => {
-	console.log(userInfo.value)
-	// const { code,msg } = await cancelAccount();
-	// if(!handleIsCode(code)){
-	// 	toast.show(msg)
-	// 	return
-	// };
-	// toast.show(msg)
+	const { code,msg } = await cancelAccount(userInfo.value);
+	if(!handleIsCode(code)){
+		toast.show(msg)
+		return
+	};
+	toast.show(msg)
 	jumpPage('url','/pages/login/index')
 }
 

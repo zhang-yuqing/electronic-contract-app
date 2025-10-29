@@ -34,7 +34,7 @@ export const getUserInfo = (query) => {
 
 //注销用户
 export const cancelAccount = (query) => {
-  return http.post('',query)
+  return http.post('/loan/user/current/delete',query)
 }
 
 //获取用户实名认证信息
