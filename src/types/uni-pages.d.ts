@@ -5,10 +5,7 @@
 
 interface NavigateToOptions {
   url: "/pages/index/index" |
-       "/pages/collect/index" |
        "/pages/common/VerificationCode" |
-       "/pages/contract/index" |
-       "/pages/contract/transaction" |
        "/pages/contractModule/contract" |
        "/pages/contractModule/homePage" |
        "/pages/contractModule/index" |
@@ -17,50 +14,24 @@ interface NavigateToOptions {
        "/pages/contractModule/repayment" |
        "/pages/contractModule/userInfo" |
        "/pages/contractModule/viewPDF" |
-       "/pages/contractModule/viewPDFCopy" |
-       "/pages/contractModule/viewPDFss" |
-       "/pages/contractModule/viewPDs" |
-       "/pages/contractType/demo" |
-       "/pages/contractType/detail" |
-       "/pages/contractType/index" |
-       "/pages/contractType/signature" |
-       "/pages/contractType/signatureFile" |
-       "/pages/credit/index" |
-       "/pages/credit/progress" |
-       "/pages/credit/tabIndex" |
-       "/pages/creditCode/code" |
-       "/pages/creditCode/index" |
-       "/pages/demand/baidu" |
-       "/pages/demand/collectDetail" |
-       "/pages/demand/dingwei" |
-       "/pages/demand/homeDetail" |
-       "/pages/demand/index" |
        "/pages/home/index" |
        "/pages/index/indexDemo" |
-       "/pages/inform/index" |
-       "/pages/initiate/index" |
        "/pages/login/codeLogin" |
        "/pages/login/index" |
        "/pages/login/indexCopy" |
-       "/pages/market/index" |
-       "/pages/mine/authentication" |
-       "/pages/mine/index" |
-       "/pages/notify/index" |
-       "/pages/notify/indexCopy" |
        "/pages/register/index" |
        "/pages/register/setPassword" |
        "/pages/register/verifyCode" |
-       "/pages/service/index" |
-       "/pages/setting/deleteAccount" |
-       "/pages/setting/editPassword" |
-       "/pages/setting/editPhone" |
-       "/pages/setting/index" |
-       "/pages/contractModule/component/RichTextRenderer";
+       "/pages/contractModule/component/RichTextRenderer" |
+       "/pages/contractType/detail" |
+       "/pages/contractType/index" |
+       "/pages/contractType/signature" |
+       "/pages/contractType/signatureFile";
 }
 interface RedirectToOptions extends NavigateToOptions {}
 
 interface SwitchTabOptions {
-  url: "/pages/home/index" | "/pages/contractType/index" | "/pages/initiate/index" | "/pages/credit/tabIndex" | "/pages/mine/index"
+  
 }
 
 type ReLaunchOptions = NavigateToOptions | SwitchTabOptions;

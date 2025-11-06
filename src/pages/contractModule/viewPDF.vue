@@ -251,7 +251,7 @@ const saveContractFile = async () => {
 const imageList = ref([]); 
 
 onLoad((query) => {
-	isSign.value = query.status == 2 ? true : false;
+	isSign.value = query.status == 2 ? true : false;// : query.status == 4 ? true 
 	saveSignInfo.value.contractId = Number(query.contractId);
 	if(!query.url)return;
 	saveSignInfo.value.id = Number(query.id)
