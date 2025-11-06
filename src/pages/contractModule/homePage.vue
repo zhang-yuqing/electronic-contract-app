@@ -115,20 +115,13 @@ const contract = ref({
 	dispose: 0
 })
 
-//获取我发起的数量
+//获取我发起的数量&待我处理数量
 const getInitiateCount = async () => {
 	uni.stopPullDownRefresh() // 停止下拉刷新动画
 	const { code,data,msg } = await getUserContractHomeCount()
 	if(!handleIsCode(code)) return;
-	contract.value.dispose = data.pendingSignatureCount;
-	contract.value.initiate = data.totalContractCount
-}
-
-//获取待我处理数量
-const getPendingCount = async () => {
-	const { code,data,msg } = await getUserContractPendingCount()
-	if(!handleIsCode(code)) return;
-	contract.value.dispose = data.count
+	contract.value.dispose = data.pendingSignatureCount || 0;
+	contract.value.initiate = data.totalContractCount || 0
 }
 
 

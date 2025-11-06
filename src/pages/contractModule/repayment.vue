@@ -13,7 +13,7 @@
 				  		</view>
 				  	</view>
 				</view> -->
-				<view class="" style="text-align: right;">
+				<view class="" style="text-align: right;" v-if="from?.status != 7">
 					<span class="upload-text-btn" @click="chooseImage()">
 						{{ $t('contract.repaymentTip')  }}
 					</span>
@@ -29,22 +29,39 @@
 							 :enable-preview="true"
 					  		/>
 					  	</view>
-						<wd-icon name="close" class="close-btn" size="18px" @click="dealFile(i)"></wd-icon>
+						<wd-icon name="close" class="close-btn" size="18px" v-if="from?.status != 7" @click="dealFile(i)"></wd-icon>
 					</view>
 				</view>
 			</view>
-			
 			<view class="mt-40rpx">
 				<wd-cell-group border>
 				  <wd-textarea :label="$t('contract.note')" label-width="60rpx" 
-				  clearable v-model="from.repaymentRemark" :placeholder="$t('common.placeholder') + $t('contract.note')" />
+				   v-model="from.repaymentRemark" :placeholder="$t('common.placeholder') + $t('contract.note')" />
 				</wd-cell-group>
 			</view>
-			<view class="sub-btn">
+			<view class="mt-40rpx" v-if="from?.status == 8 || from?.status == 11">
+				<wd-cell-group border>
+				  <wd-textarea :label="$t('contract.rejectionText')" label-width="120rpx" 
+				  disabled v-model="from.repaymentRejectionReason" :placeholder="$t('common.placeholder') + $t('contract.note')" />
+				</wd-cell-group>
+			</view>
+			<view class="sub-btn" v-if="from?.status != 7">
 				<SubmitBtn :btnInfo="{isdisabled:true,btnText:$t('common.confirm')}" @click="onConfirm"></SubmitBtn>
+			</view>
+			<view class="mt-30rpx text-right">
+				<wd-text color="#3355FF" @click="showFile = true" :text="$t('common.view') + $t('common.contract') + $t('common.details')"></wd-text>
 			</view>
 		</view>
 	</view>
+	<!-- 查看合同内容 -->
+	<wd-popup v-model="showFile" custom-style="width:90vw;height:80vh;border-radius:24rpx;" closable @close="showFile = false">
+		<!-- <rich-text :nodes="agreementUrl"></rich-text> -->
+		<!-- // <web-view :src="agreementUrl"></web-view> -->
+		<!-- <iframe :src="" frameborder="0" height="400"></iframe> -->
+		<view  v-for="(item,i) in fileUrls" :key="i" >
+			<wd-img :src="fileUrl + item" style="width:100%;height: 1000rpx;" :enable-preview="true" :preview-src="fileUrl + item"></wd-img>
+		</view>
+	</wd-popup>
 </template>
 
 
@@ -53,7 +70,7 @@ import { computed, ref, reactive } from "vue"
 import { useI18n } from 'vue-i18n';
 import { useToast } from 'wot-design-uni'
 import { handleIsCode } from '@/utils/common'
-import { setContractRepaymentCertificateInfo } from '@/service/index' 
+import { setContractRepaymentCertificateInfo,getContractRepaymentCertificateInfo } from '@/service/index' 
 import { useUserStore } from '@/store/user'
 
 const toast = useToast()
@@ -67,6 +84,10 @@ const headerObj = computed(() => {
 		isEmit: true
 	}
 });
+
+const showFile = ref(false);
+const fileUrls = ref([]);
+
 let from = ref({
 	id: "",
 	repaymentRemark:"",
@@ -206,6 +227,7 @@ const uploadToServer = (type, tempFilePath) => {
       const res = JSON.parse(uploadRes.data);
       console.log("图片上传",res)
       if (handleIsCode(res.code)) {
+		  console.log(repaymentProofUrls.value)
 		console.log(res.data)
 		repaymentProofUrls.value.push(res.data.url)
         // proveUrl.value
@@ -238,9 +260,21 @@ const switchPage = (url) => {
 	})
 }
 
+const getInfo = async(id) => {
+	const { code,data,msg } = await getContractRepaymentCertificateInfo(id);
+	if(!handleIsCode(code)) return;
+	console.log(data)
+	let info = data.data;
+	info.repaymentProofUrls != undefined ? repaymentProofUrls.value = info.repaymentProofUrls : ''; 
+	from.value = info;
+	fileUrls.value = info.signedContractImageUrls;
+	console.log(fileUrls.value)
+}
+
 onLoad((query) => {
 	console.log(query)
 	from.value.id = Number(query.id)
+	getInfo(Number(query.id));
 	headerObj.value.url = `/pages/contractModule/index?type=contract&module=${query.module}&status=${query.status}`
 })
 </script>
@@ -345,7 +379,7 @@ onLoad((query) => {
 .reupload-btn {
   margin-top: 15rpx;
   background-color: transparent;
-  color: #007aff;
+  color: #3355FF;
   font-size: 26rpx;
   padding: 0;
   height: auto;
@@ -372,5 +406,6 @@ onLoad((query) => {
 	padding: 11rpx;
 	color: #3355FF;
 	border: 1px solid #3355FF;
+	font-size: 26rpx;
 }
 </style>

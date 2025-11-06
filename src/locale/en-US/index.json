@@ -139,6 +139,7 @@
 		"overdueStatus1": "Repayment failed",
 		"note": "Remarks",
 		"repaymentTip": "Upload the repayment proof",
-		"uploadErr": "Upload failed"
+		"uploadErr": "Upload failed",
+		"repaymentErrorMsg": "Reasons failure"
 	}
 }

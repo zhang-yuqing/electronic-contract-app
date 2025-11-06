@@ -139,6 +139,7 @@
 		"overdueStatus1": "还款失败",
 		"note": "备注",
 		"repaymentTip": "上传还款证明",
-		"uploadErr": "上传失败"
+		"uploadErr": "上传失败",
+		"repaymentErrorMsg": "失败原因"
 	}
 }

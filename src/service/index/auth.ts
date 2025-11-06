@@ -97,3 +97,8 @@ export const setContractFileInfo = (query) => {
 export const setContractRepaymentCertificateInfo = (query) => {
   return http.post('/loan/contract/repayment/submit',query)
 }
+
+//获取合同还款证明
+export const getContractRepaymentCertificateInfo = (id) => {
+  return http.get('/loan/contract/application/detail?id='+id)
+}

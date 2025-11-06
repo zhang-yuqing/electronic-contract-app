@@ -40,7 +40,7 @@
 						<view class="flex" >
 							{{  $t('common.initiate') + $t('common.date') }} ： {{ item.createTime }} <!--{{ handleTimestamp(item.reviewTime) }}-->
 						</view>
-						<view v-if="tab == 3" class="flex">
+						<view class="flex" v-if="item.status == 4 || item.status == 8">
 							{{ $t('contract.rejectionText') }} ：{{ item.reviewComment }}
 						</view>
 					</view>
@@ -51,7 +51,7 @@
 						item.status == 4 ? 'danger' : 
 						item.status == 5 ? 'primary' : 
 						item.status == 6 ? 'success' : 
-						item.status == 7 ? 'danger' : 
+						item.status == 7 ? 'success' : 
 						item.status == 8 ? 'danger' : 
 						item.status == 9 ? 'success' : 
 						item.status == 10 ? 'success' : 
@@ -150,13 +150,14 @@ const viewDetail = (obj) => {
 		
 	// 	return;
 	// }
-	if(obj.status == 3 || obj.status == 9) { //pages/contractModule/repayment || obj.status == 6 
+	if(obj.status == 3 || obj.status >= 6) { //pages/contractModule/repayment || obj.status == 6 
 		uni.navigateTo({
 			url: `/pages/contractModule/repayment?id=${obj.id}&status=${tab.value}`
 		})
 		return
 	};
-	if(!obj.signedContractImageUrls)return;
+	console.log(obj.signedContractImageUrls)
+	// if(!obj.signedContractImageUrls)return;
 	if(obj.status == 1)return;
 	let imgUrl = obj.status == 5 ? obj.signedContractImageUrls.join(',') : 
 	obj.status == 4 ? obj.signedContractImageUrls.join(',') : 
@@ -180,7 +181,8 @@ const getList = async() => {
 	// - `2` - 待签名：管理员已审核通过，等待用户签名
 	// - `3` - 通过：用户已签名，合同生效
 	// // - `4` - 签名无效：管理员拒绝或签名无效
-	let status = tab.value == 0 ? '' : tab.value == 1 ? 2 : tab.value == 3 ? 4 : tab.value == 2 ? 5 : 3
+	console.log(tab.value)
+	let status = tab.value == 0 ? '' : tab.value == 1 ? 2 : tab.value == 2 ? 3 : 4
 	 
 	// console.log(status)
 	// return;
@@ -203,8 +205,8 @@ const getList = async() => {
 	// data.list = data.list?.map(item => {
 	// 	item.tags = JSON.parse(item.tags.replace(/'/g, '"'))
 	// })
-	console.log(isRefreshing.value)
-	console.log(data.list)
+	// console.log(isRefreshing.value)
+	// console.log(data.list)
 }
 
 onLoad((query) => {
