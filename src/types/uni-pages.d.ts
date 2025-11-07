@@ -15,10 +15,9 @@ interface NavigateToOptions {
        "/pages/contractModule/userInfo" |
        "/pages/contractModule/viewPDF" |
        "/pages/home/index" |
-       "/pages/index/indexDemo" |
        "/pages/login/codeLogin" |
        "/pages/login/index" |
-       "/pages/login/indexCopy" |
+       "/pages/login/indexDemo" |
        "/pages/register/index" |
        "/pages/register/setPassword" |
        "/pages/register/verifyCode" |

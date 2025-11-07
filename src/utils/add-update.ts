@@ -4,13 +4,12 @@
 export default function appUpdate() {
 	console.log('检测更新');
 
-	uni.request({
-		url: `http://124.71.138.120:9627/file/update.json`,
-		// url: `https://mes-lcnh.qz-dtcloud.com/file/update.json`,
-		dataType: 'json',
-		success: handlefetchFileSuccess,
-		fail: handlefetchFileError
-	})
+	// uni.request({
+	// 	url: `http://192.168.0.117:7777/file/update.json`,
+	// 	dataType: 'json',
+	// 	success: handlefetchFileSuccess,
+	// 	fail: handlefetchFileError
+	// })
 }
 
 /** 获取 update.json 成功响应 */
@@ -20,12 +19,9 @@ function handlefetchFileSuccess(res : any) {
 
 	// 获取当前应用基本信息
 	plus.runtime.getProperty(plus.runtime.appid, (wgtinfo : any) => {
-		// 获取客户端的版本号
 		const clientVersion = wgtinfo.version
 
-		// 判断客户端版本号与服务器返回的最新版本号是否不同，如果不同则需要更新应用
 		const needUpdate = clientVersion !== res.data.version
-		// 进一步检查小版本号（即第三个数字），如果客户端的小版本号小于服务器的小版本号，并且不需要全量更新，则认为需要进行热更新。
 		const needHot = Number(clientVersion.split('.')[2]) < Number(res.data.version.split('.')[2]) && !needUpdate
 
 		if (needUpdate) {
@@ -38,7 +34,6 @@ function handlefetchFileSuccess(res : any) {
 
 /** 获取 update.json 失败回调 */
 function handlefetchFileError(err : any) {
-	console.error('请求更新信息失败:', err)
 	plus.nativeUI.alert('请求更新信息失败，请稍后再试')
 }
 

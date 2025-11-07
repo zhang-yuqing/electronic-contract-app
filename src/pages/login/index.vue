@@ -1,35 +1,12 @@
-<route lang="json5" type="page">
-	{
-		layout: 'default',
-		style: {
-			navigationBarTitleText: '', 
-		},
-	}
-</route>
 <template>
-  <view class="register-container"  :style="{ marginTop: safeAreaInsets?.top + 'px' }">
-    <Header :headerInfo="headerObj" @headerEvent="switchPage"></Header>
+  <view class="common-page-container1"  :style="{ marginTop: safeAreaInsets?.top + 'px' }">
+    <!-- <Header :headerInfo="headerObj" @headerEvent="switchPage"></Header> -->
 	<view class="">
 		<wd-img src="../../static/images/lang.png" :mode="$t('common.img')" class="w-100 h-100 lang-img" @click="settingLanguage"></wd-img>
 	</view>
-    <view class="register-title">{{ $t('auth.login') }}</view>
+    <view class="common-page-title">{{ $t('auth.login') }}</view>
 	<!-- 登录表单区域 -->
-    <view class="register-form">
-      <!-- 切换选项：手机号/邮箱 -->
-      <!-- <view class="register-tabs"> -->
-        <!-- <wd-tab 
-          v-model="activeTab" 
-          :list="tabList" 
-          @change="handleTabChange"
-          :active-line-style="{ width: '50%', left: activeTab === 0 ? '0%' : '50%' }"
-        ></wd-tab> -->
-		<!-- <wd-tabs v-model="activeTab">
-		  <block v-for="(item,i) in tabList" :key="i">
-		    <wd-tab class="tab-item-text" :title="item.name"></wd-tab>
-		  </block>
-		</wd-tabs> -->
-      <!-- </view> -->
-
+    <view class="common-page-from">
       <!-- 手机号输入框 -->
       <view v-if="activeTab === 0" class="input-container">
         <view class="phone-prefix">
@@ -43,27 +20,8 @@
           class="phone-input"
           @input="validatePhone"
         ></input>
-		<!-- <input
-		  v-model="phoneNumber" 
-		  :placeholder="$t('common.placeholder') + $t('common.phone')" 
-		  type="number"
-		  maxlength="11"
-		  class="input"
-		  @input="validatePhone"
-		 /> -->
       </view>
 
-      <!-- 邮箱输入框 -->
-      <view v-if="activeTab === 1" class="input-container email-input">
-        <input 
-          v-model="email" 
-          :placeholder="$t('common.placeholder') + $t('common.email')" 
-          type="text"
-          class="email-input-field"
-          @input="validateEmail"
-        ></input>
-      </view>
-	  
 	  <view class="input-item">
 	    <input 
 	      type="password" 
@@ -74,10 +32,6 @@
 	      @input="checkPasswordValidity"
 	    />
 	  </view>
-		<!-- 忘记密码 -->
-		<!-- <view class="text-right" @click="switchPage('')">
-			{{ $t('auth.forgetPassword') }}
-		</view> -->
       <!-- 协议同意选项 -->
       <view class="agreement">
         <wd-checkbox 
@@ -93,7 +47,7 @@
 
       <!-- 登录按钮 -->
       <wd-button 
-        class="next-btn" 
+        class="common-btn" 
         :disabled="!canProceed"
         @click="goToNextStep"
       >
@@ -107,17 +61,6 @@
       </view>
     </view>
 	
-    <!-- 企业注册按钮 -->
-    <!-- <view class="enterprise-register">
-      <wd-button 
-        type="default" 
-        shape="round"
-        class="enterprise-btn"
-        @click="goToEnterpriseRegister"
-      >
-        {{ $t('auth.enterpriseLogin') }}
-      </wd-button>
-    </view> -->
 	<!-- 多语言设置 -->
 	<wd-popup v-model="showRefusePopup" position="bottom" custom-style="height: 70vh;background:#F5F5F5;border-top-right-radius: 18rpx;	border-top-left-radius: 18rpx;">
 		<view class="flex flex-col h-full p-relative">
@@ -134,9 +77,6 @@
 					</view>
 				</view>
 			</view>
-			<!-- <view class="w-100% px-15px pt-24px pb-24px box-border popup-bottom-btn">
-				<SubmitBtn :btnInfo="{isdisabled:true,btnText:$t('common.confirm')}" @click="onConfirm"></SubmitBtn>
-			</view> -->
 		</view>
 	</wd-popup>	
 	<!-- 确认切换语言 -->
@@ -153,8 +93,6 @@
 	</wd-popup>
 	<!-- 查看协议 -->
 	<wd-popup v-model="agreement" custom-style="width:80vw;height:50vh;border-radius:24rpx;" @close="agreement = false">
-		<!-- <rich-text :nodes="agreementUrl"></rich-text> -->
-		<!-- // <web-view :src="agreementUrl"></web-view> -->
 		<iframe :src="agreementUrl" frameborder="0" height="400"></iframe>
 	</wd-popup>
   </view>
@@ -179,7 +117,7 @@ const { safeAreaInsets } = uni.getSystemInfoSync();
 // console.log(safeAreaInsets,'---')
 import { changeLanguage } from '../../locale'
 
-import { langInfoData,handleIsCode } from '@/utils/common'
+import { langData,handleIsCode } from '@/utils/common'
 
 
 
@@ -188,10 +126,6 @@ const headerObj = ref({
 	url: "",
 	isEmit: true
 });
-// 获取当前语言
-// const { global } = useI18n()
-// console.log(uni.getStorageSync('app-locale'))
-// const currentLang = locale : { locale }
 
 const showRefusePopup = ref(false);
 
@@ -223,7 +157,7 @@ const tabList = computed(() => {
 	]
 }) ;
 
-const langList = langInfoData();
+const langList = langData();
 const activeTab = ref(0);
 
 // 表单数据
@@ -266,7 +200,7 @@ const canProceed = computed(() => {
 // 导航返回
 const jumpPage = (url) => {
   uni.navigateTo({
-  	url:url,// '/pages/login/codeLogin'
+  	url:url,
   })
 };
 
@@ -275,9 +209,6 @@ const jumpPage = (url) => {
 const goToNextStep = async() => {
 	let type = activeTab.value === 0 ? 'phone' : 'email';
 	let value = activeTab.value === 0 ? phoneNumber.value : email.value;
-	// uni.switchTab({
-	// 	url:'/pages/contractModule/index'
-	// })
 	let parame = {
 		mobile: areaCode + phoneNumber.value,
 		password: password.value,
@@ -312,14 +243,12 @@ const agreementUrl = ref(false)
 const showAgreement = () => {
 	agreement.value = true;
 	agreementUrl.value = "http://www.passes.cc/termsService.html"
-  // toast.show(t('auth.agreement'))
 };
 
 // 显示隐私协议
 const showPrivacy = () => {
 	agreement.value = true;
 	agreementUrl.value = "http://www.passes.cc/privacy.html"
-	// toast.show(t('auth.agreement'))
 };
 
 onLoad(() => {
@@ -339,28 +268,7 @@ onLoad(() => {
 .header-top{
 	padding: 0 !important;
 }
-.register-container {
-  padding-top: 80rpx;
-  height: calc(100vh - 180rpx); // 100vh;
-  overflow: hidden;
-  background-color: #ffffff;
-  display: flex;
-  flex-direction: column;
-}
-.register-title{
-	width: 100vw;
-	height: 60rpx;
-	padding: 0 30rpx;
-	margin-top: 65rpx;
-	font-family: PingFang-SC-Bold;
-	font-size: 60rpx;
-	color: #333333;
-}
-.register-form {
-  flex: 1;
-  padding: 80rpx 30rpx 0;
-  box-sizing: border-box;
-}
+
 .code{
 	color: #3355FF;
 	font-size: 28rpx;
@@ -369,46 +277,18 @@ onLoad(() => {
 	font-size: 28rpx;
 	margin-left: auto;
 }
-.register-tabs {
-  height: 50rpx;
-  font-family: PingFang-SC-Bold;
-  font-size: 30rpx !important;
-  color: #3355FF;
-  line-height: 50rpx;
-  margin-bottom: 70rpx;
-  max-width: 32vw;
-  ::v-deep .wd-tab {
-    --wd-tab-active-color: #3355FF !important;
-    --wd-tab-inactive-color: #86909c;
-    --wd-tab-font-size: 32rpx;
-    --wd-tab-active-line-height: 6rpx;
-    --wd-tab-active-line-color: #3355FF !important;
-  }
-  ::v-deep .is-active{
-	  color: #3355FF !important;
-  }
-  ::v-deep .wd-tabs__nav-item-text{
-	  font-size: 30rpx;
-  }
-  ::v-deep .wd-tabs__line{
-	  width: 40rpx !important;
-	  margin-top: 24rpx !important;
-	  background-color: #3355FF !important;
-	  bottom: 0 !important;
-  }
-}
 
- .input-item {
+.input-item {
    margin: 40rpx 0;
- }
+}
  
- .input {
+.input {
    width: 100%;
    height: 80rpx;
    border-bottom: 1px solid #eeeeee;
    font-size: 32rpx;
    padding: 0 10rpx;
- }
+}
 .input-no-bor{
 	border-bottom: none !important;
 }
@@ -443,52 +323,7 @@ onLoad(() => {
   }
 }
 
-.email-input {
-  .email-input-field {
-	  flex: 1;
-	  font-size: 32rpx;
-    ::v-deep .wd-input__control {
-	  font-family: PingFang-SC-Medium;
-      font-size: 32rpx;
-      height: 48rpx;
-      line-height: 48rpx;
-    }
-  }
-}
-
-.agreement {
-  display: flex;
-  align-items: center;
-  margin-top: 40rpx;
-  font-size: 26rpx;
-  flex-wrap: wrap;
-  
-  .agreement-checkbox {
-    margin-right: 0rpx;
-    
-    ::v-deep .wd-checkbox__icon {
-      width: 28rpx;
-      height: 28rpx;
-    }
-  }
-  
-  .agreement-text {
-    color: #86909c;
-    margin-right: 5rpx;
-  }
-  
-  .agreement-link {
-    color: #3355FF;
-    margin-right: 5rpx;
-  }
-  ::v-deep .wd-checkbox__shape{
-	    width:30rpx !important;
-		height:30rpx !important;
-		color: #3355FF !important; //#c9d0ff;
-	}
-}
-
-.next-btn { 
+.common-btn { 
   margin-top: 60rpx;
   width: 100%;
   height: 90rpx !important;

@@ -1,0 +1,371 @@
+<template>
+  <view class="common-page-container1"  :style="{ marginTop: safeAreaInsets?.top + 'px' }">
+    <Header :headerInfo="headerObj" @headerEvent="switchPage"></Header>
+	<view class="">
+		<wd-img src="../../static/images/lang.png" :mode="$t('common.img')" class="w-100 h-100 lang-img" @click="settingLanguage"></wd-img>
+	</view>
+    <view class="common-page-title">{{ $t('auth.login') }}</view>
+	<!-- 表单区域 -->
+    <view class="common-page-from">
+      <view  class="input-container">
+        <view class="phone-prefix">
+          <span>+ {{ areaCode }}</span>
+          <wd-icon name="arrow-down" size="14" class="prefix-icon" />
+        </view>
+        <input 
+          v-model="phoneNumber" 
+          :placeholder="$t('common.placeholder') + $t('common.phone')" 
+          type="number"
+          class="phone-input"
+          @input="validatePhone"
+        ></input>
+      </view>
+
+	  <view class="input-item">
+	    <input 
+	      type="password" 
+	      v-model="password" 
+	      :placeholder="$t('common.placeholder') + $t('auth.password')" 
+		  autocomplete="off"
+	      class="input"
+	      @input="checkPasswordValidity"
+	    />
+	  </view>
+      <!-- 协议同意选项 -->
+      <view class="agreement">
+        <wd-checkbox 
+          v-model="agree" 
+          shape="circle"
+          class="agreement-checkbox"
+        ></wd-checkbox>
+        <text class="agreement-text">{{ $t('auth.tip1') }}</text>
+        <text class="agreement-link" @click="showAgreement">{{ $t('auth.tip2') }}</text>
+        <text class="agreement-text">{{ $t('auth.tip3') }}</text>
+        <text class="agreement-link" @click="showPrivacy">{{ $t('auth.tip4') }}</text>
+      </view>
+
+      <!-- 登录按钮 -->
+      <wd-button 
+        class="common-btn" 
+        :disabled="!canProceed"
+        @click="goToNextStep"
+      >
+        {{$t('auth.login')}}
+      </wd-button>
+
+      <!-- 其他操作 -->
+      <view class="flex mt-20rpx">
+      	<view class="code" @click="jumpPage('/pages/login/codeLogin')">{{ $t('auth.codeLogin') }}</view>
+      	<view class="text-right register" @click="jumpPage('/pages/register/index')">{{ $t('auth.register') }}</view>
+      </view>
+    </view>
+	
+	<!-- 多语言设置 -->
+	<wd-popup v-model="showRefusePopup" position="bottom" custom-style="height: 70vh;background:#F5F5F5;border-top-right-radius: 18rpx;	border-top-left-radius: 18rpx;">
+		<view class="flex flex-col h-full p-relative">
+			<view class="flex popup-style justify-center items-center h-70px relative">
+				<wd-text :text="$t('common.langSetting')" size="16px" bold />
+				
+				<wd-button class="!absolute left-10px" type="icon" icon="close" size="small"
+					@click="showRefusePopup = false" />
+			</view>
+			<view class="bg-#ffffff list-con-radius">
+				<view class="list-con" v-for="(item,i) in langList" :key="i" @click="showSelectLang(item)">
+					<view class="alone-list-con-text">
+						{{ item.name }}
+					</view>
+				</view>
+			</view>
+		</view>
+	</wd-popup>	
+	<!-- 确认切换语言 -->
+	<wd-popup v-model="showSettingLang" custom-style="width:80vw;height:300rpx;border-radius:24rpx;" @close="showSettingLang = false">
+	  <view class="popup-confirm-custom-txt">{{ $t('common.changeLanguages') + ':' + langInfo.name  }}</view>
+	  <view class="flex">
+	  	<view class="popup-confirm-flex-btn" @click="handleChange">
+	  		{{ $t('common.confirm') }}
+	  	</view>
+		<view class="popup-confirm-flex-btn" @click="showSettingLang = false">
+			{{ $t('common.thinking') }}
+		</view>
+	  </view>
+	</wd-popup>
+	<!-- 查看协议 -->
+	<wd-popup v-model="agreement" custom-style="width:80vw;height:50vh;border-radius:24rpx;" @close="agreement = false">
+		<iframe :src="agreementUrl" frameborder="0" height="400"></iframe>
+	</wd-popup>
+  </view>
+</template>
+
+<script setup>
+import { ref, computed } from 'vue';
+import { useRouter } from 'vue-router';
+import { userLogin } from '@/service/index'
+import { useI18n } from 'vue-i18n';
+const { t } = useI18n(); // 获取 t 函数
+import { useAuthStore } from '@/store/auth'
+import { useUserStore } from '@/store/user'
+import { useToast } from 'wot-design-uni'
+const toast = useToast()
+const authStore = useAuthStore()
+const userStore = useUserStore()
+
+const areaCode = reactive(import.meta.env.VITE_APP_AREA_CODE); 
+// 获取屏幕边界到安全区域距离
+const { safeAreaInsets } = uni.getSystemInfoSync();
+// console.log(safeAreaInsets,'---')
+import { changeLanguage } from '../../locale'
+
+import { langData,handleIsCode } from '@/utils/common'
+
+
+
+const headerObj = ref({
+	name: '',
+	url: "",
+	isEmit: true
+});
+
+const showRefusePopup = ref(false);
+
+const showSettingLang = ref(false);
+const langInfo = ref(null)
+const showSelectLang = (obj) => {
+	showSettingLang.value = true;
+	langInfo.value = obj;
+}
+
+const settingLanguage = () => {
+	showRefusePopup.value = true;
+}
+// 切换语言
+const handleChange = () => { 
+	showSettingLang.value = false;
+	showRefusePopup.value = false;
+	changeLanguage(langInfo.value.value)
+}
+
+// 路由实例
+const router = useRouter();
+
+// 切换选项数据
+const tabList = computed(() => {
+	return [
+		{ name: t('common.phone') },
+		{ name: t('common.email') },
+	]
+}) ;
+
+const langList = langData();
+const activeTab = ref(0);
+
+// 表单数据
+const phoneNumber = ref('');
+const email = ref('');
+const agree = ref(false);
+// 密码数据
+const password = ref('');
+// 处理tab切换
+const handleTabChange = (index) => {
+  activeTab.value = index;
+};
+
+// 验证手机号
+const validatePhone = (value) => {
+  // 简单的手机号验证规则
+  return value///^1[3-9]\d{9}$/.test(value);
+};
+
+// 验证邮箱
+const validateEmail = (value) => {
+  // 简单的邮箱验证规则
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+};
+
+const checkPasswordValidity = () => {
+	// console.log(!password.value)
+	if(!password.value)return; 
+}
+
+// 计算是否可以登录
+const canProceed = computed(() => {
+  if (activeTab.value === 0) {
+    return validatePhone(phoneNumber.value) && agree.value && password.value != '';
+  } else {
+    return validateEmail(email.value) && agree.value && password.value != '';
+  }
+});
+
+// 导航返回
+const jumpPage = (url) => {
+  uni.navigateTo({
+  	url:url,
+  })
+};
+
+
+// 前往下一步
+const goToNextStep = async() => {
+	let type = activeTab.value === 0 ? 'phone' : 'email';
+	let value = activeTab.value === 0 ? phoneNumber.value : email.value;
+	let parame = {
+		mobile: areaCode + phoneNumber.value,
+		password: password.value,
+		loginType: 1 ,//1-手机密码，2-手机验证码
+	}
+	const { code,data,msg } = await userLogin(parame)
+	if(!handleIsCode(code)){ return }
+	userStore.setUserInfo(data)
+	authStore.setToken(data.token)
+    uni.navigateTo({
+		url: `/pages/contractModule/index`,
+    });
+};
+
+// 前往密码登录
+const goToPasswordLogin = () => {
+    uni.navigateTo({
+  		url: '/pages/login/index',
+    });
+};
+
+// 前往企业注册
+const goToEnterpriseRegister = () => {
+  uni.navigateTo({
+  	url: '/pages/login/index',
+  });
+};
+
+const agreement = ref(false)
+const agreementUrl = ref(false)
+// 显示注册协议
+const showAgreement = () => {
+	agreement.value = true;
+	agreementUrl.value = "http://www.passes.cc/termsService.html"
+};
+
+// 显示隐私协议
+const showPrivacy = () => {
+	agreement.value = true;
+	agreementUrl.value = "http://www.passes.cc/privacy.html"
+};
+
+onLoad(() => {
+	authStore.logout()
+})
+</script>
+
+<style scoped lang="scss">
+
+.lang-img{
+	width: 40rpx;
+	height: 40rpx;
+	position: fixed;
+	right: 30rpx;
+	top: 170rpx;
+}
+.header-top{
+	padding: 0 !important;
+}
+
+.code{
+	color: #3355FF;
+	font-size: 28rpx;
+}
+.register{
+	font-size: 28rpx;
+	margin-left: auto;
+}
+
+.input-item {
+   margin: 40rpx 0;
+}
+ 
+.input {
+   width: 100%;
+   height: 80rpx;
+   border-bottom: 1px solid #eeeeee;
+   font-size: 32rpx;
+   padding: 0 10rpx;
+}
+.input-no-bor{
+	border-bottom: none !important;
+}
+.input-container {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10rpx;
+  // margin-top: 20rpx;
+  .phone-prefix {
+    display: flex;
+    align-items: center;
+    color: #333333;
+    font-size: 32rpx;
+    margin-right: 20rpx;
+    
+    .prefix-icon {
+      margin-left: 10rpx;
+      color: #86909c;
+    }
+  }
+  
+  .phone-input {
+    flex: 1;
+    font-size: 32rpx;
+    ::v-deep .wd-input__control {
+      font-size: 32rpx;
+	  font-family: PingFang-SC-Medium;
+      height: 48rpx;
+      line-height: 48rpx;
+    }
+  }
+}
+
+.common-btn { 
+  margin-top: 60rpx;
+  width: 100%;
+  height: 90rpx !important;
+  line-height: 90rpx;
+  font-size: 32rpx !important;
+  background-color: #3355FF;
+  color: #ffffff;
+  border-radius: 10rpx !important;
+  
+  ::v-deep &.is-primary{
+  	  background-color: #3355FF !important;
+  }
+  ::v-deep &.is-disabled {
+    background-color: #3355FF; //#c9d0ff;
+	opacity: 0.5;
+  }
+}
+
+.popup-style{
+	background: #ffffff;
+}
+.popup-bottom-btn{
+	position: fixed;
+	bottom: 0;
+	/* background-color: #ffffff; */
+}
+.list-con-radius{
+	border-radius: 12rpx;
+	background-color: #FFFFFF;
+	margin-top: 30rpx;
+}
+.alone-list-con,.list-con{
+	font-family: PingFang-SC-Bold;
+	width: calc(100vw - 120rpx);
+	height: 98rpx;
+	padding: 0 30rpx;
+	line-height: 98rpx;
+	display: flex;
+	position: relative;
+}
+.alone-list-con-text{
+	font-family: PingFang-SC-Bold;
+	font-size: 28rpx;
+	color: #333333;
+}
+</style>

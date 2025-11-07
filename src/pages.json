@@ -28,7 +28,6 @@
     {
       "path": "pages/index/index",
       "type": "home",
-      "layout": "default",
       "style": {
         "navigationStyle": "custom",
         "navigationBarTitleText": "home page"
@@ -99,14 +98,6 @@
       }
     },
     {
-      "path": "pages/index/indexDemo",
-      "type": "page",
-      "style": {
-        "navigationStyle": "custom",
-        "navigationBarTitleText": "广告"
-      }
-    },
-    {
       "path": "pages/login/codeLogin",
       "type": "page",
       "layout": "default",
@@ -118,19 +109,16 @@
     {
       "path": "pages/login/index",
       "type": "page",
-      "layout": "default",
       "style": {
         "navigationStyle": "custom",
         "navigationBarTitleText": ""
-      }
+      },
+      "layout": "default"
     },
     {
-      "path": "pages/login/indexCopy",
+      "path": "pages/login/indexDemo",
       "type": "page",
-      "style": {
-        "navigationStyle": "custom",
-        "navigationBarTitleText": "login"
-      }
+      "style": {}
     },
     {
       "path": "pages/register/index",

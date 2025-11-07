@@ -92,7 +92,7 @@ const authStore = useAuthStore()
 
 import { useI18n } from 'vue-i18n';
 const { t } = useI18n(); // 获取 t 函数
-import { langInfoData } from '@/utils/common'
+import { langData } from '@/utils/common'
 
 // console.log(safeAreaInsets,'---')
 import { changeLanguage } from '@/locale'
@@ -114,7 +114,7 @@ const getInfo = () => {
 	userInfo.value = userStore.userInfo
 }
 
-const langList = langInfoData();
+const langList = langData();
 const showOutLogin = ref(false); 
 const outLogin = () => {
 	showOutLogin.value = true;
@@ -131,7 +131,7 @@ const groupList = computed(() => {
 
 //退出登录
 const confirmOutLogin = () => {
-	jumpPage('url','/pages/login/index')
+	jumpPage('url','/')
 	authStore.logout()
 }
 
@@ -183,7 +183,7 @@ const confirmLogout = async () => {
 		return
 	};
 	toast.show(msg)
-	jumpPage('url','/pages/login/index')
+	jumpPage('url','/')
 }
 
 onLoad(() => {

@@ -1,4 +1,4 @@
-export function langInfoData(){
+export function langData(){
 	return [
 		{
 			name: "简体中文",

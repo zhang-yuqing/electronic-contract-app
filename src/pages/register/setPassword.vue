@@ -147,22 +147,6 @@ const checkPasswordValidity = () => {
   // 限制最高强度为3
   strength.value = Math.min(score, 3);
   
-  // 设置强度文本
-  switch(strength.value) {
-    case 0:
-      strengthText.value = '未输入';
-      break;
-    case 1:
-      strengthText.value = '弱';
-      break;
-    case 2:
-      strengthText.value = '中';
-      break;
-    case 3:
-      strengthText.value = '强';
-      break;
-  }
-  
   // 基本密码验证（至少6位）
   if (password.value.length < 6) {
     setError(t('auth.passwordLength'));//'密码长度不能少于6位'
@@ -218,7 +202,6 @@ const onBack = () => {
 const onConfirm = async () => {
 	registerInfo.value.password = password.value
 	registerInfo.value.confirmPassword = confirmPassword.value
-	console.log(registerInfo.value)
 	const { code,data,msg } = await uaerRegister(registerInfo.value)
 	if(!handleIsCode(code)){ return }
     // 验证成功后跳转到相应页面
@@ -235,68 +218,61 @@ onLoad((query) => {
 </script>
 
 <style scoped lang="scss">
-	.register-container {
+.register-container {
 	  padding-top: 80rpx;
 	  height: calc(100vh - 150rpx); // 100vh;
 	  overflow: hidden;
 	  background-color: #ffffff;
 	  display: flex;
 	  flex-direction: column;
-	}
-	.header-top{
-		padding: 0 !important;
-	}
-	.register-tip{
-		padding-right: 24rpx;
-	}
-	.register-title{
-		width: 100vw;
-		height: 60rpx;
-		padding: 0 30rpx;
-		margin-top: 65rpx;
-		font-family: PingFang-SC-Bold;
-		font-size: 60rpx;
-		color: #333333;
-	}
-.container {
-  display: flex;
-  flex-direction: column;
-  padding: 20rpx 30rpx;
-  background-color: #ffffff;
-  min-height: 100vh;
+}
+.header-top{
+	padding: 0 !important;
+}
+.register-tip{
+	padding-right: 24rpx;
+}
+.register-title{
+	width: 100vw;
+	height: 60rpx;
+	padding: 0 30rpx;
+	margin-top: 65rpx;
+	font-family: PingFang-SC-Bold;
+	font-size: 60rpx;
+	color: #333333;
 }
 
- .input-container {
+.input-container {
    flex: 1;
- }
+}
  
- .input-item {
+.input-item {
    margin-bottom: 40rpx;
- }
+}
  
- .input {
+.input {
    width: 100%;
    height: 80rpx;
    border-bottom: 1px solid #eeeeee;
    font-size: 32rpx;
    padding: 0 10rpx;
- }
+}
  
- .password-strength {
+.password-strength {
    margin: 20rpx 0 40rpx;
    font-size: 26rpx;
- }
+}
  
- .strength-label {
+.strength-label {
    color: #666666;
    margin-bottom: 10rpx;
- }
+}
  
- .strength-bars {
+.strength-bars {
    display: flex;
    gap: 10rpx;
    margin-bottom: 10rpx;
- }
+}
  
  .strength-bar {
    flex: 1;
@@ -305,23 +281,8 @@ onLoad((query) => {
    border-radius: 4rpx;
  }
  
- .strength-bar.weak {
-   background-color: #ff4d4f;
- }
  
- .strength-bar.medium {
-   background-color: #faad14;
- }
- 
- .strength-bar.strong {
-   background-color: #52c41a;
- }
- 
- .strength-text {
-   color: #666666;
- }
- 
- .error-message {
+.error-message {
    color: #ff4d4f;
    font-size: 26rpx;
    display: flex;
@@ -329,9 +290,9 @@ onLoad((query) => {
    gap: 10rpx;
    margin-top: -20rpx;
    margin-bottom: 20rpx;
- }
+}
  
- .confirm-btn {
+.confirm-btn {
    width: 100%;
    height: 98rpx;
    line-height: 98rpx;
@@ -341,10 +302,10 @@ onLoad((query) => {
    border-radius: 49rpx;
    margin-top: 60rpx;
    margin-bottom: 40rpx;
- }
+}
  
- .confirm-btn:disabled {
+.confirm-btn:disabled {
    background-color: #c9c8f9;
    color: #f0f0f0;
- }
+}
 </style>

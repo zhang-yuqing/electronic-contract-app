@@ -7,19 +7,11 @@
 	}
 </route>
 <template>
-  <view class="register-container"  :style="{ marginTop: safeAreaInsets?.top + 'px' }">
+  <view class="common-page-container1"  :style="{ marginTop: safeAreaInsets?.top + 'px' }">
 	<Header :headerInfo="headerObj" @headerEvent="goToPasswordLogin"></Header>
-    <view class="register-title">{{ $t('auth.login') }}</view>
+    <view class="common-page-title">{{ $t('auth.login') }}</view>
 	<!-- 登录表单区域 -->
-    <view class="register-form">
-      <!-- 切换选项：手机号/邮箱 -->
-     <!-- <view class="register-tabs"> 
-		<wd-tabs v-model="activeTab">
-		  <block v-for="(item,i) in tabList" :key="i">
-		    <wd-tab :title="item.name"></wd-tab>
-		  </block>
-		</wd-tabs>
-      </view> -->
+    <view class="common-page-from">
 
       <!-- 手机号输入框 -->
       <view v-if="activeTab === 0" class="input-container">
@@ -37,16 +29,6 @@
         ></input><!--phone-input-->
       </view>
 
-      <!-- 邮箱输入框 -->
-      <view v-if="activeTab === 1" class="input-container email-input">
-        <input 
-          v-model="email" 
-          :placeholder="$t('common.placeholder') + $t('common.email')" 
-          type="text"
-          class="email-input-field"
-          @input="validateEmail"
-        ></input>
-      </view>
 	  
 	  <view class="input-item p-relative">
 	    <input 
@@ -90,18 +72,10 @@
       	<view class="text-right w-50 register" @click="jumpPage('/pages/register/index')">{{ $t('auth.register') }}</view>
       </view>
     </view>
-
-    <!-- 企业注册按钮 -->
-    <!-- <view class="enterprise-register">
-      <wd-button 
-        type="default" 
-        shape="round"
-        class="enterprise-btn"
-        @click="goToEnterpriseRegister"
-      >
-        {{ $t('auth.enterpriseLogin') }}
-      </wd-button>
-    </view> -->
+    <!-- 查看协议 -->
+    <wd-popup v-model="agreement" custom-style="width:80vw;height:50vh;border-radius:24rpx;" @close="agreement = false">
+    	<iframe :src="agreementUrl" frameborder="0" height="400"></iframe>
+    </wd-popup>
   </view>
 </template>
 
@@ -155,7 +129,7 @@ const handleTabChange = (index) => {
 // 验证手机号
 const validatePhone = (value) => {
   // 简单的手机号验证规则
-  return value///^1[3-9]\d{9}$/.test(value);
+  return value;
 };
 
 // 验证邮箱
@@ -165,7 +139,6 @@ const validateEmail = (value) => {
 };
 
 const checkPasswordValidity = () => {
-	// console.log(!password.value)
 	if(!password.value)return; 
 }
 
@@ -184,9 +157,7 @@ const startCountdown = () => {
       clearInterval(timer);
     }
 	if (countdown.value == 0){
-		// password.value = "";
 		isGetRes.value = false;
-		// console.log(isGetRes.value)
 	}
   }, 1000);
 };
@@ -203,7 +174,7 @@ const canProceed = computed(() => {
 // 导航返回
 const jumpPage = (url) => {
   uni.navigateTo({
-  	url: url,//'/pages/index/index'
+  	url: url,
   })
 };
 
@@ -258,43 +229,28 @@ const goToEnterpriseRegister = () => {
   });
 };
 
+
+const agreement = ref(false)
+const agreementUrl = ref(false)
 // 显示注册协议
 const showAgreement = () => {
-  toast.show(t('auth.agreement'))
+	agreement.value = true;
+	agreementUrl.value = "http://www.passes.cc/termsService.html"
 };
 
 // 显示隐私协议
 const showPrivacy = () => {
-  toast.show(t('auth.agreement'))
+	agreement.value = true;
+	agreementUrl.value = "http://www.passes.cc/privacy.html"
 };
+
 </script>
 
 <style scoped lang="scss">
 .header-top{
 	padding: 0 !important;
 }
-.register-container {
-  padding-top: 80rpx;
-  height: calc(100vh - 150rpx); // 100vh;
-  overflow: hidden;
-  background-color: #ffffff;
-  display: flex;
-  flex-direction: column;
-}
-.register-title{
-	width: 100vw;
-	height: 60rpx;
-	padding: 0 30rpx;
-	margin-top: 65rpx;
-	font-family: PingFang-SC-Bold;
-	font-size: 60rpx;
-	color: #333333;
-}
-.register-form {
-  flex: 1;
-  padding: 80rpx 30rpx 0;
-  box-sizing: border-box;
-}
+ 
 .code{
 	color: #3355FF;
 	font-size: 28rpx;
@@ -302,34 +258,7 @@ const showPrivacy = () => {
 .register{
 	font-size: 28rpx;
 }
-.register-tabs {
-  height: 50rpx;
-  font-family: PingFang-SC-Bold;
-  font-size: 30rpx !important;
-  color: #3355FF;
-  line-height: 50rpx;
-  margin-bottom: 70rpx;
-  max-width: 32vw;
-  ::v-deep .wd-tab {
-    --wd-tab-active-color: #3355FF !important;
-    --wd-tab-inactive-color: #86909c;
-    --wd-tab-font-size: 32rpx;
-    --wd-tab-active-line-height: 6rpx;
-    --wd-tab-active-line-color: #3355FF !important;
-  }
-  ::v-deep .is-active{
-	  color: #3355FF !important;
-  }
-  ::v-deep .wd-tabs__nav-item-text{
-	  font-size: 30rpx;
-  }
-  ::v-deep .wd-tabs__line{
-	  width: 40rpx !important;
-	  margin-top: 24rpx !important;
-	  background-color: #3355FF !important;
-	  bottom: 0 !important;
-  }
-}
+//#1db954
 
  .input-item {
    margin: 40rpx 0;
@@ -376,61 +305,7 @@ const showPrivacy = () => {
   }
 }
 
-.email-input {
-  .email-input-field {
-	  flex: 1;
-	  font-size: 32rpx;
-    ::v-deep .wd-input__control {
-	  font-family: PingFang-SC-Medium;
-      font-size: 32rpx;
-      height: 48rpx;
-      line-height: 48rpx;
-    }
-  }
-}
-.code-text-style{
-	width: 55vw;
-	height: 25rpx;
-	font-family: PingFang-SC-Regular;
-	font-size: 26rpx;
-	color: #3355FF;
-	line-height: 36rpx;
-	position:absolute;
-	right: 0;
-	top:24rpx;
-	text-align: right;
-}
-.agreement {
-  display: flex;
-  align-items: center;
-  margin-top: 40rpx;
-  font-size: 26rpx;
-  flex-wrap: wrap;
-  
-  .agreement-checkbox {
-    margin-right: 0rpx;
-    
-    ::v-deep .wd-checkbox__icon {
-      width: 28rpx;
-      height: 28rpx;
-    }
-  }
-  
-  .agreement-text {
-    color: #86909c;
-    margin-right: 5rpx;
-  }
-  
-  .agreement-link {
-    color: #3355FF;
-    margin-right: 5rpx;
-  }
-  ::v-deep .wd-checkbox__shape{
-	    width:30rpx !important;
-		height:30rpx !important;
-		color: #3355FF !important; //#c9d0ff;
-	}
-}
+
 
 .next-btn { 
   margin-top: 60rpx;
@@ -451,34 +326,4 @@ const showPrivacy = () => {
   }
 }
 
-.other-login {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: 30rpx;
-  color: #86909c;
-  font-size: 26rpx;
-  
-  .login-arrow {
-    margin-left: 10rpx;
-    color: #86909c;
-  }
-}
-
-.enterprise-register {
-  padding: 30rpx;
-  padding-bottom: 48rpx;
-  margin-top: auto;
-  font-family: PingFang-SC-Medium;
-  .enterprise-btn {
-    width: 100%;
-    height: 90rpx;
-    line-height: 90rpx;
-    font-size: 32rpx;
-    border-radius: 10rpx;
-    border: 1px solid #ddd;
-    color: #303133;
-    background-color: transparent;
-  }
-}
 </style>

@@ -90,14 +90,6 @@ export default defineUniPages({
 	    }
 	  },
 	  {
-	    "path": "pages/login/indexCopy",
-	    "type": "page",
-	    "style": {
-	      "navigationStyle": "custom",
-	      "navigationBarTitleText": "login"
-	    }
-	  },
-	  {
 	    "path": "pages/register/index",
 	    "type": "page",
 	    "layout": "default",

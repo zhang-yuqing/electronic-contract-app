@@ -227,3 +227,93 @@ body {
 .tab-item-text{
 	width: 220rpx !important;
 }
+
+.common-page-container1{
+	padding-top: 80rpx;
+	height: calc(100vh - 180rpx); // 100vh;
+	overflow: hidden;
+	background-color: #ffffff;
+	display: flex;
+	flex-direction: column;
+}
+
+.common-page-title{
+	width: 100vw;
+	height: 60rpx;
+	padding: 0 30rpx;
+	margin-top: 65rpx;
+	font-family: PingFang-SC-Bold;
+	font-size: 60rpx;
+	color: #333333;
+}
+.common-page-from{
+	flex: 1;
+	padding: 80rpx 30rpx 0;
+	box-sizing: border-box;
+}
+
+.login-lang-img{
+	width: 40rpx !important;
+	height: 40rpx !important;
+	position: fixed !important;
+	right: 30rpx !important;
+	top: 170rpx !important;
+}
+
+.header-pt-0{
+	padding: 0 !important;
+}
+
+.common-input-item{
+	margin: 40rpx 0;
+}
+.row-right-con{
+	font-size: 28rpx;
+	margin-left: auto;
+}
+.common-input{
+	width: 100%;
+	height: 80rpx;
+	border-bottom: 1px solid #eeeeee;
+	font-size: 32rpx;
+	padding: 0 10rpx;
+}
+
+.login-input-container{
+	display: flex;
+	align-items: center;
+	border-bottom: 1px solid #eee;
+	padding-bottom: 10rpx;
+	// margin-top: 20rpx;
+}
+
+.login-input-phone-prefix {
+    display: flex;
+    align-items: center;
+    color: #333333;
+    font-size: 32rpx;
+    margin-right: 20rpx;
+}
+.login-input-prefix-icon {
+	margin-left: 10rpx;
+	color: #86909c;
+}
+
+.font-size-blue-style{
+	color: #3355FF;
+	font-size: 28rpx;
+}
+
+.code-text-style{
+	width: 55vw;
+	height: 25rpx;
+	font-family: PingFang-SC-Regular;
+	font-size: 26rpx;
+	color: #3355FF;
+	line-height: 36rpx;
+	position:absolute;
+	right: 0;
+	top:24rpx;
+	text-align: right;
+}
+
