@@ -19,8 +19,8 @@
         </view>
       </view>
     </view>
-    <!-- 统计卡片 -->
-    <view class="stats-card animate__animated animate__zoomIn">
+    <!-- 统计卡片  animate__animated animate__zoomIn-->
+    <view class="stats-card">
       <view class="stats-item" @click="switchPage('/pages/contractModule/index?type=contract&state=0')">
         <text class="stats-number">
 			<wd-count-to :endVal="contract.initiate" color="#2d5cf6" :fontSize="34"></wd-count-to>
