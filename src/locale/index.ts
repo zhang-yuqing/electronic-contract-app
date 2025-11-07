@@ -14,7 +14,7 @@ const i18n = createI18n({
 	legacy: false, // 启用 Vue3 Composition API 模式
     globalInjection: true, // 全局注入 $t 函数
     locale: getLocale(), // 当前语言
-    fallbackLocale: 'zh-CN', // 语言不存在时的备用语言
+    fallbackLocale: 'th-TH', // 语言不存在时的备用语言
 	messages: {
 		"en-US":enUS,
 		"zh-CN":zhCN,

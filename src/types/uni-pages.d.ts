@@ -22,11 +22,7 @@ interface NavigateToOptions {
        "/pages/register/index" |
        "/pages/register/setPassword" |
        "/pages/register/verifyCode" |
-       "/pages/contractModule/component/RichTextRenderer" |
-       "/pages/contractType/detail" |
-       "/pages/contractType/index" |
-       "/pages/contractType/signature" |
-       "/pages/contractType/signatureFile";
+       "/pages/contractModule/component/RichTextRenderer";
 }
 interface RedirectToOptions extends NavigateToOptions {}
 

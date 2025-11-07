@@ -348,8 +348,7 @@ const onConfirm = async() => {
 	const parmes = userInfo.value;
 	// if(!isInfoEmpty()) return;
 	parmes.mobile = parmes.areaCode + parmes.phone;
-	console.log(parmes)
-	return;
+	
 	const { code,msg } = realStatus.value == 1 ? await setUserRealInfo(parmes) : await editUserRealInfo(parmes);
 	if(!handleIsCode(code)) return;
 	toast.show(msg)

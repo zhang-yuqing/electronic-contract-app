@@ -23,7 +23,7 @@
 					{{ $t('common.loading') }}
 				</view>
 			</view>
-			<view v-else class="list-con" v-for="(item,i) in list" :key="i">
+			<view v-else class="list-con animate__animated animate__fadeInUpBig" v-for="(item,i) in list" :key="i">
 				<wd-card title="" @click="viewDetail(item)">
 					<view class="flex">
 						<view class="list-item-title">
@@ -45,7 +45,7 @@
 						</view>
 					</view>
 					<view class="list-item-state">
-						<wd-tag :type="tab == 1 ? 'primary' : 
+						<wd-tag :type="item.status == 1 ? 'primary' : 
 						item.status == 2 ? 'warning':
 						item.status == 3 ? 'success' : 
 						item.status == 4 ? 'danger' : 
@@ -163,7 +163,7 @@ const viewDetail = (obj) => {
 	obj.status == 4 ? obj.signedContractImageUrls.join(',') : 
 	obj.status == 3 ? obj.signedContractImageUrls.join(',') : obj.originalContractImageUrls.join(',')
 	uni.navigateTo({
-		url: "/pages/contractModule/viewPDF?contractId=" + obj.contractId+"&id="+obj.id+"&status="+obj.status+"&url="+imgUrl
+		url: "/pages/contractModule/viewPDF?contractId=" + obj.contractId+"&id="+obj.id+"&status="+obj.status+"&url="+imgUrl+"&state="+tab.value
 	})
 }
 

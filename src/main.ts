@@ -9,7 +9,7 @@ import { prototypeInterceptor, requestInterceptor, routeInterceptor } from './in
 import store from './store'
 import i18n from './locale'  //第一步  引入locale文件夹下的index
 // window.wx = undefined
-
+import 'animate.css'
 // import { createI18n } from 'vue-i18n';
 
 // console.log(createI18n)

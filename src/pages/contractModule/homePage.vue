@@ -20,7 +20,7 @@
       </view>
     </view>
     <!-- 统计卡片 -->
-    <view class="stats-card">
+    <view class="stats-card animate__animated animate__zoomIn">
       <view class="stats-item" @click="switchPage('/pages/contractModule/index?type=contract&state=0')">
         <text class="stats-number">
 			<wd-count-to :endVal="contract.initiate" color="#2d5cf6" :fontSize="34"></wd-count-to>
@@ -37,7 +37,7 @@
     </view>
 	
 	<!-- 用户认证失败原因 -->
-	<view class="reject-reason" v-if="isReal == 4">
+	<view class="reject-reason animate__animated animate__slideInRight"  v-if="isReal == 4">
 		<wd-notice-bar type="danger">
 			<template #prefix>
 				{{ $t('contract.realFailureReason') }} : {{ rejectReason }}
@@ -49,7 +49,7 @@
 	</view>
 	
 	<!-- 发起签署 -->
-	<view class="stats-card initiate-con">
+	<view class="stats-card initiate-con animate__animated animate__fadeInUpBig">
 		<view title="" @click="isInitiateFunc"> <!--switchPage('/pages/contractModule/initiate')-->
 			<wd-img class="initiate" src="../../static/images/InitiateIcon.png"></wd-img>
 			<view class="initiate-title">

@@ -3,7 +3,7 @@
 		<Header v-if="signName" :headerInfo="headerObj" @headerEvent="switchPage"></Header>
 		<Header v-else :headerInfo="{name:$t('contract.signature'),isEmit: true }"></Header>
 		<view class="detail-con" v-if="signName">
-			<view  class="w-full imgs-con" style="position:relative; height:80vh; width: calc(100vw - 48rpx);">
+			<view  class="w-full imgs-con animate__animated animate__fadeInUpBig" style="position:relative; height:80vh; width: calc(100vw - 48rpx);">
 				<view  v-for="(item,i) in imageList" :key="i" >
 					<view v-if="i !== imageList.length - 1">
 						<wd-img :src="fileUrl + item" style="width:100%;height: 1000rpx;" :enable-preview="true" :preview-src="fileUrl + item"></wd-img>
@@ -244,7 +244,7 @@ const saveContractFile = async () => {
 	const { code,data,msg } = await setContractFileInfo(parmas)
 	if(!handleIsCode(code))return;
 	toast.show(msg);
-	switchPage("/pages/contractModule/index?type=contract&state=2")
+	switchPage("/pages/contractModule/index?type=contract&state=0")
 };
 
 // 从后端获取的图片列表（示例结构）
@@ -258,6 +258,7 @@ onLoad((query) => {
 	imageList.value = query.url.split(",");
 	saveSignInfo.value.url = imageList.value[imageList.value.length - 1];
 	console.log(imageList.value)
+	headerObj.value.url = `/pages/contractModule/index?type=contract&state=${query.state}`
 })
 const switchPage = (url) => {
 	uni.navigateTo({

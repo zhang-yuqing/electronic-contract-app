@@ -158,6 +158,11 @@
         "navigationStyle": "custom",
         "navigationBarTitleText": ""
       }
+    },
+    {
+      "path": "pages/contractModule/component/RichTextRenderer",
+      "type": "page",
+      "style": {}
     }
   ],
   "subPackages": []

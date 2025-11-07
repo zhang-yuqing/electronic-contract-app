@@ -1,7 +1,7 @@
 <template>
 	<view class="container">
 		<Header :headerInfo="headerObj" @headerEvent="switchPage"></Header>
-		<view class="container-temp">
+		<view class="container-temp animate__animated animate__backInUp">
 				
 			<view class="">
 				<!-- <view class="photo-user-info " style="minWidth: 220rpx; height: 62rpx;margin-left:auto;">
@@ -272,10 +272,9 @@ const getInfo = async(id) => {
 }
 
 onLoad((query) => {
-	console.log(query)
 	from.value.id = Number(query.id)
 	getInfo(Number(query.id));
-	headerObj.value.url = `/pages/contractModule/index?type=contract&module=${query.module}&status=${query.status}`
+	headerObj.value.url = `/pages/contractModule/index?type=contract&state=${query.status}`
 })
 </script>
 
@@ -293,7 +292,7 @@ onLoad((query) => {
 }
 .container-temp{
 	padding: 0 24rpx;
-	padding-top: 80rpx;
+	margin-top: 80rpx;
 }
 .wd-cell-group{
 	border: 1px solid #eee;

@@ -73,38 +73,6 @@ export default defineUniPages({
 	    }
 	  },
 	  {
-	    "path": "pages/contractType/detail",
-	    "type": "page",
-	    "style": {
-	      "navigationStyle": "custom",
-	      "navigationBarTitleText": ""
-	    }
-	  },
-	  {
-	    "path": "pages/contractType/index",
-	    "type": "page",
-	    "style": {
-	      "navigationStyle": "custom",
-	      "navigationBarTitleText": ""
-	    }
-	  },
-	  {
-	    "path": "pages/contractType/signature",
-	    "type": "page",
-	    "style": {
-	      "navigationStyle": "custom",
-	      "navigationBarTitleText": ""
-	    }
-	  },
-	  {
-	    "path": "pages/contractType/signatureFile",
-	    "type": "page",
-	    "style": {
-	      "navigationStyle": "custom",
-	      "navigationBarTitleText": ""
-	    }
-	  },
-	  {
 	    "path": "pages/login/codeLogin",
 	    "type": "page",
 	    "style": {

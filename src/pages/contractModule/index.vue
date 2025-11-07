@@ -47,6 +47,9 @@ const active = ref('home')
 const activeTab = ref(HomePage);
 const urlType = ref(null)
 const operateFunc = (val) => {
+	// const options = uni.getLaunchOptionsSync();
+	// console.log(val,options.query.type)
+	
 	active.value = val
 	// if(urlType.value && val == 'home'){
 	// 	uni.navigateTo({
@@ -73,7 +76,6 @@ const switchPage = (url) => {
 onLoad((query) => {
 	urlType.value = query.type
 	active.value = query.type == undefined ? 'home' :  query.type	// == 'contract' ? query.type : 'home' //query.type == 'initiate' ? query.type  : 
-	console.log(active.value)
 })
 </script>
 
