@@ -19,7 +19,7 @@ export function handleIsCode(val){
 	if (val >= 401400 && val < 402000) {
 	// if (val >= 40100 && val < 40200) {
 		uni.navigateTo({
-			url:'/pages/login/index'
+			url:'/'
 		})
 		return
 	}
@@ -29,7 +29,24 @@ export function handleIsCode(val){
   return isNotMeet;
 }
 
-
+//验证密码
+export function validatePasswordFunc(password) {
+    // 正则表达式：至少包含一个数字、一个字母，长度6-20位
+    const passwordRegex = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{6,20}$/;
+    
+    if (!password) {
+        return { valid: false, message: '密码不能为空' };
+    }
+    
+    if (!passwordRegex.test(password)) {
+        return { 
+            valid: false, 
+            message: '密码必须包含数字和字母，长度6-20位' 
+        };
+    }
+    
+    return { valid: true, message: '密码格式正确' };
+}
 
 // 开始倒计时
 const startCountdown = (value) => {

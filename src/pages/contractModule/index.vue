@@ -39,31 +39,14 @@ const tabList = computed(() => {
 	return [
 		{title: t('common.homePage'),icon:'../../static/tabbar/home.png',iconActive:'../../static/tabbar/homeActive.png',type:'home'},
 		{title: t('common.contract'),icon:'../../static/tabbar/contract.png',iconActive:'../../static/tabbar/contractActive.png',type:'contract'},
-		// {title: t('common.initiate'),icon:'../../static/tabbar/Initiate.png',iconActive:'../../static/tabbar/Initiate.png',type:'initiate'},
 		{title: t('common.mine'),icon:'../../static/tabbar/mine.png',iconActive:'../../static/tabbar/mineActive.png',type:'mine'},
 	]
 })
 const active = ref('home')
 const activeTab = ref(HomePage);
 const urlType = ref(null)
-const operateFunc = (val) => {
-	// const options = uni.getLaunchOptionsSync();
-	// console.log(val,options.query.type)
-	
-	active.value = val
-	// if(urlType.value && val == 'home'){
-	// 	uni.navigateTo({
-	// 		url: '/pages/contractModule/index'
-	// 	})
-	// }
-	// if(val == 'initiate'){
-	// 	switchPage('/pages/contractModule/initiate');
-	// 	return;
-	// }
-	// val == 'home' ? activeTab.value = HomePage :
-	// val == 'contract' ? activeTab.value = Contract :
-	// val == 'initiate' ? activeTab.value = Initiate :
-	// activeTab.value = MineTemp
+const operateFunc = (val) => { 
+	active.value = val 
 }
 
 const switchPage = (url) => {

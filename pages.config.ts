@@ -37,6 +37,14 @@ export default defineUniPages({
 	    }
 	  },
 	  {
+	    "path": "pages/home/index",
+	    "type": "home",
+	    "style": {
+	      "navigationStyle": "custom",
+	      "enablePullDownRefresh": true,
+	    }
+	  },
+	  {
 	    "path": "pages/contractModule/index",
 	    "type": "page",
 	    "style": {
@@ -73,23 +81,6 @@ export default defineUniPages({
 	    }
 	  },
 	  {
-	    "path": "pages/login/codeLogin",
-	    "type": "page",
-	    "style": {
-			"navigationStyle": "custom",
-			"navigationBarTitleText": ""
-		}
-	  },
-	  {
-	    "path": "pages/login/index",
-	    "type": "page",
-	    "layout": "default",
-	    "style": {
-		  "navigationStyle": "custom",
-	      "navigationBarTitleText": ""
-	    }
-	  },
-	  {
 	    "path": "pages/register/index",
 	    "type": "page",
 	    "layout": "default",
@@ -98,23 +89,58 @@ export default defineUniPages({
 	      "navigationBarTitleText": ""
 	    }
 	  },
-	  {
-	    "path": "pages/register/setPassword",
-	    "type": "page",
-	    "layout": "default",
-	    "style": {
-			"navigationStyle": "custom",
-	      "navigationBarTitleText": ""
-	    }
-	  },
-	  {
-	    "path": "pages/register/verifyCode",
-	    "type": "page",
-	    "layout": "default",
-	    "style": {
-			"navigationStyle": "custom",
-	      "navigationBarTitleText": ""
-	    }
-	  },
+		{
+			"path": "pages/register/phoneVerifyCode/index",
+			"type": "page",
+			"layout": "default",
+			"style": {
+				"navigationStyle": "custom",
+				"navigationBarTitleText": ""
+			}
+		},
+		{
+			"path": "pages/register/settingPwd/index",
+			"type": "page",
+			"layout": "default",
+			"style": {
+				"navigationStyle": "custom",
+				"navigationBarTitleText": ""
+			}
+		},
+		{
+		  "path": "pages/homeInfo/index",
+		  "type": "page",
+		  "layout": "default",
+		  "style": {
+		  	"navigationStyle": "custom",
+		  	"navigationBarTitleText": "",
+		  }
+		},
+		{
+		  "path": "pages/initiateContract/index",
+		  "type": "page",
+		  "layout": "default",
+		  "style": {
+		  	"navigationStyle": "custom",
+		  	"navigationBarTitleText": ""
+		  }
+		},
+		{
+		  "path": "pages/contractList/index",
+		  "type": "page",
+		  "style": {
+			  "navigationStyle": "custom",
+			  "navigationBarTitleText": "",
+		  }
+		},
+		{
+		  "path": "pages/mine/index",
+		  "type": "page",
+		  "layout": "default",
+			"style": {
+				"navigationStyle": "custom",
+				"navigationBarTitleText": ""
+			}
+		},
 	]
 })

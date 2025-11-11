@@ -69,7 +69,7 @@
 
       <!-- 其他操作 -->
       <view class="flex mt-20rpx">
-      	<view class="font-size-blue-style" @click="isLoginCode == false ? (isLoginCode = true,password = '') : isLoginCode = false">{{ isLoginCode == true ? $t('auth.passwordLogin') : $t('auth.codeLogin') }}</view>
+      	<view class="font-size-blue-style" @click="isLoginCode == false ? (isLoginCode = true,password = '',agree = false) : (isLoginCode = false,agree = false)">{{ isLoginCode == true ? $t('auth.passwordLogin') : $t('auth.codeLogin') }}</view>
       	<view class="text-right row-right-con" @click="clickJumpPage('/pages/register/index')">{{ $t('auth.register') }}</view>
       </view>
     </view>
@@ -77,15 +77,15 @@
 	<!-- 多语言 -->
 	<wd-popup v-model="showLangModel" position="bottom" custom-style="height: 60vh;background:#F5F5F5;border-top-right-radius: 18rpx;	border-top-left-radius: 18rpx;">
 		<view class="flex flex-col h-full p-relative">
-			<view class="flex popup-style justify-center items-center h-70px relative">
+			<view class="flex common-popup-style justify-center items-center h-70px relative">
 				<wd-text :text="$t('common.langSetting')" size="16px" bold />
 				
 				<wd-button class="!absolute left-10px" type="icon" icon="close" size="small"
 					@click="showLangModel = false" />
 			</view>
-			<view class="bg-#ffffff list-con-radius">
-				<view class="list-con" v-for="(item,i) in langList" :key="i" @click="showSelectLang(item)">
-					<view class="alone-list-con-text">
+			<view class="bg-#ffffff common-popup-list-con-radius">
+				<view class="common-popup-list-con" v-for="(item,i) in langList" :key="i" @click="showSelectLang(item)">
+					<view class="common-popup-alone-list-con-text">
 						{{ item.name }}
 					</view>
 				</view>
@@ -225,7 +225,7 @@ const loginFunc = async() => {
 	if(!handleIsCode(code)) return;
 	userStore.setUserInfo(data)
 	authStore.setToken(data.token)
-    clickJumpPage(`/pages/contractModule/index`);
+    clickJumpPage(`/pages/home/index`);
 };
 
 const agreementModel = ref(false)
@@ -236,6 +236,7 @@ const openAgreement = (type) => {
 };
  
 const clickJumpPage = (url) => {
+	console.log(url)
 	uni.navigateTo({
 		url:url,
 	})
@@ -260,13 +261,7 @@ onLoad(() => {
 }
 
 .agreement-con {
-  display: flex;
-  align-items: center;
-  margin-top: 40rpx;
-  font-size: 26rpx;
-  flex-wrap: wrap;
-  
-  ::v-deep .wd-checkbox__shape{
+    ::v-deep .wd-checkbox__shape{
 	    width:30rpx !important;
 		height:30rpx !important;
 		color: #3355FF !important; //#c9d0ff;
@@ -280,24 +275,8 @@ onLoad(() => {
       height: 28rpx;
     }
 }
-.agreement-con-style {
-    color: #86909c;
-    margin-right: 5rpx;
-}
-.agreement-btn-style {
-    color: #3355FF;
-    margin-right: 5rpx;
-}
+
 .common-submit-btn { 
-  margin-top: 60rpx;
-  width: 100%;
-  height: 90rpx !important;
-  line-height: 90rpx;
-  font-size: 32rpx !important;
-  background-color: #3355FF;
-  color: #ffffff;
-  border-radius: 10rpx !important;
-  
   ::v-deep &.is-primary{
   	  background-color: #3355FF !important;
   }
@@ -307,61 +286,4 @@ onLoad(() => {
   }
 }
 
-.other-login {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: 30rpx;
-  color: #86909c;
-  font-size: 26rpx;
-  
-  .login-arrow {
-    margin-left: 10rpx;
-    color: #86909c;
-  }
-}
-
-.enterprise-register {
-  padding: 30rpx;
-  padding-bottom: 48rpx;
-  margin-top: auto;
-  font-family: PingFang-SC-Medium;
-  .enterprise-btn {
-    width: 100%;
-    height: 90rpx;
-    line-height: 90rpx;
-    font-size: 32rpx;
-    border-radius: 10rpx;
-    border: 1px solid #ddd;
-    color: #303133;
-    background-color: transparent;
-  }
-}
-.popup-style{
-	background: #ffffff;
-}
-.popup-bottom-btn{
-	position: fixed;
-	bottom: 0;
-	/* background-color: #ffffff; */
-}
-.list-con-radius{
-	border-radius: 12rpx;
-	background-color: #FFFFFF;
-	margin-top: 30rpx;
-}
-.alone-list-con,.list-con{
-	font-family: PingFang-SC-Bold;
-	width: calc(100vw - 120rpx);
-	height: 98rpx;
-	padding: 0 30rpx;
-	line-height: 98rpx;
-	display: flex;
-	position: relative;
-}
-.alone-list-con-text{
-	font-family: PingFang-SC-Bold;
-	font-size: 28rpx;
-	color: #333333;
-}
 </style>

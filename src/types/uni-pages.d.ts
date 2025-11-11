@@ -5,7 +5,9 @@
 
 interface NavigateToOptions {
   url: "/pages/index/index" |
+       "/pages/home/index" |
        "/pages/common/VerificationCode" |
+       "/pages/contractList/index" |
        "/pages/contractModule/contract" |
        "/pages/contractModule/homePage" |
        "/pages/contractModule/index" |
@@ -14,14 +16,13 @@ interface NavigateToOptions {
        "/pages/contractModule/repayment" |
        "/pages/contractModule/userInfo" |
        "/pages/contractModule/viewPDF" |
-       "/pages/home/index" |
-       "/pages/login/codeLogin" |
-       "/pages/login/index" |
-       "/pages/login/indexDemo" |
+       "/pages/homeInfo/index" |
+       "/pages/initiateContract/index" |
+       "/pages/mine/index" |
        "/pages/register/index" |
-       "/pages/register/setPassword" |
-       "/pages/register/verifyCode" |
-       "/pages/contractModule/component/RichTextRenderer";
+       "/pages/contractModule/component/RichTextRenderer" |
+       "/pages/register/phoneVerifyCode/index" |
+       "/pages/register/settingPwd/index";
 }
 interface RedirectToOptions extends NavigateToOptions {}
 

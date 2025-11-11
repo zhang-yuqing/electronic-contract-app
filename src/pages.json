@@ -34,9 +34,25 @@
       }
     },
     {
+      "path": "pages/home/index",
+      "type": "home",
+      "style": {
+        "navigationStyle": "custom",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
       "path": "pages/common/VerificationCode",
       "type": "page",
       "style": {}
+    },
+    {
+      "path": "pages/contractList/index",
+      "type": "page",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": ""
+      }
     },
     {
       "path": "pages/contractModule/contract",
@@ -90,24 +106,7 @@
       }
     },
     {
-      "path": "pages/home/index",
-      "type": "page",
-      "layout": "default",
-      "style": {
-        "navigationBarTitleText": ""
-      }
-    },
-    {
-      "path": "pages/login/codeLogin",
-      "type": "page",
-      "layout": "default",
-      "style": {
-        "navigationStyle": "custom",
-        "navigationBarTitleText": ""
-      }
-    },
-    {
-      "path": "pages/login/index",
+      "path": "pages/homeInfo/index",
       "type": "page",
       "style": {
         "navigationStyle": "custom",
@@ -116,41 +115,54 @@
       "layout": "default"
     },
     {
-      "path": "pages/login/indexDemo",
+      "path": "pages/initiateContract/index",
       "type": "page",
-      "style": {}
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": ""
+      },
+      "layout": "default"
+    },
+    {
+      "path": "pages/mine/index",
+      "type": "page",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": ""
+      },
+      "layout": "default"
     },
     {
       "path": "pages/register/index",
       "type": "page",
-      "layout": "default",
       "style": {
         "navigationStyle": "custom",
         "navigationBarTitleText": ""
-      }
-    },
-    {
-      "path": "pages/register/setPassword",
-      "type": "page",
-      "layout": "default",
-      "style": {
-        "navigationStyle": "custom",
-        "navigationBarTitleText": ""
-      }
-    },
-    {
-      "path": "pages/register/verifyCode",
-      "type": "page",
-      "layout": "default",
-      "style": {
-        "navigationStyle": "custom",
-        "navigationBarTitleText": ""
-      }
+      },
+      "layout": "default"
     },
     {
       "path": "pages/contractModule/component/RichTextRenderer",
       "type": "page",
       "style": {}
+    },
+    {
+      "path": "pages/register/phoneVerifyCode/index",
+      "type": "page",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": ""
+      },
+      "layout": "default"
+    },
+    {
+      "path": "pages/register/settingPwd/index",
+      "type": "page",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": ""
+      },
+      "layout": "default"
     }
   ],
   "subPackages": []
