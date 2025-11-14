@@ -38,7 +38,8 @@ export default defineUniPages({
 	  },
 	  {
 	    "path": "pages/home/index",
-	    "type": "home",
+	    "type": "page",
+		"layout": "default",
 	    "style": {
 	      "navigationStyle": "custom",
 	      "enablePullDownRefresh": true,
@@ -47,6 +48,7 @@ export default defineUniPages({
 	  {
 	    "path": "pages/contractModule/index",
 	    "type": "page",
+		"layout": "default",
 	    "style": {
 	  	  "navigationStyle": "custom",
 		  "enablePullDownRefresh": true, // 启用下拉刷新

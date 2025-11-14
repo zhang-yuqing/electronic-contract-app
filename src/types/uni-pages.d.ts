@@ -5,7 +5,6 @@
 
 interface NavigateToOptions {
   url: "/pages/index/index" |
-       "/pages/home/index" |
        "/pages/common/VerificationCode" |
        "/pages/contractList/index" |
        "/pages/contractModule/contract" |
@@ -16,6 +15,7 @@ interface NavigateToOptions {
        "/pages/contractModule/repayment" |
        "/pages/contractModule/userInfo" |
        "/pages/contractModule/viewPDF" |
+       "/pages/home/index" |
        "/pages/homeInfo/index" |
        "/pages/initiateContract/index" |
        "/pages/mine/index" |

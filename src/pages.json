@@ -34,14 +34,6 @@
       }
     },
     {
-      "path": "pages/home/index",
-      "type": "home",
-      "style": {
-        "navigationStyle": "custom",
-        "enablePullDownRefresh": true
-      }
-    },
-    {
       "path": "pages/common/VerificationCode",
       "type": "page",
       "style": {}
@@ -70,7 +62,8 @@
       "style": {
         "navigationStyle": "custom",
         "enablePullDownRefresh": true
-      }
+      },
+      "layout": "default"
     },
     {
       "path": "pages/contractModule/initiate",
@@ -104,6 +97,15 @@
       "style": {
         "navigationStyle": "custom"
       }
+    },
+    {
+      "path": "pages/home/index",
+      "type": "page",
+      "style": {
+        "navigationStyle": "custom",
+        "enablePullDownRefresh": true
+      },
+      "layout": "default"
     },
     {
       "path": "pages/homeInfo/index",
