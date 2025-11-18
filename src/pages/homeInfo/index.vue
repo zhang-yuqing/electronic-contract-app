@@ -1,5 +1,5 @@
 <template>
-  <view class="page-container">
+  <view class="whole-page-container">
     <!-- 顶部信息栏 -->
     <view class="top-bar">
       <view class="user-info">
@@ -7,11 +7,11 @@
         <view class="user-text">
           <text class="user-name">{{ userInfo.account }}</text>
 		  <text class="package-count" @click="switchPage('/pages/contractModule/userInfo?type=home')">
-			<wd-tag :type="isReal == 1 ? 'warning' : isReal == 2 ? 'primary' : isReal == 3 ? 'success' : 'danger'" mark  custom-class="tag-style"> 
+			<wd-tag :type="isUserAuth == 1 ? 'warning' : isUserAuth == 2 ? 'primary' : isUserAuth == 3 ? 'success' : 'danger'" mark  custom-class="tag-style"> 
 				{{ 
-					isReal  == 1 ? $t('contract.unverified'): 
-					isReal == 2 ? $t('contract.checking') : 
-					isReal == 3 ? $t('contract.verified') : 
+					isUserAuth  == 1 ? $t('contract.unverified'): 
+					isUserAuth == 2 ? $t('contract.checking') : 
+					isUserAuth == 3 ? $t('contract.verified') : 
 					$t('contract.authFailure') 
 				}} 
 			</wd-tag>
@@ -23,34 +23,31 @@
     <view class="stats-card">
       <view class="stats-item" @click="switchPage('/pages/contractModule/index?type=contract&state=0')">
         <text class="stats-number">
-			<wd-count-to :endVal="contract.initiate" color="#2d5cf6" :fontSize="34"></wd-count-to>
+			<wd-count-to :endVal="contractCountSummary.totalContractCount" color="#2d5cf6" :fontSize="34"></wd-count-to>
 		</text>
-        <text class="stats-label">{{ typeInfo.initiate }}</text>
+        <text class="stats-label">{{ tabInfo.initiate }}</text>
       </view>
       <view class="divider"></view>
       <view class="stats-item" @click="switchPage('/pages/contractModule/index?type=contract&state=1')">
         <text class="stats-number">
-			<wd-count-to :endVal="contract.dispose" color="#2d5cf6" :fontSize="34"></wd-count-to>
+			<wd-count-to :endVal="contractCountSummary.pendingSignatureCount" color="#2d5cf6" :fontSize="34"></wd-count-to>
 		</text>
-        <text class="stats-label">{{ typeInfo.dispose }}</text>
+        <text class="stats-label">{{ tabInfo.dispose }}</text>
       </view>
     </view>
 	
-	<!-- 用户认证失败原因 -->
-	<view class="reject-reason animate__animated animate__slideInRight"  v-if="isReal == 4">
+	<!-- 认证失败 -->
+	<view class="reject-reason animate__animated animate__slideInRight"  v-if="isUserAuth == 4">
 		<wd-notice-bar type="danger">
 			<template #prefix>
-				{{ $t('contract.realFailureReason') }} : {{ rejectReason }}
+				{{ $t('contract.realFailureReason') }} : {{ userAuthMsg }}
 			</template>
-			<!-- <view class="ml-10rpx">
-				
-			</view> -->
 		</wd-notice-bar>
 	</view>
 	
 	<!-- 发起签署 -->
 	<view class="stats-card initiate-con animate__animated animate__fadeInUpBig">
-		<view title="" @click="isInitiateFunc"> <!--switchPage('/pages/contractModule/initiate')-->
+		<view title="" @click="isInitFunc"> <!--switchPage('/pages/contractModule/initiate')-->
 			<wd-img class="initiate" src="../../static/images/InitiateIcon.png"></wd-img>
 			<view class="initiate-title">
 				{{$t('common.initiate') + $t('common.contract')}}
@@ -69,9 +66,7 @@ import { useI18n } from 'vue-i18n';
 const { t } = useI18n(); // 获取 t 函数
 import { useToast } from 'wot-design-uni'
 const toast = useToast()
-
 import { useUserStore } from '@/store/user'
-
 const userStore = useUserStore()
 
 
@@ -81,78 +76,77 @@ const userInfo = ref({
 	account: '',
 })
 const getInfo = () => {
-	console.log(2)
 	userInfo.value = userStore.userInfo
 }
 
-const typeInfo = computed(() => {
+const tabInfo = computed(() => {
 	return {
 		initiate: t('contract.mineInitiate'),
 		dispose: t('contract.mineUntreated')
 	}
 })
 
-const isReal = ref(1)
+const isUserAuth = ref(1)
 
 const switchPage = (url) => {
 	uni.navigateTo({
 		url: url
 	})
 }
-const rejectReason = ref(null)
+const userAuthMsg = ref(null)
 //获取用户实名认证信息
 const getStatus = async () => {
 	uni.stopPullDownRefresh() // 停止下拉刷新动画
 	const { code,data,msg } = await getUserRealInfo()
 	if(!handleIsCode(code)) return;
 	//1.未认证，2.审核中，3.已认证，4.认证失败
-	isReal.value = data.data.status
-	rejectReason.value = data.data.rejectReason
+	isUserAuth.value = data.data.status
+	userAuthMsg.value = data.data.userAuthMsg
 }
 
-const contract = ref({
-	initiate: 0,
-	dispose: 0
+const contractCountSummary = ref({
+	totalContractCount: 0,
+	pendingSignatureCount: 0
 })
 
 //获取我发起的数量&待我处理数量
-const getInitiateCount = async () => {
+const getInitCount = async () => {
 	uni.stopPullDownRefresh() // 停止下拉刷新动画
 	const { code,data,msg } = await getUserContractHomeCount()
 	if(!handleIsCode(code)) return;
-	contract.value.dispose = data.pendingSignatureCount || 0;
-	contract.value.initiate = data.totalContractCount || 0
+	contractCountSummary.value.pendingSignatureCount = data.pendingSignatureCount || 0;
+	contractCountSummary.value.totalContractCount = data.totalContractCount || 0
 }
 
 
-const isInitiateFunc = () => {
-	if(isReal.value == 1 && isReal.value == 4){
+const isInitFunc = () => {
+	if(isUserAuth.value == 1 && isUserAuth.value == 4){
 		return
 	}
 	switchPage('/pages/contractModule/initiate')
 	//1.未认证，2.审核中，3.已认证，4.认证失败
-	// let msg = isReal.value == 1 ? t('contract.realInfoTip') :
-	// isReal.value == 2 ? t('contract.checkRealInfoTip') : t('contract.realInfoFailTip');
+	// let msg = isUserAuth.value == 1 ? t('contract.realInfoTip') :
+	// isUserAuth.value == 2 ? t('contract.checkRealInfoTip') : t('contract.realInfoFailTip');
 	// toast.show(msg)
 }
 //下拉刷新
 onPullDownRefresh(async () => {
 	getInfo()
 	getStatus()
-	getInitiateCount();
+	getInitCount();
 })
 
 onLoad(() => {
 	getInfo()
 	getStatus()
-	getInitiateCount();
+	getInitCount	();
 })
 
 </script>
 
 <style scoped>
 /* 页面容器 */
-.page-container {
+.whole-page-container {
   background-color: #fff;
   min-height: 100vh;
 }

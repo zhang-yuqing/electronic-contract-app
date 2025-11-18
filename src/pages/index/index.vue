@@ -7,7 +7,7 @@
 	<!-- 登录表单区域 -->
     <view class="common-page-from">
 
-      <!-- 手机号输入框 -->
+      <!-- 手机号 -->
       <view class="login-input-container">
         <view class="login-input-phone-prefix">
           <span>+ {{ areaCode }}</span>
@@ -58,7 +58,7 @@
         <text class="agreement-btn-style" @click="openAgreement('privacy')">{{ $t('auth.tip4') }}</text>
       </view>
 
-      <!-- 登录按钮 -->
+      <!-- 登录 -->
       <wd-button 
         class="common-submit-btn" 
         :disabled="!isClickLogin"
@@ -67,7 +67,7 @@
         {{$t('auth.login')}}
       </wd-button>
 
-      <!-- 其他操作 -->
+      <!-- 操作 -->
       <view class="flex mt-20rpx">
       	<view class="font-size-blue-style" @click="isLoginCode == false ? (isLoginCode = true,password = '',agree = false) : (isLoginCode = false,agree = false)">{{ isLoginCode == true ? $t('auth.passwordLogin') : $t('auth.codeLogin') }}</view>
       	<view class="text-right row-right-con" @click="clickJumpPage('/pages/register/index')">{{ $t('auth.register') }}</view>

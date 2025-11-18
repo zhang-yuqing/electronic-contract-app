@@ -403,3 +403,49 @@ body {
 	margin-top: -20rpx;
 	margin-bottom: 20rpx;
 }
+
+//底部导航
+.common-footer-flex-bottom-row{
+	height: 120rpx;
+	width: 100%;
+	background-color: #fff;
+	padding-top: 24rpx;
+	/* border-top: 1px solid rgba(51,51,51,0.2); */
+	position: fixed;
+	bottom: 0;
+	display: flex;
+}
+.common-footer-bottom-btn-item{
+	width: 33.333%;
+}
+.common-footer-bottom-btn-item-icon{
+	width: 100%;
+	text-align: center;
+	/* padding-top: 24rpx; */
+}
+.common-footer-icon-images{
+	margin: auto;
+	width: 36rpx;
+	height: 36rpx;
+}
+.common-footer-bottom-btn-item-name{
+	text-align: center;
+	font-family: PingFang-SC-Bold;
+	font-size: 28rpx;
+	color: #333333;
+}
+
+//home页面布局
+.whole-page-container {
+  background-color: #fff;
+  min-height: 100vh;
+}
+
+.whole-header-card-top-bar{
+	display: flex;
+	align-items: center;
+	background-color: #2d5cf6;
+	padding: 150rpx 30rpx 30px 30px;
+	border-radius: 0px 0px 20px 20px;
+	color: #fff;
+}
