@@ -449,3 +449,84 @@ body {
 	border-radius: 0px 0px 20px 20px;
 	color: #fff;
 }
+.whole-header-card-user-info {
+  display: flex;
+  align-items: center;
+  margin-right: 20rpx;
+}
+.whole-header-card-user-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+}
+.whole-header-card-user-text {
+  display: flex;
+  flex-direction: column;
+}
+.whole-header-card-user-name {
+  font-size: 36rpx;
+  font-weight: bold;
+}
+.whole-header-card-state {
+  font-size: 28rpx;
+  margin-top: 4rpx;
+}
+
+
+/* 统计卡片 */
+.common-stats-card {
+  display: flex;
+  justify-content: space-around;
+  background-color: #fff;
+  margin: 0 30rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+  padding: 30rpx 0;
+  margin-top: -40rpx; /* 向上重叠，营造悬浮效果 */
+  position: relative;
+  z-index: 1;
+}
+.common-stats-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+.common-stats-number {
+  font-size: 60rpx;
+  font-weight: bold;
+  color: #2d5cf6;
+  margin-bottom: 10rpx;
+}
+.common-stats-label {
+  font-size: 32rpx;
+  color: #666;
+}
+/* 分割线 */
+.common-stats-divider {
+  width: 2rpx;
+  height: 80rpx;
+  background-color: #eee;
+}
+.common-stats-initiate-con{
+	text-align: center;
+	padding: 40rpx;
+	margin-top: 80rpx
+}
+.common-stats-initiate{
+	width: 80rpx;
+	height: 80rpx;
+	text-align: center;
+	margin: auto;
+}
+.common-stats-initiate-title{
+	text-align: center;
+	margin: 24rpx;
+}
+.common-status-text{
+	font-size: 24rpx;
+}
+.common-status-reason-text{
+	padding: 24rpx 24rpx 0 24rpx;
+}

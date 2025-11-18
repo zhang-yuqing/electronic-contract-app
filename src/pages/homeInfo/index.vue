@@ -1,13 +1,13 @@
 <template>
   <view class="whole-page-container">
     <!-- 顶部信息栏 -->
-    <view class="top-bar">
-      <view class="user-info">
-        <wd-img class="avatar" src="../../static/images/profile.png"></wd-img>
-        <view class="user-text">
-          <text class="user-name">{{ userInfo.account }}</text>
-		  <text class="package-count" @click="switchPage('/pages/contractModule/userInfo?type=home')">
-			<wd-tag :type="isUserAuth == 1 ? 'warning' : isUserAuth == 2 ? 'primary' : isUserAuth == 3 ? 'success' : 'danger'" mark  custom-class="tag-style"> 
+    <view class="whole-header-card-top-bar">
+      <view class="whole-header-card-user-info">
+        <wd-img class="whole-header-card-user-avatar" src="../../static/images/profile.png"></wd-img>
+        <view class="whole-header-card-user-text">
+          <text class="whole-header-card-user-name">{{ userInfo.account }}</text>
+		  <text class="whole-header-card-state" @click="switchPage('/pages/contractModule/userInfo?type=home')">
+			<wd-tag :type="isUserAuth == 1 ? 'warning' : isUserAuth == 2 ? 'primary' : isUserAuth == 3 ? 'success' : 'danger'" mark  custom-class="common-status-text"> 
 				{{ 
 					isUserAuth  == 1 ? $t('contract.unverified'): 
 					isUserAuth == 2 ? $t('contract.checking') : 
@@ -20,24 +20,24 @@
       </view>
     </view>
     <!-- 统计卡片  animate__animated animate__zoomIn-->
-    <view class="stats-card">
-      <view class="stats-item" @click="switchPage('/pages/contractModule/index?type=contract&state=0')">
-        <text class="stats-number">
+    <view class="common-stats-card">
+      <view class="common-stats-item" @click="switchPage('/pages/contractModule/index?type=contract&state=0')">
+        <text class="common-stats-number">
 			<wd-count-to :endVal="contractCountSummary.totalContractCount" color="#2d5cf6" :fontSize="34"></wd-count-to>
 		</text>
-        <text class="stats-label">{{ tabInfo.initiate }}</text>
+        <text class="common-stats-label">{{ tabInfo.initiate }}</text>
       </view>
-      <view class="divider"></view>
-      <view class="stats-item" @click="switchPage('/pages/contractModule/index?type=contract&state=1')">
-        <text class="stats-number">
+      <view class="common-stats-divider"></view>
+      <view class="common-stats-item" @click="switchPage('/pages/contractModule/index?type=contract&state=1')">
+        <text class="common-stats-number">
 			<wd-count-to :endVal="contractCountSummary.pendingSignatureCount" color="#2d5cf6" :fontSize="34"></wd-count-to>
 		</text>
-        <text class="stats-label">{{ tabInfo.dispose }}</text>
+        <text class="common-stats-label">{{ tabInfo.dispose }}</text>
       </view>
     </view>
 	
 	<!-- 认证失败 -->
-	<view class="reject-reason animate__animated animate__slideInRight"  v-if="isUserAuth == 4">
+	<view class="common-status-reason-text animate__animated animate__slideInRight"  v-if="isUserAuth == 4">
 		<wd-notice-bar type="danger">
 			<template #prefix>
 				{{ $t('contract.realFailureReason') }} : {{ userAuthMsg }}
@@ -46,10 +46,10 @@
 	</view>
 	
 	<!-- 发起签署 -->
-	<view class="stats-card initiate-con animate__animated animate__fadeInUpBig">
+	<view class="common-stats-card common-stats-initiate-con animate__animated animate__fadeInUpBig">
 		<view title="" @click="isInitFunc"> <!--switchPage('/pages/contractModule/initiate')-->
-			<wd-img class="initiate" src="../../static/images/InitiateIcon.png"></wd-img>
-			<view class="initiate-title">
+			<wd-img class="common-stats-initiate" src="../../static/images/InitiateIcon.png"></wd-img>
+			<view class="common-stats-initiate-title">
 				{{$t('common.initiate') + $t('common.contract')}}
 			</view>
 		</view>
@@ -139,127 +139,15 @@ onPullDownRefresh(async () => {
 onLoad(() => {
 	getInfo()
 	getStatus()
-	getInitCount	();
+	getInitCount();
 })
 
 </script>
 
 <style scoped>
-/* 页面容器 */
-.whole-page-container {
-  background-color: #fff;
-  min-height: 100vh;
-}
-/* 顶部栏 */
-.top-bar {
-  display: flex;
-  align-items: center;
-  background-color: #2d5cf6;
-  padding: 150rpx 30rpx 30px 30px;
-  border-radius: 0px 0px 20px 20px;
-  color: #fff;
-}
-/* 用户信息 */
-.user-info {
-  display: flex;
-  align-items: center;
-  margin-right: 20rpx;
-}
-.avatar {
-  width: 80rpx;
-  height: 80rpx;
-  border-radius: 50%;
-  margin-right: 20rpx;
-}
+
 :deep(.wd-img__image){
 	border-radius: 50%;
 }
 
-.user-text {
-  display: flex;
-  flex-direction: column;
-}
-.user-name {
-  font-size: 36rpx;
-  font-weight: bold;
-}
-.package-count {
-  font-size: 28rpx;
-  margin-top: 4rpx;
-}
-/* 切换身份按钮 */
-.switch-identity-btn {
-  background-color: transparent;
-  border: 2rpx solid #fff;
-  color: #fff;
-  border-radius: 30rpx;
-  padding: 10rpx 20rpx;
-  font-size: 28rpx;
-  display: flex;
-  align-items: center;
-}
-.switch-identity-btn::before {
-  content: '';
-  display: inline-block;
-  width: 24rpx;
-  height: 24rpx;
-  background-size: cover;
-  margin-right: 10rpx;
-}
-/* 统计卡片 */
-.stats-card {
-  display: flex;
-  justify-content: space-around;
-  background-color: #fff;
-  margin: 0 30rpx;
-  border-radius: 16rpx;
-  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
-  padding: 30rpx 0;
-  margin-top: -40rpx; /* 向上重叠，营造悬浮效果 */
-  position: relative;
-  z-index: 1;
-}
-.stats-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  flex: 1;
-}
-.stats-number {
-  font-size: 60rpx;
-  font-weight: bold;
-  color: #2d5cf6;
-  margin-bottom: 10rpx;
-}
-.stats-label {
-  font-size: 32rpx;
-  color: #666;
-}
-/* 分割线 */
-.divider {
-  width: 2rpx;
-  height: 80rpx;
-  background-color: #eee;
-}
-.initiate-con{
-	text-align: center;
-	padding: 40rpx;
-	margin-top: 80rpx
-}
-.initiate{
-	width: 80rpx;
-	height: 80rpx;
-	text-align: center;
-	margin: auto;
-}
-.initiate-title{
-	text-align: center;
-	margin: 24rpx;
-}
-.tag-style{
-	font-size: 24rpx;
-}
-.reject-reason{
-	padding: 24rpx 24rpx 0 24rpx;
-}
 </style>
