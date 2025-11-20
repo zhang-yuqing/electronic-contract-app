@@ -581,6 +581,41 @@ body {
 	padding-right: 24rpx;
 	background-color: #F5F5F5;
 }
-.user-container-page-header{
-	
+.user-container-page-header-bar{
+	display: flex;
+	align-items: center;
+}
+.user-container-page-header-bar{
+	display: flex;
+	align-items: center;
+}
+
+.common-white-btn{
+	width: calc(100vw - 60rpx);
+	height: 88rpx;
+	background: #FFFFFF;
+	border-radius: 10rpx;
+	font-family: PingFang-SC-Medium;
+	font-size: 30rpx;
+	color: #333333;
+	text-align: center;
+	line-height: 88rpx;
+	position: fixed;
+	left: 30rpx;
+	bottom: 200rpx;
+}
+.popup-confirm-custom-con{
+	line-height: 40rpx;
+	align-items: center;
+	display: flex;
+	justify-content: center;
+}
+.common-popup-list-right-icon{
+	width: 12rpx;
+	height: 24rpx;
+}
+.common-popup-alone-list-con-icon{
+	width: 12rpx;
+	height:100%;
+	margin-left: auto;
 }
