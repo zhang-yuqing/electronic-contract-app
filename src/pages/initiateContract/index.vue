@@ -9,14 +9,6 @@
 				<view class="w-50 select-contract" @click="selectTemplate">
 					{{ tempInfo.title == '' ? $t('common.selectPlaceholder') : tempInfo.title }}
 				</view>
-				<!-- <input
-				  class="contract-input contract-popup-input" 
-				  v-model="tempInfo.name" 
-				  :placeholder="t('common.selectPlaceholder')"
-				  placeholder-class="placeholder-style"
-				  :disabled="true"
-				  
-				/> -->
 			</view>
 			<view class="setting-item">
 				<view class="section-title section-popup-title setting-label">

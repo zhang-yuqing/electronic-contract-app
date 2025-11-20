@@ -17,7 +17,7 @@
           v-model="phoneInfo" 
           :placeholder="$t('common.placeholder') + $t('common.phone')" 
           type="number"
-          class="input-style"
+          class="mobile-con-input"
           @input="validPhone"
         ></input> 
       </view>
@@ -249,7 +249,7 @@ onLoad(() => {
 </script>
 
 <style scoped lang="scss">
-.input-style {
+.mobile-con-input {
     flex: 1;
     font-size: 32rpx;
     ::v-deep .wd-input__control {

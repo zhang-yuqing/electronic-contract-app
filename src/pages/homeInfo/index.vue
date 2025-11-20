@@ -145,9 +145,7 @@ onLoad(() => {
 </script>
 
 <style scoped>
-
 :deep(.wd-img__image){
 	border-radius: 50%;
 }
-
 </style>

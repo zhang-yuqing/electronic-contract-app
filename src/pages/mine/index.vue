@@ -1,6 +1,6 @@
 <template>
-	<view class="container-temp">
-		<view class="top-bar">
+	<view class="user-container-page">
+		<view class="user-container-page-header-bar">
 		  <view class="user-info">
 		    <wd-img class="avatar" src="../../static/images/profile.png"></wd-img>
 		    <view class="user-text">
@@ -50,12 +50,9 @@
 						</view>
 					</view>
 				</view>
-				<!-- <view class="w-100% px-15px pt-24px pb-24px box-border popup-bottom-btn">
-					<SubmitBtn :btnInfo="{isdisabled:true,btnText:$t('common.confirm')}" @click="onConfirm"></SubmitBtn>
-				</view> -->
 			</view>
 		</wd-popup>	
-		<!-- 确认切换语言 -->
+		<!-- 切换语言 -->
 		<wd-popup v-model="showSettingLang" custom-style="width:80vw;height:300rpx;border-radius:24rpx;" @close="showSettingLang = false">
 		  <view class="popup-confirm-custom-txt">{{ $t('common.changeLanguages') + ':' + langInfo.name  }}</view>
 		  <view class="flex">
@@ -67,7 +64,7 @@
 			</view>
 		  </view>
 		</wd-popup>
-		<!-- 确认注销账号 -->
+		<!-- 注销账号 -->
 		<wd-popup v-model="showLogout" custom-style="width:80vw;height:300rpx;border-radius:24rpx;" @close="showLogout = false">
 		  <view class="popup-confirm-custom-txt"
 		  style="line-height: 40rpx;align-items: center;display: flex;justify-content: center;">{{ $t('auth.confirmLogout') }}</view>
@@ -121,8 +118,6 @@ const outLogin = () => {
 }
 const groupList = computed(() => {
 	return [
-		// {name: t('common.editPhone'),  page: '/pages/setting/editPhone',type:'url'},
-		// {name: t('common.editPassword'),  page: '/pages/setting/editPassword',type:'url'},
 		{name: t('contract.real'),  page: '/pages/contractModule/userInfo?type=mine',type:'url'},
 		{name: t('common.langSetting'),  page: '/pages/contractModule/index',type:'popup'},
 		{name: t('auth.logout'),  page: '/pages/contractModule/index',type:'logout'},
@@ -136,9 +131,6 @@ const confirmOutLogin = () => {
 }
 
 const jumpPage = (val,url) => {
-	// uni.navigateTo({
-	// 	url:url
-	// })
 	if(val == 'url'){
 		uni.navigateTo({
 			url:url
@@ -192,22 +184,7 @@ onLoad(() => {
 </script>
 
 <style scoped>
-.container-temp {
-	padding-top: 80rpx;
-	display: flex;
-	flex-direction: column;
-	height: calc(100vh - 100rpx);
-	/* min-height: 100vh; */
-	overflow: hidden;
-	padding-left: 24rpx;
-	padding-right: 24rpx;
-	background-color: #F5F5F5;
-}
-/* 顶部栏 */
-.top-bar {
-  display: flex;
-  align-items: center;
-}
+
 /* 用户信息 */
 .user-info {
   display: flex;

@@ -174,7 +174,7 @@ body {
 	margin-top: 10px;
 	background-repeat: no-repeat;
 	background-image: url('../../static/images/icon.png');
-	transform: rotate(90deg); /* 设置旋转角度 */
+	transform: rotate(90deg); /* 旋转角度 */
 }
 .header-page-name{
 	margin: auto;
@@ -189,14 +189,23 @@ body {
 .pl-30rpx{
 	padding: 0 30rpx;
 }
+.py-10rpx{
+	padding: 10rpx 0;
+}
 .mt-30rpx{
 	margin-top: 30rpx !important;
 }
 .mb-30rpx{
 	margin-bottom: 30rpx !important;
 }
+.flex{
+	display: flex;
+}
 .flex-1{
 	flex: 1;
+}
+.text-center{
+	text-align: center;
 }
 .common-container{
 	padding-top: 80rpx;
@@ -529,4 +538,49 @@ body {
 }
 .common-status-reason-text{
 	padding: 24rpx 24rpx 0 24rpx;
+}
+
+.contain-tab-common-container-page{
+	padding-top: 80rpx;
+	display: flex;
+	flex-direction: column;
+	height: calc(100vh - 80rpx);
+	overflow: hidden;
+}
+.contain-tab-common-container-page-list-con{
+	height: calc(100vh - 80rpx);
+	background-color: #f5f5f5;
+	overflow-y: auto;
+	margin-bottom: 150rpx;
+}
+.common-con-list-title{
+	line-height: 32px;
+	width: 80%; 
+	white-space: nowrap; 
+	overflow: hidden; 
+	text-overflow: ellipsis; 
+	color: #303030;
+	font-weight: bold;
+}
+.common-con-list-right-icon{
+	width: 20%;
+	text-align: right;
+}
+.common-con-list-con{
+	padding: 24rpx 0;
+	border-top: 1px solid #f5f5f5;
+	border-bottom: 1px solid #f5f5f5;
+}
+.user-container-page{
+	padding-top: 80rpx;
+	display: flex;
+	flex-direction: column;
+	height: calc(100vh - 100rpx);
+	overflow: hidden;
+	padding-left: 24rpx;
+	padding-right: 24rpx;
+	background-color: #F5F5F5;
+}
+.user-container-page-header{
+	
 }
