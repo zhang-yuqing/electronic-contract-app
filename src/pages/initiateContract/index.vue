@@ -1,29 +1,30 @@
 <template>
-	<view class="container">
-		<Header :headerInfo="headerObj" @headerEvent="switchPage"></Header>
-		<view class="container-temp">
-			<view class="setting-item">
-				<view class="section-title section-popup-title setting-label">
-				  <text class="required">*</text>{{ t('contract.template') }}
-				</view>
-				<view class="w-50 select-contract" @click="selectTemplate">
-					{{ tempInfo.title == '' ? $t('common.selectPlaceholder') : tempInfo.title }}
-				</view>
-			</view>
-			<view class="setting-item">
-				<view class="section-title section-popup-title setting-label">
-				  <text class="required">*</text>{{ t('contract.invitationCode') }}
+	<view class="common-container">
+		<Header :headerInfo="headerObj" @headerEvent="jumpPage" class="p-0"></Header>
+		<view class="common-from-temp">
+			<view class="common-from-setting-item">
+				<view class="section-title section-popup-title common-from-setting-item-label">
+				  <text class="from-required">*</text>{{ t('contract.invitationCode') }}
 				</view>
 				<input
-				  class="contract-input contract-popup-input" 
-				  v-model="tempInfo.code" 
+				  class="common-from-item-input common-from-popup-input" 
+				  v-model="userSelectTemoInfo.code" 
 				  :placeholder="t('common.placeholder')"
-				  placeholder-class="placeholder-style"
+				  placeholder-class="placeholder-color"
+				  @input="handleSearch" @clear="handleClear"
 				/>
 			</view>
-			<view class="file-view">
+			<view class="common-from-setting-item">
+				<view class="section-title section-popup-title common-from-setting-item-label">
+				  <text class="from-required">*</text>{{ t('contract.template') }}
+				</view>
+				<view class="w-50 initiate-contract-file-select" @click="selectTemplate">
+					{{ userSelectTemoInfo.title == '' ? $t('common.selectPlaceholder') : userSelectTemoInfo.title }}
+				</view>
+			</view>
+			<view class="initiate-contract-file-view">
 				<view  v-for="(item,i) in imageList" :key="i" >
-					<wd-img :src="fileUrl + item" style="width:100%;height: 1000rpx;" :enable-preview="true" :preview-src="fileUrl + item"></wd-img>
+					<wd-img :src="viewFIleUrl + item" style="width:100%;height: 1000rpx;" :enable-preview="true" :preview-src="viewFIleUrl + item"></wd-img>
 				</view>
 				<wd-status-tip v-if="imageList.length == 0" image="content" :tip="$t('common.noData')" />
 			</view>
@@ -32,7 +33,7 @@
 			</view>
 		</view>
 		
-		<!-- 合同模版选择 -->
+		<!-- 合同模版 -->
 		<wd-popup v-model="showTemplate" position="bottom" custom-style="height: 70vh;background:#F5F5F5;border-top-right-radius: 18rpx;	border-top-left-radius: 18rpx;">
 		  <view class="flex flex-col h-full p-relative">
 		  	<view class="flex popup-style justify-center items-center h-70px relative">
@@ -42,15 +43,12 @@
 		  			@click="showTemplate = false" />
 		  	</view>
 		  	<view class="bg-#ffffff list-con-radius">
-		  		<view class="list-con" v-for="(item,i) in templateList" :key="i" @click="selectTempInfo(item)">
+		  		<view class="common-popup-alone-list-con" v-for="(item,i) in tenantContractTempList" :key="i" @click="selectTempInfo(item)">
 		  			<view class="alone-list-con-text">
 		  				{{ item.title }}
 		  			</view>
 		  		</view>
 		  	</view>
-		  	<!-- <view class="w-100% px-15px pt-24px pb-24px box-border popup-bottom-btn">
-		  		<SubmitBtn :btnInfo="{isdisabled:true,btnText:$t('common.confirm')}" @click="onConfirm"></SubmitBtn>
-		  	</view> -->
 		  </view>
 		</wd-popup>
 	</view>
@@ -58,171 +56,73 @@
 
 <script setup>
 import { computed, ref } from "vue"
-import { useI18n } from 'vue-i18n';
-const { t } = useI18n(); // 获取 t 函数
-
 import { getContractTempList,setContractTempInfo } from '@/service/index' 
 import { handleIsCode } from '@/utils/common'
-
+import { debounce } from '@/utils/debounce'
+import { useI18n } from 'vue-i18n';
+const { t } = useI18n();
 import { useToast } from 'wot-design-uni';
 const toast = useToast()
-
-const fileUrl = reactive(import.meta.env.VITE_UPLOAD_DOWNFILE_BASEURL); 
-const pdfEditor = ref(null)
-
-// 配置 web-view 样式（非全屏）
-const webviewStyles = ref({
-  width: '100%',    // 宽度占满
-  height: '400rpx', // 固定高度（非全屏）
-  top: '100rpx',    // 距离顶部 100rpx（避开导航栏）
-  background: '#f5f5f5' // 背景色
-})
-
+const viewFIleUrl = reactive(import.meta.env.VITE_UPLOAD_DOWNFILE_BASEURL); 
 
 const headerObj = computed(() => {
 	return {
 		name: t('common.initiate'),
-		url: "/pages/contractModule/index?type=home",
+		url: "/pages/home/index?type=home",
 		isEmit: true
 	}
 });
 
-const templateList = ref([{name:'测试合同'}]);
-
+const tenantContractTempList = ref([]);
 const showTemplate = ref(false);
-const tempInfo = ref({title: "",code:"",contractId: ""})
+const userSelectTemoInfo = ref({title: "",code:"",contractId: ""})
 const selectTemplate = () => {
+	if(!userSelectTemoInfo.value.code){
+		toast.show(t('common.placeholder') + t('contract.invitationCode'))
+		return;
+	}
 	showTemplate.value = true;
 }
-const pdfURL = ref('')
 const imageList = ref([])
 const selectTempInfo = (item)  => {
-	console.log(item)
+	let code = userSelectTemoInfo.value.code;
 	imageList.value = [];
 	imageList.value = item.imageUrls
-	tempInfo.value = item;
+	userSelectTemoInfo.value = item;
+	userSelectTemoInfo.value.code = code;
 	showTemplate.value = false; 
 }
-console.log(imageList.value)
-const switchPage = (url) => {
+
+/** 邀请码输入防抖 */
+const handleSearch = debounce(({ value }) => {
+	getTenantContractTempList();
+}, 1000);
+
+//合同模版列表
+const getTenantContractTempList = async() => {
+	let parmas = {
+		page: 1,
+		pageSize: 9999,
+		tenantCode: userSelectTemoInfo.value.code
+	}
+	const { code,data,msg } = await getContractTempList(parmas)
+	if(!handleIsCode(code))return;
+	tenantContractTempList.value = data.list || [];
+}
+
+//保存
+const submitInfo = async() => {
+	let parmas = {
+		contractId: userSelectTemoInfo.value.id,
+		tenantCode: userSelectTemoInfo.value.code,
+	}
+	const { code,data,msg } = await setContractTempInfo(parmas)
+	if(!handleIsCode(code))return;
+	jumpPage('/pages/home/index?type=contract')
+}
+const jumpPage = (url) => {
 	uni.navigateTo({
 		url: url
 	})
 }
-
-//获取合同模版列表
-const getList = async() => {
-	let parmas = {
-		page: 1,
-		pageSize: 9999
-	}
-	const { code,data,msg } = await getContractTempList(parmas)
-	if(!handleIsCode(code))return;
-	templateList.value = data.list || [];
-}
-
-//保存信息
-const submitInfo = async() => {
-	let parmas = {
-		contractId: tempInfo.value.id,
-		tenantCode: tempInfo.value.code,
-	}
-	const { code,data,msg } = await setContractTempInfo(parmas)
-	if(!handleIsCode(code))return;
-	switchPage('/pages/contractModule/index?type=contract')
-	// 
-	
-}
-
-onLoad(() => {
-	getList()
-})
 </script>
-
-<style scoped>
-.container {
-	padding-top: 80rpx;
-	display: flex;
-	flex-direction: column;
-	height: calc(100vh - 80rpx);
-	/* min-height: 100vh; */
-	overflow: hidden;
-}
-.header-top{
-	padding: 0 !important;
-}
-.container-temp{
-	padding: 0 24rpx;
-	padding-top: 80rpx;
-}
-
-.setting-item {
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 30rpx 0;
-  border-bottom: 1px solid #f5f5f5;
-}
-.p-relative{
-	position: relative;
-}
-.setting-item:last-child {
-  border-bottom: none;
-}
-
-.setting-label {
- font-family: PingFang-SC-Bold;
- font-size: 28rpx;
- color: #333333;
- line-height: 36rpx;
-}
-
-.picker-view {
-  font-size: 14px;
-  color: #666;
-}
-
-.contract-input {
-  width: 100%;
-  height: 44px;
-  /* border: 1px solid #e5e6eb; */
-  font-family: PingFang-SC-Regular;
-  font-size: 28rpx;
-  color: #666666;
-}
-.contract-popup-input{
-	width:50%;
-	text-align: right;
-	height: 0;
-}
-.placeholder-style {
-  color: #c9cdD4;
-  
-}
-.required {
-  color: #ff4d4f;
-  margin-right: 4px;
-}
-.list-con{
-	font-family: PingFang-SC-Bold;
-	width: calc(100vw - 120rpx);
-	height: 98rpx;
-	padding: 0 30rpx;
-	line-height: 98rpx;
-	display: flex;
-	position: relative;
-}
-.file-view{
-	height: 68vh;
-	/* background-color: #eeeeee; */
-	overflow: hidden;
-	overflow-y: auto;
-}
-.select-contract{
-	font-family: PingFang-SC-Regular;
-	font-size: 28rpx;
-	color: #666666;
-	text-align: right;
-}
-</style>

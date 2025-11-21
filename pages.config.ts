@@ -128,12 +128,28 @@ export default defineUniPages({
 		  }
 		},
 		{
-		  "path": "pages/contractList/index",
+		  "path": "pages/contractList/detail",
 		  "type": "page",
 		  "style": {
 			  "navigationStyle": "custom",
 			  "navigationBarTitleText": "",
 		  }
+		},
+		{
+			"path": "pages/contractList/index",
+			"type": "page",
+			"style": {
+				"navigationStyle": "custom",
+				"navigationBarTitleText": "",
+			}
+		},
+		{
+			"path": "pages/contractList/repayment",
+			"type": "page",
+			"style": {
+				"navigationStyle": "custom",
+				"navigationBarTitleText": "",
+			}
 		},
 		{
 		  "path": "pages/mine/index",
@@ -143,6 +159,15 @@ export default defineUniPages({
 				"navigationStyle": "custom",
 				"navigationBarTitleText": ""
 			}
+		},
+		{
+		  "path": "pages/mine/user",
+		  "type": "page",
+		  "style": {
+			  "navigationStyle": "custom",
+			  "navigationBarTitleText": ""
+		  },
+		  "layout": "default"
 		},
 	]
 })

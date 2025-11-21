@@ -30,13 +30,13 @@
 <script setup>
 import { onLoad, onShow } from '@dcloudio/uni-app';
 import { ref, computed, onMounted, watch, watchEffect,nextTick } from 'vue';
-import { useRouter } from 'vue-router';
-const router = useRouter();
-import { headerInfo } from 'wot-design-uni'
-const toast = headerInfo()
 import VerificationCode from '../../common/VerificationCode.vue';
 import { handleIsCode } from '@/utils/common'
 import { getVerificationCode } from '@/service/index'
+import { useRouter } from 'vue-router';
+const router = useRouter();
+import { useToast } from 'wot-design-uni'
+const toast = useToast()
 import { useI18n } from 'vue-i18n';
 const { t } = useI18n();
 const { safeAreaInsets } = uni.getSystemInfoSync();
@@ -116,6 +116,4 @@ onLoad(async (option) => {
 	await getCode(option.account)
 	countdownFunc();
 })
-
-
 </script>

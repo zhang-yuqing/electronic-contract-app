@@ -6,7 +6,7 @@
         <wd-img class="whole-header-card-user-avatar" src="../../static/images/profile.png"></wd-img>
         <view class="whole-header-card-user-text">
           <text class="whole-header-card-user-name">{{ userInfo.account }}</text>
-		  <text class="whole-header-card-state" @click="switchPage('/pages/contractModule/userInfo?type=home')">
+		  <text class="whole-header-card-state" @click="switchPage('/pages/mine/user?type=home')">
 			<wd-tag :type="isUserAuth == 1 ? 'warning' : isUserAuth == 2 ? 'primary' : isUserAuth == 3 ? 'success' : 'danger'" mark  custom-class="common-status-text"> 
 				{{ 
 					isUserAuth  == 1 ? $t('contract.unverified'): 
@@ -21,14 +21,14 @@
     </view>
     <!-- 统计卡片  animate__animated animate__zoomIn-->
     <view class="common-stats-card">
-      <view class="common-stats-item" @click="switchPage('/pages/contractModule/index?type=contract&state=0')">
+      <view class="common-stats-item" @click="switchPage('/pages/home/index?type=contract&state=0')">
         <text class="common-stats-number">
 			<wd-count-to :endVal="contractCountSummary.totalContractCount" color="#2d5cf6" :fontSize="34"></wd-count-to>
 		</text>
         <text class="common-stats-label">{{ tabInfo.initiate }}</text>
       </view>
       <view class="common-stats-divider"></view>
-      <view class="common-stats-item" @click="switchPage('/pages/contractModule/index?type=contract&state=1')">
+      <view class="common-stats-item" @click="switchPage('/pages/home/index?type=contract&state=1')">
         <text class="common-stats-number">
 			<wd-count-to :endVal="contractCountSummary.pendingSignatureCount" color="#2d5cf6" :fontSize="34"></wd-count-to>
 		</text>
@@ -123,7 +123,7 @@ const isInitFunc = () => {
 	if(isUserAuth.value == 1 && isUserAuth.value == 4){
 		return
 	}
-	switchPage('/pages/contractModule/initiate')
+	switchPage('/pages/initiateContract/index')
 	//1.未认证，2.审核中，3.已认证，4.认证失败
 	// let msg = isUserAuth.value == 1 ? t('contract.realInfoTip') :
 	// isUserAuth.value == 2 ? t('contract.checkRealInfoTip') : t('contract.realInfoFailTip');

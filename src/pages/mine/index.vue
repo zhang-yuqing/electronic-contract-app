@@ -9,7 +9,7 @@
 		  </view>
 		</view>
 		<view class="bg-#ffffff common-popup-list-con-radius">
-			<view class="list-con" v-for="(item,i) in groupList" :key="i" @click="jumpPage(item.type,item.page)">
+			<view class="common-popup-alone-list-con" v-for="(item,i) in menuGroupArr" :key="i" @click="jumpPage(item.type,item.page)">
 				<view class="common-popup-alone-list-con-text">
 					{{ item.name }}
 				</view>
@@ -23,13 +23,13 @@
 				{{ $t('auth.outLogin') }}
 			</view>
 		</view>
-		<wd-popup v-model="showOutLogin" custom-style="width:80vw;height:300rpx;border-radius:24rpx;" @close="showOutLogin = false">
+		<wd-popup v-model="outLoginModel" custom-style="width:80vw;height:300rpx;border-radius:24rpx;" @close="outLoginModel = false">
 		  <view class="popup-confirm-custom-txt">{{ $t('common.confirmOutLogin') }}</view>
 		  <view class="flex">
 		  	<view class="popup-confirm-flex-btn" @click="confirmOutLogin()"><!--jumpPage('url','/pages/login/index')-->
 		  		{{ $t('common.confirm') }}
 		  	</view>
-			<view class="popup-confirm-flex-btn" @click="showOutLogin = false">
+			<view class="popup-confirm-flex-btn" @click="outLoginModel = false">
 				{{ $t('common.thinking') }}
 			</view>
 		  </view>
@@ -43,7 +43,7 @@
 						@click="showRefusePopup = false" />
 				</view>
 				<view class="bg-#ffffff common-popup-list-con-radius">
-					<view class="list-con" v-for="(item,i) in langList" :key="i" @click="showSelectLang(item)">
+					<view class="list-con" v-for="(item,i) in langArr" :key="i" @click="showSelectLang(item)">
 						<view class="common-popup-alone-list-con-text">
 							{{ item.name }}
 						</view>
@@ -104,19 +104,15 @@ import { handleIsCode,handleTimestamp } from '@/utils/common'
 const userInfo = ref({
 	account: '',
 })
-const getInfo = () => {
-	console.log(2)
-	userInfo.value = userStore.userInfo
-}
 
-const langList = langData();
-const showOutLogin = ref(false); 
+const langArr = langData();
+const outLoginModel = ref(false); 
 const outLogin = () => {
-	showOutLogin.value = true;
+	outLoginModel.value = true;
 }
-const groupList = computed(() => {
+const menuGroupArr = computed(() => {
 	return [
-		{name: t('contract.real'),  page: '/pages/contractModule/userInfo?type=mine',type:'url'},
+		{name: t('contract.real'),  page: '/pages/mine/user?type=mine',type:'url'},
 		{name: t('common.langSetting'),  page: '/pages/contractModule/index',type:'popup'},
 		{name: t('auth.logout'),  page: '/pages/contractModule/index',type:'logout'},
 	]
@@ -133,10 +129,9 @@ const jumpPage = (val,url) => {
 		uni.navigateTo({
 			url:url
 		})
-		// authStore.logout()
 		return;
 	}
-	val == 'popup' ? settingLanguage() : showLogoutModel();
+	val == 'popup' ? settingLangFunc() : showLogoutModel();
 }
 
 
@@ -149,7 +144,7 @@ const showSelectLang = (obj) => {
 	langInfo.value = obj;
 }
 
-const settingLanguage = () => {
+const settingLangFunc = () => {
 	showRefusePopup.value = true;
 }
 // 切换语言
@@ -177,7 +172,7 @@ const confirmLogout = async () => {
 }
 
 onLoad(() => {
-	getInfo();
+	userInfo.value = userStore.userInfo
 })	
 </script>
 
@@ -185,5 +180,4 @@ onLoad(() => {
 :deep(.wd-img__image){
 	border-radius: 50%;
 }
-	
 </style>

@@ -1,6 +1,6 @@
 <template>
   <view class="common-page-container1"  :style="{ marginTop: safeAreaInsets?.top + 'px' }">
-    <Header :headerInfo="headerInfo" @headerEvent="jumpLogin" class="no-padding"></Header>
+    <Header :headerInfo="headerObj" @headerEvent="jumpLogin" class="no-padding"></Header>
 	<view class="common-page-title"> {{ $t('auth.register') }} </view>
     <view class="common-page-from">
       <view class="login-input-container">
@@ -60,7 +60,8 @@ const { t } = useI18n();
 const { safeAreaInsets } = uni.getSystemInfoSync();
 const areaCode = reactive(import.meta.env.VITE_APP_AREA_CODE); 
 const router = useRouter();
-const headerInfo = ref({
+
+const headerObj = ref({
 	name: '',
 	url: "",
 	isEmit: true

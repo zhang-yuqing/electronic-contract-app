@@ -39,7 +39,23 @@
       "style": {}
     },
     {
+      "path": "pages/contractList/detail",
+      "type": "page",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": ""
+      }
+    },
+    {
       "path": "pages/contractList/index",
+      "type": "page",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": ""
+      }
+    },
+    {
+      "path": "pages/contractList/repayment",
       "type": "page",
       "style": {
         "navigationStyle": "custom",
@@ -127,6 +143,15 @@
     },
     {
       "path": "pages/mine/index",
+      "type": "page",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": ""
+      },
+      "layout": "default"
+    },
+    {
+      "path": "pages/mine/user",
       "type": "page",
       "style": {
         "navigationStyle": "custom",

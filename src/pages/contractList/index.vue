@@ -94,9 +94,9 @@ onPullDownRefresh(async() =>{
 })
 //详情
 const viewDetail = (obj) => {
-	if(obj.status == 3 || obj.status >= 6) { //pages/contractModule/repayment || obj.status == 6 
+	if(obj.status == 3 || obj.status >= 6) { //pages/contractList/repayment || obj.status == 6 
 		uni.navigateTo({
-			url: `/pages/contractModule/repayment?id=${obj.id}&status=${tab.value}`
+			url: `/pages/contractList/repayment?id=${obj.id}&status=${tab.value}`
 		})
 		return
 	};
@@ -106,7 +106,7 @@ const viewDetail = (obj) => {
 	obj.status == 4 ? obj.signedContractImageUrls.join(',') : 
 	obj.status == 3 ? obj.signedContractImageUrls.join(',') : obj.originalContractImageUrls.join(',')
 	uni.navigateTo({
-		url: "/pages/contractModule/viewPDF?contractId=" + obj.contractId+"&id="+obj.id+"&status="+obj.status+"&url="+imgUrl+"&state="+tab.value
+		url: "/pages/contractList/detail?contractId=" + obj.contractId+"&id="+obj.id+"&status="+obj.status+"&url="+imgUrl+"&state="+tab.value
 	})
 }
 
