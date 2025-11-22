@@ -17,21 +17,19 @@ export function langData(){
 
 export function handleIsCode(val){
 	if (val >= 401400 && val < 402000) {
-	// if (val >= 40100 && val < 40200) {
+	// val >= 40100 && val < 40200 
 		uni.navigateTo({
 			url:'/'
 		})
 		return
 	}
   const isNotMeet = (val >= 2000000 && val < 3000000);
-  // const isNotMeet = (val == 200);
-  // console.log(isNotMeet)
   return isNotMeet;
 }
 
 //验证密码
 export function validatePasswordFunc(password) {
-    // 正则表达式：至少包含一个数字、一个字母，长度6-20位
+    // 至少包含一个数字、一个字母，长度6-20位
     const passwordRegex = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{6,20}$/;
     
     if (!password) {
@@ -69,9 +67,6 @@ export function handleTimestamp(val:string){
   let commonTime = unixTimestamp.toLocaleString()
   return commonTime;
 }
-
-
-//
 
 // 在hooks目录下，新建index.js
 import { ref, unref } from 'vue'
@@ -265,9 +260,6 @@ export function allBase64ToFile (base64Str, fileName, callback) {
 	    })  
 	}
 
- // 适配多端的文件操作工具
- // @/utils/file-util.js
- 
  /**
   * 获取文件系统管理器（兼容多端）
   * @returns {Object} 包含文件操作方法的对象

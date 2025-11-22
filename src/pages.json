@@ -63,58 +63,6 @@
       }
     },
     {
-      "path": "pages/contractModule/contract",
-      "type": "page",
-      "style": {}
-    },
-    {
-      "path": "pages/contractModule/homePage",
-      "type": "page",
-      "style": {}
-    },
-    {
-      "path": "pages/contractModule/index",
-      "type": "page",
-      "style": {
-        "navigationStyle": "custom",
-        "enablePullDownRefresh": true
-      },
-      "layout": "default"
-    },
-    {
-      "path": "pages/contractModule/initiate",
-      "type": "page",
-      "style": {
-        "navigationStyle": "custom"
-      }
-    },
-    {
-      "path": "pages/contractModule/minePage",
-      "type": "page",
-      "style": {}
-    },
-    {
-      "path": "pages/contractModule/repayment",
-      "type": "page",
-      "style": {
-        "navigationStyle": "custom"
-      }
-    },
-    {
-      "path": "pages/contractModule/userInfo",
-      "type": "page",
-      "style": {
-        "navigationStyle": "custom"
-      }
-    },
-    {
-      "path": "pages/contractModule/viewPDF",
-      "type": "page",
-      "style": {
-        "navigationStyle": "custom"
-      }
-    },
-    {
       "path": "pages/home/index",
       "type": "page",
       "style": {
@@ -167,11 +115,6 @@
         "navigationBarTitleText": ""
       },
       "layout": "default"
-    },
-    {
-      "path": "pages/contractModule/component/RichTextRenderer",
-      "type": "page",
-      "style": {}
     },
     {
       "path": "pages/register/phoneVerifyCode/index",

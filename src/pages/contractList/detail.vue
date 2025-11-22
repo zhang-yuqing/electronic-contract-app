@@ -63,6 +63,7 @@ import axios from 'axios';
 import { useI18n } from 'vue-i18n';
 const { t } = useI18n(); 
 import { useToast } from 'wot-design-uni';
+const toast = useToast()
 import { useAuthStore } from '@/store/auth';
 const authStore = useAuthStore();
 
@@ -84,7 +85,6 @@ const headerObj = computed(() => {
 		isEmit: true
 	}
 });
-const toast = useToast()
 const imgRUL = ref('')
 const isSign = ref(false)
 const signName = ref(true)
@@ -143,7 +143,7 @@ const signFunc = () =>{
 						 		contractImageUrl: fileUrl + saveUserSignInfo.value.url
 						     },
 						 	success: (uploadRes) => {
-						 		 const {data} = JSON.parse(uploadRes.data);
+						 		const {data} = JSON.parse(uploadRes.data);
 						 		imgArr.value[imgArr.value.length - 1] = data.signedContractUrl;
 						 		signatureImageUrl.value = data.signatureImageUrl
 						 		toast.show(t(data.message))
@@ -209,7 +209,7 @@ const saveContractFile = async () => {
 	}
 	const parmas = {
 		id: saveUserSignInfo.value.id,
-		signatureImageUrl: "http://",
+		signatureImageUrl: "http://",//signatureImageUrl.value,
 		signatureSiteUrl: fileUrl,
 		signedContractImageUrls: imgArr.value 
 	}

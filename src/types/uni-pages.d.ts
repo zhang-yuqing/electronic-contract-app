@@ -9,21 +9,12 @@ interface NavigateToOptions {
        "/pages/contractList/detail" |
        "/pages/contractList/index" |
        "/pages/contractList/repayment" |
-       "/pages/contractModule/contract" |
-       "/pages/contractModule/homePage" |
-       "/pages/contractModule/index" |
-       "/pages/contractModule/initiate" |
-       "/pages/contractModule/minePage" |
-       "/pages/contractModule/repayment" |
-       "/pages/contractModule/userInfo" |
-       "/pages/contractModule/viewPDF" |
        "/pages/home/index" |
        "/pages/homeInfo/index" |
        "/pages/initiateContract/index" |
        "/pages/mine/index" |
        "/pages/mine/user" |
        "/pages/register/index" |
-       "/pages/contractModule/component/RichTextRenderer" |
        "/pages/register/phoneVerifyCode/index" |
        "/pages/register/settingPwd/index";
 }

@@ -3,7 +3,7 @@ import enUS from './en-US/index.json';
 import zhCN from './zh-CN/index.json';
 import thTH from './th-TH/index.json';
 
-// 从本地存储获取用户上次选择的语言，默认中文
+// 从本地存储获取用户上次选择的语言，默认泰语
 const getLocale = () => {
   // 非 UniApp 环境可使用 localStorage
   // return localStorage.getItem('app-locale') || 'zh-CN'
@@ -26,8 +26,6 @@ const i18n = createI18n({
 export const changeLanguage = (lang: string) => {
   const locale = i18n.global.locale
   locale.value = lang
-  // 保存到本地存储
-  // localStorage.setItem('app-locale', lang) // 非 UniApp 环境
   uni.setStorageSync('app-locale', lang)
 }
 

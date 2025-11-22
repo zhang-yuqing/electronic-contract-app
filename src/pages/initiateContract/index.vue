@@ -48,6 +48,7 @@
 		  				{{ item.title }}
 		  			</view>
 		  		</view>
+				<wd-status-tip v-if="tenantContractTempList.length == 0" image="content" :tip="$t('common.noData')" />
 		  	</view>
 		  </view>
 		</wd-popup>

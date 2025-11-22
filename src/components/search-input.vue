@@ -3,7 +3,7 @@
 		style="border-top: 1px solid #eee">
 		<wd-input v-model="modelValue" type="text"
 			custom-class="flex-grow-1 h-86rpx pl-20rpx pr-20rpx box-border rounded-lg !bg-#f5f5f5"
-			custom-input-class="!h-86rpx" placeholder="请输入单据名称/编号..." use-prefix-slot clearable no-border :="$attrs">
+			custom-input-class="!h-86rpx" placeholder="请输入..." use-prefix-slot clearable no-border :="$attrs">
 			<template #prefix>
 				<wd-icon name="search" class="text-#999" />
 			</template>

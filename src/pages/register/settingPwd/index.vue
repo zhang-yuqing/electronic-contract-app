@@ -80,7 +80,7 @@ const registerInfo = ref({
 	confirmPassword: "",
 })
 
-// 密码数据
+// 密码
 const password = ref('');
 const confirmPassword = ref('');
 
@@ -90,7 +90,7 @@ const pwdMatch = ref(false);
 const showErrorInfo = ref(false);
 const errorTextMsg = ref('');
 
-// 检查密码
+// 检查
 const checkPasswordValidity = () => {
   const result = validatePasswordFunc(password.value);
   if(!result.valid){
@@ -106,7 +106,7 @@ const checkPasswordValidity = () => {
   }
 };
 
-// 密码是否匹配
+// 匹配密码
 const checkPasswordMatch = () => {
   if (password.value !== confirmPassword.value) {
     setError(t('auth.isPassword'));//'两次输入的密码不一致'
@@ -117,13 +117,13 @@ const checkPasswordMatch = () => {
   }
 };
 
-// 错误信息
+// 错误
 const setError = (message) => {
   errorTextMsg.value = message;
   showErrorInfo.value = true;
 };
 
-// 清除错误信息
+// 清除错误
 const clearError = () => {
   showErrorInfo.value = false;
   errorTextMsg.value = '';

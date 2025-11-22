@@ -38,13 +38,13 @@
 				<SubmitBtn :btnInfo="{isdisabled:true,btnText:$t('common.confirm')}" @click="onConfirm"></SubmitBtn>
 			</view>
 			<view class="mt-30rpx text-right">
-				<wd-text color="#3355FF" @click="showFile = true" :text="$t('common.view') + $t('common.contract') + $t('common.details')"></wd-text>
+				<wd-text color="#3355FF" @click="showModel = true" :text="$t('common.view') + $t('common.contract') + $t('common.details')"></wd-text>
 			</view>
 		</view>
 	</view>
 	<!-- 合同 -->
-	<wd-popup v-model="showFile" custom-style="width:90vw;height:80vh;border-radius:24rpx;" closable @close="showFile = false">
-		<view  v-for="(item,i) in fileUrls" :key="i" >
+	<wd-popup v-model="showModel" custom-style="width:90vw;height:80vh;border-radius:24rpx;" closable @close="showModel = false">
+		<view  v-for="(item,i) in contractImgUrls" :key="i" >
 			<wd-img :src="fileUrl + item" style="width:100%;height: 1000rpx;" :enable-preview="true" :preview-src="fileUrl + item"></wd-img>
 		</view>
 	</wd-popup>
@@ -53,14 +53,13 @@
 
 <script setup>
 import { computed, ref, reactive } from "vue"
-import { useI18n } from 'vue-i18n';
-import { useToast } from 'wot-design-uni'
 import { handleIsCode } from '@/utils/common'
 import { setContractRepaymentCertificateInfo,getContractRepaymentCertificateInfo } from '@/service/index' 
-import { useUserStore } from '@/store/user'
-
-const toast = useToast()
-const { t } = useI18n(); // 获取 t 函数
+import { useToast } from 'wot-design-uni'
+const toast = useToast();
+import { useI18n } from 'vue-i18n';
+const { t } = useI18n();
+import { useUserStore } from '@/store/user';
 const userStore = useUserStore()
 
 const headerObj = computed(() => {
@@ -71,8 +70,8 @@ const headerObj = computed(() => {
 	}
 });
 
-const showFile = ref(false);
-const fileUrls = ref([]);
+const showModel = ref(false);
+const contractImgUrls = ref([]);
 
 let from = ref({
 	id: "",
@@ -83,7 +82,6 @@ let from = ref({
 //删除
 const dealFile = (val) => {
 	repaymentProofUrls.value = repaymentProofUrls.value.filter((_, i) => i !== val);
-	console.log(repaymentProofUrls.value)
 }
 
 //保存
@@ -218,8 +216,7 @@ const getInfo = async(id) => {
 	let info = data.data;
 	info.repaymentProofUrls != undefined ? repaymentProofUrls.value = info.repaymentProofUrls : ''; 
 	from.value = info;
-	fileUrls.value = info.signedContractImageUrls;
-	console.log(fileUrls.value)
+	contractImgUrls.value = info.signedContractImageUrls;
 }
 
 onLoad((query) => {

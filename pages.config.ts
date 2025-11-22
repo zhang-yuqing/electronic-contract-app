@@ -46,43 +46,6 @@ export default defineUniPages({
 	    }
 	  },
 	  {
-	    "path": "pages/contractModule/index",
-	    "type": "page",
-		"layout": "default",
-	    "style": {
-	  	  "navigationStyle": "custom",
-		  "enablePullDownRefresh": true, // 启用下拉刷新
-	    }
-	  },
-	  {
-	    "path": "pages/contractModule/repayment",
-	    "type": "page",
-	    "style": {
-	  	  "navigationStyle": "custom"
-	    }
-	  },
-	  {
-	    "path": "pages/contractModule/initiate",
-	    "type": "page",
-	    "style": {
-	  	  "navigationStyle": "custom"
-	    }
-	  },
-	  {
-	    "path": "pages/contractModule/viewPDF",
-	    "type": "page",
-	    "style": {
-	  	  "navigationStyle": "custom"
-	    }
-	  },
-	  {
-	    "path": "pages/contractModule/userInfo",
-	    "type": "page",
-	    "style": {
-	  	  "navigationStyle": "custom"
-	    }
-	  },
-	  {
 	    "path": "pages/register/index",
 	    "type": "page",
 	    "layout": "default",

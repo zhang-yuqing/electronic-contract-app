@@ -47,7 +47,7 @@
 	
 	<!-- 发起签署 -->
 	<view class="common-stats-card common-stats-initiate-con animate__animated animate__fadeInUpBig">
-		<view title="" @click="isInitFunc"> <!--switchPage('/pages/contractModule/initiate')-->
+		<view title="" @click="isInitFunc"> <!--switchPage('/pages/initiateContract/index')-->
 			<wd-img class="common-stats-initiate" src="../../static/images/InitiateIcon.png"></wd-img>
 			<view class="common-stats-initiate-title">
 				{{$t('common.initiate') + $t('common.contract')}}

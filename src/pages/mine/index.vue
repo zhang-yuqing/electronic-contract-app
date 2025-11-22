@@ -10,6 +10,9 @@
 		</view>
 		<view class="bg-#ffffff common-popup-list-con-radius">
 			<view class="common-popup-alone-list-con" v-for="(item,i) in menuGroupArr" :key="i" @click="jumpPage(item.type,item.page)">
+				<view class="">
+					<wd-img class="common-popup-alone-icon" :src="item.icon"></wd-img>
+				</view>
 				<view class="common-popup-alone-list-con-text">
 					{{ item.name }}
 				</view>
@@ -43,7 +46,7 @@
 						@click="showRefusePopup = false" />
 				</view>
 				<view class="bg-#ffffff common-popup-list-con-radius">
-					<view class="list-con" v-for="(item,i) in langArr" :key="i" @click="showSelectLang(item)">
+					<view class="common-popup-alone-list-con" v-for="(item,i) in langArr" :key="i" @click="showSelectLang(item)">
 						<view class="common-popup-alone-list-con-text">
 							{{ item.name }}
 						</view>
@@ -110,11 +113,12 @@ const outLoginModel = ref(false);
 const outLogin = () => {
 	outLoginModel.value = true;
 }
+const commonUrl =  ref("../../static/mineImg/")
 const menuGroupArr = computed(() => {
 	return [
-		{name: t('contract.real'),  page: '/pages/mine/user?type=mine',type:'url'},
-		{name: t('common.langSetting'),  page: '/pages/contractModule/index',type:'popup'},
-		{name: t('auth.logout'),  page: '/pages/contractModule/index',type:'logout'},
+		{name: t('contract.real'), icon:commonUrl.value + 'card.png', page: '/pages/mine/user?type=mine',type:'url'},
+		{name: t('common.langSetting'), icon:commonUrl.value + 'setting.png',  page: '/pages/home/index',type:'popup'},
+		{name: t('auth.logout'), icon:commonUrl.value + 'setting.png',  page: '/pages/home/index',type:'logout'},
 	]
 })
 
@@ -177,7 +181,7 @@ onLoad(() => {
 </script>
 
 <style scoped>
-:deep(.wd-img__image){
+:deep(.whole-header-card-user-avatar .wd-img__image){
 	border-radius: 50%;
 }
 </style>
