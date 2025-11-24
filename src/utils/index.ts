@@ -31,15 +31,8 @@ export const getIsTabbar = () => {
 export const currRoute = () => {
   const lastPage = getLastPage()
   const currRoute = (lastPage as any).$page
-  // console.log('lastPage.$page:', currRoute)
-  // console.log('lastPage.$page.fullpath:', currRoute.fullPath)
-  // console.log('lastPage.$page.options:', currRoute.options)
-  // console.log('lastPage.options:', (lastPage as any).options)
   // 经过多端测试，只有 fullPath 靠谱，其他都不靠谱
   const { fullPath } = currRoute as { fullPath: string }
-  // console.log(fullPath)
-  // eg: /pages/login/index?redirect=%2Fpages%2Fdemo%2Fbase%2Froute-interceptor (小程序)
-  // eg: /pages/login/index?redirect=%2Fpages%2Froute-interceptor%2Findex%3Fname%3Dfeige%26age%3D30(h5)
   return getUrlObj(fullPath)
 }
 
@@ -56,8 +49,6 @@ const ensureDecodeURIComponent = (url: string) => {
  */
 export const getUrlObj = (url: string) => {
   const [path, queryStr] = url.split('?')
-  // console.log(path, queryStr)
-
   if (!queryStr) {
     return {
       path,
@@ -67,7 +58,6 @@ export const getUrlObj = (url: string) => {
   const query: Record<string, string> = {}
   queryStr.split('&').forEach((item) => {
     const [key, value] = item.split('=')
-    // console.log(key, value)
     query[key] = ensureDecodeURIComponent(value) // 这里需要统一 decodeURIComponent 一下，可以兼容h5和微信y
   })
   return { path, query }
@@ -78,7 +68,7 @@ export const getUrlObj = (url: string) => {
  * 如果没有传 key，则表示所有的pages，如果传递了 key, 则表示通过 key 过滤
  */
 export const getAllPages = (key = 'needLogin') => {
-  // 这里处理主包
+  // 处理主包
   const mainPages = [
     ...pages
       .filter((page) => !key || page[key])
@@ -87,12 +77,10 @@ export const getAllPages = (key = 'needLogin') => {
         path: `/${page.path}`,
       })),
   ]
-  // 这里处理分包
+  // 处理分包
   const subPages: any[] = []
   subPackages.forEach((subPageObj) => {
-    // console.log(subPageObj)
     const { root } = subPageObj
-
     subPageObj.pages
       .filter((page) => !key || page[key])
       .forEach((page: { path: string } & Record<string, any>) => {
@@ -123,10 +111,9 @@ export const needLoginPages: string[] = getAllPages('needLogin').map((page) => p
  * 根据微信小程序当前环境，判断应该获取的BaseUrl
  */
 export const getEnvBaseUrl = () => {
-  // 请求基准地址
+  // 请求地址
   let baseUrl = import.meta.env.VITE_SERVER_BASEURL
-
-  // 微信小程序端环境区分
+  // 环境区分
   if (isMpWeixin) {
     const {
       miniProgram: { envVersion },
@@ -152,10 +139,9 @@ export const getEnvBaseUrl = () => {
  * 根据微信小程序当前环境，判断应该获取的UPLOAD_BASEURL
  */
 export const getEnvBaseUploadUrl = () => {
-  // 请求基准地址
+  // 请求地址
   let baseUploadUrl = import.meta.env.VITE_UPLOAD_BASEURL
-
-  // 微信小程序端环境区分
+  // 端环境区分
   if (isMpWeixin) {
     const {
       miniProgram: { envVersion },

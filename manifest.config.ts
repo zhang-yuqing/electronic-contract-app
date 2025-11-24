@@ -16,10 +16,10 @@ const {
 export default defineManifestConfig({
   name: VITE_APP_TITLE,
   appid: VITE_UNI_APPID,
-  description: 'DEMO APP',
+  description: 'การลงนามในสัญญาอิเล็กทรอนิกส์ ที่ง่ายต่อการรักษาความปลอดภัยการปฏิบัติตาม และโซลูชันการจัดการทางเลือกสำหรับสัญญากระดาษแบบดั้งเดิมเพื่อเพิ่มประสิทธิภาพการทำงาน',
   versionName: '1.0.1', // 测试环境
   // versionName: '1.1.13',
-  versionCode: '4',
+  versionCode: '8',
   transformPx: false,
   locale: VITE_FALLBACK_LOCALE, // 'zh-Hans'
   h5: {
@@ -38,7 +38,7 @@ export default defineManifestConfig({
     "permissions": {
 		"File": {
 			"request": "always",
-			"description": "用于保存签名图片"
+			"description": "Used for saving signed pictures"//用于保存签名图片
 		}
 	},
     orientation: [
@@ -64,8 +64,8 @@ export default defineManifestConfig({
     distribute: {
       /* android打包配置 */
       android: {
-        minSdkVersion: 24,
-        targetSdkVersion: 24,
+        minSdkVersion: 35,
+        targetSdkVersion: 35,
         abiFilters: ['armeabi-v7a', 'arm64-v8a'],
         permissions: [
           '<uses-permission android:name="android.permission.CHANGE_NETWORK_STATE"/>',

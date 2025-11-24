@@ -118,63 +118,6 @@ export function wxClose() {
 		console.log('[WebSocket] 连接未打开或已关闭')
 	}
 }
-//
-// async function sendUserNews(data : any) {
-// 	const { code, result } = await fetchGetNewsList()
-// 	if (code !== 0)
-// 		return
-// 	const notificationList = result.records
-// 	const currentNews = notificationList.find((item : Api.System.News) => item.anntId === data.msgId)
-// 	if (!currentNews)
-// 		return
-
-// 	const newsMsg = `${currentNews.titile}: ${currentNews.msgContent}`
-// 	console.log(newsMsg)
-// 	console.log(newsMsg)
-// 	console.log(newsMsg)
-// 	uni.showToast({
-// 		title: newsMsg,
-// 		icon: 'none',
-// 		duration: 2000
-// 	});
-// 	uni.vibrateLong({
-// 		success: function () {
-// 			console.log('success');
-// 		}
-// 	});
-// 	// window.$notify.custom(newsMsg, {
-// 	//   duration: 5000,
-// 	//   customColor: '#333',
-// 	//   background: '#ffffff',
-// 	//   className: 'border-br-4px',
-// 	// })
-// 	// const notify = useNotify();
-// 	// notify.primary(currentNews.title);
-// 	// const n = window.$notification?.create({
-// 	//   title: currentNews.titile,
-// 	//   content: currentNews.msgContent, // 假设消息中包含 content 字段
-// 	//   meta: currentNews.sendTime,
-// 	//   duration: 5000,
-// 	//   action: () => {
-// 	//     const markAsRead = ref(false);
-// 	//     return h(
-// 	//       NButton,
-// 	//       {
-// 	//         text: true,
-// 	//         type: 'primary',
-// 	//         onClick: async () => {
-// 	//           markAsRead.value = true;
-// 	//           await fetchNotificationReadByAnntId(data.msgId);
-// 	//           n?.destroy();
-// 	//           const newsStore = useNewsStore();
-// 	//           // newsStore.initNews(1);
-// 	//         }
-// 	//       },
-// 	//       { default: () => $t('page.notification.mine.read') }
-// 	//     );
-// 	//   }
-// 	// });
-// }
 
 async function sendSystemNews(_data : any) {
 

@@ -8,20 +8,13 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
-    AppRingCharts: typeof import('./components/charts/app-ring-charts.vue')['default']
-    GaugeCharts: typeof import('./components/gauge-charts.vue')['default']
     Header: typeof import('./components/header.vue')['default']
-    MbSelect: typeof import('./components/mb-select.vue')['default']
     MbText: typeof import('./components/mb-text.vue')['default']
     MesTabs: typeof import('./components/mes-tabs.vue')['default']
     PageContainer: typeof import('./components/page-container.vue')['default']
-    PieCharts: typeof import('./components/pie-charts.vue')['default']
-    ProgressCharts: typeof import('./components/progress-charts.vue')['default']
-    RingCharts: typeof import('./components/ring-charts.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
     SearchInput: typeof import('./components/search-input.vue')['default']
-    SearchInputCopy: typeof import('./components/search-input-copy.vue')['default']
     SinSignature: typeof import('./components/sin-signature/sin-signature.vue')['default']
     SubmitBtn: typeof import('./components/submitBtn.vue')['default']
   }

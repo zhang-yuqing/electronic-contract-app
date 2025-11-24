@@ -259,8 +259,8 @@ body {
 }
 
 .common-page-title{
-	width: 100vw;
-	height: 60rpx;
+	width: calc(100vw - 48rpx);
+	// height: 60rpx;
 	padding: 0 30rpx;
 	margin-top: 65rpx;
 	font-family: PingFang-SC-Bold;
@@ -815,4 +815,34 @@ body {
 	border-radius: 0 !important;
 	margin-right: 10rpx;
 	margin-top: 29rpx;
+}
+.common-page-width{
+	width: calc(100vw - 48rpx);
+}
+//注册验证码样式
+.user-register-verify-code{
+	display: flex;
+	justify-content: center;
+	padding: 20rpx;
+}
+.user-register-verify-code-input-group{
+	display: flex;
+	gap: 16rpx;
+}
+.user-register-verify-code-input{
+	width: 72rpx;
+	height: 72rpx;
+	margin: 0 2vw;
+	border-radius: 4rpx;
+	text-align: center;
+	font-size: 48rpx;
+	border-bottom: 8rpx solid #DDDDDD;
+}
+.user-register-verify-code-input.active {
+  border-bottom-color: #6366f1;
+}
+.user-register-verify-code-input:focus {
+  border-color: #007aff !important;
+  background-color: #fff;
+  outline: none;
 }

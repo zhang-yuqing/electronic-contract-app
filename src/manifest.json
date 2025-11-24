@@ -1,9 +1,9 @@
 {
   "name": "สัญญาอิเล็กทรอนิกส์",
-  "appid": "__UNI__465BD4C",
-  "description": "DEMO APP",
+  "appid": "__UNI__8B2BFF0",
+  "description": "การลงนามในสัญญาอิเล็กทรอนิกส์ ที่ง่ายต่อการรักษาความปลอดภัยการปฏิบัติตาม และโซลูชันการจัดการทางเลือกสำหรับสัญญากระดาษแบบดั้งเดิมเพื่อเพิ่มประสิทธิภาพการทำงาน",
   "versionName": "1.0.1",
-  "versionCode": "4",
+  "versionCode": "8",
   "transformPx": false,
   "app-plus": {
     "usingComponents": true,
@@ -38,8 +38,8 @@
           "<uses-feature android:name=\"android.hardware.camera\"/>",
           "<uses-permission android:name=\"android.permission.WRITE_SETTINGS\"/>"
         ],
-        "minSdkVersion": 24,
-        "targetSdkVersion": 24,
+        "minSdkVersion": 35,
+        "targetSdkVersion": 35,
         "abiFilters": [
           "armeabi-v7a",
           "arm64-v8a"
@@ -86,7 +86,7 @@
     "permissions": {
       "File": {
         "request": "always",
-        "description": "用于保存签名图片"
+        "description": "Used for saving signed pictures"
       }
     },
     "orientation": [
@@ -99,7 +99,7 @@
   },
   "quickapp": {},
   "mp-weixin": {
-    "appid": "wxa2abb91f64032a2b",
+    "appid": "wx784073c7a9c14d9e",
     "setting": {
       "urlCheck": false
     },
